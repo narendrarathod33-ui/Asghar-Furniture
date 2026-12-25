@@ -420,3 +420,24 @@ p { margin: 0; }
 .site-logo { height: 46px; width: auto; display: block; }
 .footer-logo { height: 76px; width: auto; max-width: 240px; display: block; }
 @media (max-width: 560px) { .site-logo { height: 36px; } }
+
+/* Listing tools: subcategory chips + sort (category & catalog pages) */
+.listing-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.listing-tools input[type="search"] {
+  flex: 1 1 240px; padding: 11px 16px; border: 1px solid var(--line);
+  border-radius: 999px; font: inherit; background: var(--surface);
+}
+.sub-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.sub-chip {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); font: inherit; font-size: .88rem; font-weight: 600;
+  cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.sub-chip:hover { border-color: var(--gold); }
+.sub-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.sort-label { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: .9rem; margin-left: auto; }
+.sort-label select {
+  padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line);
+  font: inherit; font-size: .9rem; background: var(--surface); cursor: pointer;
+}
+@media (max-width: 640px) { .sort-label { margin-left: 0; } }

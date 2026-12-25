@@ -71,31 +71,77 @@
   }
 })();
 
-/* --- Full-site additions: catalog filter + enquiry form --- */
+/* --- Listing filters: subcategory chips + sort + catalog search --- */
 (function () {
   "use strict";
-  /* Catalog live filter (also reads ?q= from the search page) */
-  var searchInput = document.getElementById("catalogSearch");
-  var grid = document.getElementById("productGrid");
-  if (searchInput && grid) {
-    var cards = grid.querySelectorAll(".card");
-    var countEl = document.getElementById("catalogCount");
-    var params = new URLSearchParams(window.location.search);
-    if (params.get("q")) searchInput.value = params.get("q");
-    function filterCatalog() {
-      var q = searchInput.value.trim().toLowerCase();
-      var shown = 0;
-      cards.forEach(function (card) {
-        var name = (card.getAttribute("data-name") || "").toLowerCase();
-        var show = !q || name.indexOf(q) !== -1;
-        card.style.display = show ? "" : "none";
-        if (show) shown++;
-      });
-      if (countEl) countEl.textContent = "Showing " + shown + " of " + cards.length + " products";
+  document.querySelectorAll(".product-grid").forEach(function (grid) {
+    var container = grid.parentElement;
+    if (!container) return;
+    var chips = container.querySelectorAll(".sub-chip");
+    var sortSel = container.querySelector("#sortSelect");
+    var searchInput = container.querySelector("#catalogSearch");
+    if (!chips.length && !sortSel && !searchInput) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+    if (!cards.length) return;
+    cards.forEach(function (c, i) { c.dataset.idx = i; });
+    var countEl = container.querySelector(".count-label");
+    var state = { sub: "all", sort: "popular", q: "" };
+    function priceOf(c) {
+      var v = parseFloat(c.getAttribute("data-price"));
+      return isNaN(v) ? 0 : v;
     }
-    searchInput.addEventListener("input", filterCatalog);
-    if (searchInput.value) filterCatalog();
-  }
+    function apply() {
+      var visible = cards.filter(function (c) {
+        var okSub = state.sub === "all" || c.getAttribute("data-sub") === state.sub;
+        var name = (c.getAttribute("data-name") || "").toLowerCase();
+        var okQ = !state.q || name.indexOf(state.q) !== -1;
+        return okSub && okQ;
+      });
+      var ordered = cards.slice();
+      if (state.sort === "price-asc") {
+        ordered.sort(function (a, b) { return priceOf(a) - priceOf(b); });
+      } else if (state.sort === "price-desc") {
+        ordered.sort(function (a, b) { return priceOf(b) - priceOf(a); });
+      } else {
+        ordered.sort(function (a, b) { return a.dataset.idx - b.dataset.idx; });
+      }
+      ordered.forEach(function (c) { grid.appendChild(c); });
+      cards.forEach(function (c) { c.style.display = "none"; });
+      visible.forEach(function (c) { c.style.display = ""; });
+      if (countEl) {
+        countEl.textContent = (visible.length === cards.length)
+          ? cards.length + " products"
+          : "Showing " + visible.length + " of " + cards.length + " products";
+      }
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        state.sub = chip.getAttribute("data-sub");
+        apply();
+      });
+    });
+    if (sortSel) {
+      sortSel.addEventListener("change", function () {
+        state.sort = sortSel.value;
+        apply();
+      });
+    }
+    if (searchInput) {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("q")) {
+        searchInput.value = params.get("q");
+        state.q = params.get("q").trim().toLowerCase();
+      }
+      searchInput.addEventListener("input", function () {
+        state.q = searchInput.value.trim().toLowerCase();
+        apply();
+      });
+      if (state.q) apply();
+    }
+  });
+
   /* Enquiry/contact form: static-site placeholder submit */
   document.querySelectorAll(".enquiry-form").forEach(function (form) {
     form.addEventListener("submit", function (e) {

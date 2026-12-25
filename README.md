@@ -81,3 +81,5 @@ Plain static files — deploy anywhere:
 ## Optimization notes
 
 No frameworks/jQuery/webfonts, system font stacks, lazy-loaded below-fold images with explicit dimensions, preloaded hero images, local WebP images instead of hotlinking, semantic HTML with SEO meta + JSON-LD (Product/CollectionPage/BreadcrumbList), accessible carousels and forms, fully responsive.
+
+Category and catalog pages include subcategory filter chips (derived from each product's subcategory path) plus sorting — Popular (original order), Price: Low to High, Price: High to Low — handled in `assets/js/main.js` via per-card `data-sub` / `data-price` attributes. All internal links mirror the live site's URL paths (verified against asgharfurniture.ae).

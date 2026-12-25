@@ -66,74 +66,85 @@
     </section>
     <section class="section" style="padding-top:44px">
       <div class="container">
-        <p class="count-label">14 products</p>
-        <div class="product-grid">
-<article class="card">
+        <div class="listing-tools">
+        
+        <div class="sub-chips" role="group" aria-label="Filter by subcategory"><button type="button" class="sub-chip active" data-sub="all">All</button><button type="button" class="sub-chip" data-sub="bed-room/computer-study-desks">Computer Study Desks (2)</button><button type="button" class="sub-chip" data-sub="home-office">Home Office (12)</button></div>
+        <label class="sort-label">Sort by
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="popular">Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
+      <p class="count-label" id="listingCount">14 products</p>
+        <div class="product-grid" id="productGrid">
+<article class="card" data-name="SplayCraft Desk" data-price="1299" data-sub="bed-room/computer-study-desks">
               <a href="../bed-room/computer-study-desks/splaycraft-desk/"><img src="../assets/img/products/splaycraft-desk.webp" alt="SplayCraft Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../bed-room/computer-study-desks/splaycraft-desk/">SplayCraft Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 1,299.00 – 3,299.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="TimberWeave Desk" data-price="1499" data-sub="bed-room/computer-study-desks">
               <a href="../bed-room/computer-study-desks/timberweave-desk/"><img src="../assets/img/products/timberweave-desk.webp" alt="TimberWeave Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../bed-room/computer-study-desks/timberweave-desk/">TimberWeave Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 1,499.00 – 4,499.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="PrimeSpace Smart Desk" data-price="3499" data-sub="home-office">
               <a href="../home-office/primespace-home-office/"><img src="../assets/img/products/primespace-home-office.webp" alt="PrimeSpace Smart Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/primespace-home-office/">PrimeSpace Smart Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 3,499.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="LineaLuxe Designer Desk" data-price="3999" data-sub="home-office">
               <a href="../home-office/linealuxe-home-office/"><img src="../assets/img/products/linealuxe-home-office.webp" alt="LineaLuxe Designer Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/linealuxe-home-office/">LineaLuxe Designer Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 3,999.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="ProLine Professional Desk" data-price="2799" data-sub="home-office">
               <a href="../home-office/proline-home-office/"><img src="../assets/img/products/proline-home-office.webp" alt="ProLine Professional Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/proline-home-office/">ProLine Professional Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 2,799.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="EcoWood Office Desk" data-price="1999" data-sub="home-office">
               <a href="../home-office/ecowood-home-office/"><img src="../assets/img/products/ecowood-home-office.webp" alt="EcoWood Office Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/ecowood-home-office/">EcoWood Office Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 1,999.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="ContourWall Mounted Desk" data-price="2999" data-sub="home-office">
               <a href="../home-office/contourwall-home-office/"><img src="../assets/img/products/contourwall-home-office.webp" alt="ContourWall Mounted Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/contourwall-home-office/">ContourWall Mounted Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 2,999.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="MetroFit Compact Desk" data-price="3999" data-sub="home-office">
               <a href="../home-office/metrofit-home-office/"><img src="../assets/img/products/metrofit-home-office.webp" alt="MetroFit Compact Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/metrofit-home-office/">MetroFit Compact Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 3,999.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="StudioGrid Workstation" data-price="3799" data-sub="home-office">
               <a href="../home-office/studiogrid-home-office/"><img src="../assets/img/products/studiogrid-home-office.webp" alt="StudioGrid Workstation" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/studiogrid-home-office/">StudioGrid Workstation</a></h3>
               <p class="price"><span class="aed">AED</span> 3,799.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="Prestora Executive Desk" data-price="2699" data-sub="home-office">
               <a href="../home-office/prestora-home-office/"><img src="../assets/img/products/prestora-home-office.webp" alt="Prestora Executive Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/prestora-home-office/">Prestora Executive Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 2,699.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="Nordline Work Space" data-price="4999" data-sub="home-office">
               <a href="../home-office/nordline-home-office/"><img src="../assets/img/products/nordline-home-office.webp" alt="Nordline Work Space" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/nordline-home-office/">Nordline Work Space</a></h3>
               <p class="price"><span class="aed">AED</span> 4,999.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="CrestaWall Office Desk" data-price="3999" data-sub="home-office">
               <a href="../home-office/crestawall-home-office/"><img src="../assets/img/products/crestawall-home-office.webp" alt="CrestaWall Office Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/crestawall-home-office/">CrestaWall Office Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 3,999.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="CalmCraft Workstation" data-price="2299" data-sub="home-office">
               <a href="../home-office/calmcraft-home-office/"><img src="../assets/img/products/calmcraft-home-office.webp" alt="CalmCraft Workstation" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/calmcraft-home-office/">CalmCraft Workstation</a></h3>
               <p class="price"><span class="aed">AED</span> 2,299.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="ModVista Work Desk" data-price="4999" data-sub="home-office">
               <a href="../home-office/modvista-home-office/"><img src="../assets/img/products/modvista-home-office.webp" alt="ModVista Work Desk" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../home-office/modvista-home-office/">ModVista Work Desk</a></h3>
               <p class="price"><span class="aed">AED</span> 4,999.00</p>

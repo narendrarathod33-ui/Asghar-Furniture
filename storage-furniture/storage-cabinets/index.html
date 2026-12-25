@@ -66,14 +66,25 @@
     </section>
     <section class="section" style="padding-top:44px">
       <div class="container">
-        <p class="count-label">2 products</p>
-        <div class="product-grid">
-<article class="card">
+        <div class="listing-tools">
+        
+        
+        <label class="sort-label">Sort by
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="popular">Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
+      <p class="count-label" id="listingCount">2 products</p>
+        <div class="product-grid" id="productGrid">
+<article class="card" data-name="Ardent Side Console" data-price="1499" data-sub="storage-furniture/storage-cabinets">
               <a href="../../storage-furniture/storage-cabinets/ardent-side-console/"><img src="../../assets/img/products/ardent-side-console.webp" alt="Ardent Side Console" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../../storage-furniture/storage-cabinets/ardent-side-console/">Ardent Side Console</a></h3>
               <p class="price"><span class="aed">AED</span> 1,499.00</p>
             </article>
-<article class="card">
+<article class="card" data-name="Cresta Storage Cabinet" data-price="999" data-sub="storage-furniture/storage-cabinets">
               <a href="../../storage-furniture/storage-cabinets/cresta-storage-cabinet/"><img src="../../assets/img/products/cresta-storage-cabinet.webp" alt="Cresta Storage Cabinet" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="../../storage-furniture/storage-cabinets/cresta-storage-cabinet/">Cresta Storage Cabinet</a></h3>
               <p class="price"><span class="aed">AED</span> 999.00</p>

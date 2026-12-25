@@ -141,6 +141,20 @@ def seg_match(p_path, page_path):
         return page_path in psegs
     return p_path.startswith(page_path + "/")
 
+def subcategory_for(p_path, page_path):
+    """Subcategory path of a product relative to a category page."""
+    segs = p_path.split("/")
+    page_segs = page_path.split("/")
+    if p_path.startswith(page_path + "/"):
+        i = len(page_segs) - 1
+    elif len(page_segs) == 1 and page_segs[0] in segs:
+        i = segs.index(page_segs[0])
+    else:
+        return page_path
+    if len(segs) > i + 2:
+        return "/".join(segs[:i + 2])
+    return "/".join(segs[:i + 1])
+
 def fallback_members(page_path, products):
     deal_segs = {"beds-in-999", "sofa-in-1999", "bed-with-free-mattress",
                  "beds-combo-deals", "tv-cabinets-deal", "premium-sofa-deals"}
@@ -481,8 +495,15 @@ def blocks_html(blocks, prefix, skip_first_h1=True, skip_first_img=False):
     flush_li()
     return "\n".join(out)
 
-def card_html(p, prefix, catalog=False):
-    return f"""<article class="card"{" data-name=\"" + esc(p['name']) + "\"" if catalog else ""}>
+def card_html(p, prefix, catalog=False, subpath=None):
+    try:
+        price_num = "%g" % float(p.get("price"))
+    except Exception:
+        price_num = "0"
+    attrs = f' data-name="{esc(p["name"])}" data-price="{price_num}"'
+    if subpath:
+        attrs += f' data-sub="{esc(subpath)}"'
+    return f"""<article class="card"{attrs}>
               <a href="{prefix}{p['path']}/"><img src="{prefix}{esc(p.get('image',''))}" alt="{esc(p['name'])}" width="600" height="450" loading="lazy" decoding="async"></a>
               <h3><a href="{prefix}{p['path']}/">{esc(p['name'])}</a></h3>
               <p class="price">{price_html(p.get('price',''), p.get('price_high',''))}</p>
@@ -519,7 +540,20 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
         trail.append((cat_by_path[segs[0]]["name"], segs[0]))
     trail.append((cat["name"], None))
     members = [prod_by_path[m] for m in cat["members"] if m in prod_by_path]
-    cards = "\n".join(card_html(p, prefix, catalog=(path == "shop-catalog")) for p in members)
+    def sub_for(p):
+        if path == "shop-catalog":
+            return p["parent_path"]
+        sp = subcategory_for(p["path"], path)
+        if sp == path and not p["path"].startswith(path + "/"):
+            sp = p["parent_path"]
+        return sp
+    groups = {}
+    for p in members:
+        sp = sub_for(p)
+        if sp not in groups:
+            groups[sp] = [humanize(sp.split("/")[-1]), 0]
+        groups[sp][1] += 1
+    cards = "\n".join(card_html(p, prefix, subpath=sub_for(p)) for p in members)
     banner = prefix + cat["banner"] if cat.get("banner") else ""
     og = f"{BASE}/{cat['banner']}" if cat.get("banner") else ""
     blocks_section = ""
@@ -527,13 +561,27 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
         inner = blocks_html(cat["blocks"], prefix)
         if inner.strip():
             blocks_section = f'\n    <div class="article">\n{inner}\n    </div>'
-    tools = ""
-    if path == "shop-catalog":
-        tools = f"""<div class="catalog-tools">
-          <input type="search" id="catalogSearch" placeholder="Search all products by name…" aria-label="Search products by name">
-        </div>
-        <p class="count-label" id="catalogCount">Showing {len(members)} products</p>"""
-    grid_id = ' id="productGrid"' if path == "shop-catalog" else ""
+    chips = ""
+    if len(groups) > 1:
+        chip_btns = ['<button type="button" class="sub-chip active" data-sub="all">All</button>']
+        for sp, (label, cnt) in groups.items():
+            chip_btns.append(f'<button type="button" class="sub-chip" data-sub="{esc(sp)}">{esc(label)} ({cnt})</button>')
+        chips = '<div class="sub-chips" role="group" aria-label="Filter by subcategory">' + "".join(chip_btns) + "</div>"
+    search_html = ('<input type="search" id="catalogSearch" placeholder="Search all products by name…" '
+                   'aria-label="Search products by name">') if path == "shop-catalog" else ""
+    tools = f"""<div class="listing-tools">
+        {search_html}
+        {chips}
+        <label class="sort-label">Sort by
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="popular">Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
+      <p class="count-label" id="listingCount">{len(members)} products</p>"""
+    grid_id = ' id="productGrid"' 
     main = f"""    <section class="cat-hero">
       <img src="{esc(banner)}" alt="{esc(cat['name'])}" width="1600" height="600" fetchpriority="high">
       <div class="cat-hero-text">
@@ -546,7 +594,7 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
     </section>
     <section class="section" style="padding-top:44px">
       <div class="container">
-        {tools if tools else f'<p class="count-label">{len(members)} products</p>'}
+        {tools}
         <div class="product-grid"{grid_id}>
 {cards}
         </div>
