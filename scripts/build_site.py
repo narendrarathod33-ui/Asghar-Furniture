@@ -65,7 +65,7 @@ PROMO_NO_EXPAND = {
 }
 PROMO_RENDER_BLOCKS = {
     "asghar-deal", "new-arrival", "in-store-exclusives", "sale-50-off",
-    "sale-upto-70-off", "bed-deals", "sofa-deals",
+    "sale-upto-70-off", "bed-deals", "sofa-deals", "bed-room/beds/wooden-beds",
 }
 UTILITY_PAGES = [
     ("cart", "Cart", "Your cart is empty. Browse the catalog and add furniture you love — online checkout is part of the live store experience."),
@@ -894,7 +894,12 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
         trail.append((cat_by_path[segs[0]]["name"], segs[0]))
     trail.append((cat["name"], None))
     members = [prod_by_path[m] for m in cat["members"] if m in prod_by_path]
+    _wooden_members = set(cat_by_path.get("bed-room/beds/wooden-beds", {}).get("members", []))
     def sub_for(p):
+        if path == "bed-room/beds/wooden-beds":
+            return path
+        if path == "beds" and p["path"] in _wooden_members:
+            return "bed-room/beds/wooden-beds"
         if path == "shop-catalog":
             return p["parent_path"]
         sp = subcategory_for(p["path"], path)
@@ -1009,6 +1014,8 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
     install_html = ""
     _pct = discount_pct(p["slug"])
     discount_html = f'<p class="pd-discount"><s>AED {fmt_price(DISCOUNTS[p["slug"]]["compare"])}</s><span class="pd-save">Save {_pct}%</span></p>' if _pct else ""
+    _wooden_members = set(cat_by_path.get("bed-room/beds/wooden-beds", {}).get("members", []))
+    wooden_link = f'<p class="pd-wooden"><a href="{prefix}bed-room/beds/wooden-beds/">🪵 Browse all wooden beds \u2192</a></p>' if p["path"] in _wooden_members else ""
     if price_num >= 600:
         install_html = f'<p class="pd-install">or 12 interest-free payments of <strong>AED {fmt_price(round(price_num / 12))}</strong> — Shop now, pay later</p>'
     price_note = ""
@@ -1153,6 +1160,7 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
               {install_html}
               {discount_html}
               {price_note}
+              {wooden_link}
               <ul class="pd-points">
                 <li>Made to order in the UAE — customized to your size, color and fabric</li>
                 <li>Free delivery within 5–7 working days</li>

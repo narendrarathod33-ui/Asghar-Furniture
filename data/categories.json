@@ -7384,5 +7384,45 @@
   ],
   "member_source": "local-subcategory",
   "blocks": []
+ },
+ {
+  "path": "bed-room/beds/wooden-beds",
+  "name": "Wooden Beds",
+  "title": "Wooden Beds | Asghar Furniture",
+  "meta_description": "Shop wooden beds in Dubai & across the UAE — solid wood, MDF and plywood platform and storage beds, made to order in your size and colour. Wooden beds from AED 799 at Asghar Furniture.",
+  "banner": "assets/img/products/bravyn-signature-bed.webp",
+  "members": [
+   "bed-room/beds/allerik-superior-storage-bed",
+   "bed-room/beds/austin-storage-bed",
+   "bed-room/beds/beds-combo-deals/austin-storage-bed-combo-deal",
+   "bed-room/beds/bellagio-prestige-bed",
+   "bed-room/beds/bellwyn-classic-bed",
+   "bed-room/beds/bravyn-signature-bed",
+   "bed-room/beds/dovetail-bed",
+   "bed-room/beds/mirella-snow-modern-bedroom",
+   "bed-room/beds/nova-classic-premium-bed",
+   "bed-room/beds/oliver-wood-storage-bed",
+   "bed-room/beds/raymond-platform-bed",
+   "bed-room/beds/willow-premium-storage-bed"
+  ],
+  "member_source": "wood-material-analysis",
+  "blocks": [
+   {
+    "t": "h2",
+    "text": "Wooden beds, made to order"
+   },
+   {
+    "t": "p",
+    "text": "Every bed in this section is built on a solid wood base with MDF and plywood framing — no fabric-upholstered headboards. Choose a low platform, a slatted pine frame or a storage bed with drawers, then customise the size, colour and finish. Most styles are available in Queen, King and Super King, made to order in the UAE."
+   },
+   {
+    "t": "h2",
+    "text": "Painted, natural or stained — your finish"
+   },
+   {
+    "t": "p",
+    "text": "From the natural pine look of the Bravyn Signature Bed and the light wood Dovetail Bed, to painted white panel beds like the Bellagio Prestige and Bellwyn Classic, to dark wood-finish storage beds like the Austin and Oliver Wood — every wooden bed can be customised in any colour or size on request."
+   }
+  ]
  }
 ]

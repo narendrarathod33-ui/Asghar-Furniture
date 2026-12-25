@@ -809,3 +809,6 @@ a.deal-wall-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-l
   .deal-photo, .burst-star, .deals-ticker-track, .deals-spark, .deals-hero-copy > * { animation: none !important; }
   .deal-photo.dp1 { transform: rotate(-2.4deg); }
 }
+.pd-wooden { margin-top: 10px; }
+.pd-wooden a { display: inline-block; padding: 7px 15px; border: 1.5px solid var(--gold-dark); border-radius: 999px; color: var(--gold-dark); font-weight: 600; font-size: .9rem; transition: .2s; }
+.pd-wooden a:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
