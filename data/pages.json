@@ -6832,5 +6832,874 @@
   },
   "blocks": [],
   "banner": ""
+ },
+ {
+  "path": "new-arrival",
+  "name": "New Arrivals",
+  "title": "New Arrivals Furniture Collection | Asghar Furniture",
+  "meta_description": "Explore the latest furniture arrivals at Asghar Furniture. Discover new designs in living, bedroom, dining, and majlis collections.",
+  "hero": {
+   "local": "assets/img/pages2/newarrivals-new-arrivals-banner-n.webp",
+   "alt": "The Latest Collections",
+   "w": 2200,
+   "h": 571
+  },
+  "sections": [
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "New Arrivals",
+      "href": "/shop-catalog/",
+      "items": [
+       {
+        "name": "LinearSpan Daybed",
+        "path": "living-room/daybeds/linearspan-daybed",
+        "image": "assets/img/products/linearspan-daybed.webp",
+        "price": "4999.00",
+        "price_high": "4999.00"
+       },
+       {
+        "name": "Dovetail Bed",
+        "path": "bed-room/beds/dovetail-bed",
+        "image": "assets/img/products/dovetail-bed.webp",
+        "price": "2799.00",
+        "price_high": "3299.00"
+       },
+       {
+        "name": "Dualis L Shape Sofa Bed",
+        "path": "living-room/sectional-sofas/dualis-l-shape-sofa-bed",
+        "image": "assets/img/products/dualis-sofa-bed.webp",
+        "price": "2999.00",
+        "price_high": "2999.00"
+       },
+       {
+        "name": "CrownGrid Mirror",
+        "path": "bed-room/mirrors/crowngrid-mirror",
+        "image": "assets/img/products/crowngrid-mirror.webp",
+        "price": "1699.00",
+        "price_high": "1699.00"
+       },
+       {
+        "name": "Masar Majlis",
+        "path": "living-room/arabic-majlis-collection/masar-majlis",
+        "image": "assets/img/products/masar-majlis.webp",
+        "price": "4499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "Archevia Grand Wardrobe",
+        "path": "bed-room/wardrobes/archevia-grand-wardrobe",
+        "image": "assets/img/products/archevia-wardrobe.webp",
+        "price": "8999.00",
+        "price_high": "8999.00"
+       },
+       {
+        "name": "InsetBolster Bed",
+        "path": "bed-room/beds/insetbolster-bed",
+        "image": "assets/img/products/insetbolster-bed.webp",
+        "price": "4499.00",
+        "price_high": "5999.00"
+       },
+       {
+        "name": "Xrail Console Table",
+        "path": "living-room/console-and-sideboards/xrail-console-table",
+        "image": "assets/img/products/xrail-console.webp",
+        "price": "1999.00",
+        "price_high": "1999.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Sectional Sofas",
+      "href": "/sectional-sofas/",
+      "items": [
+       {
+        "name": "Dualis L Shape Sofa Bed",
+        "path": "living-room/sectional-sofas/dualis-l-shape-sofa-bed",
+        "image": "assets/img/products/dualis-sofa-bed.webp",
+        "price": "2999.00",
+        "price_high": "2999.00"
+       },
+       {
+        "name": "LoopCurve Sectional",
+        "path": "living-room/sectional-sofas/loopcurve-sectional",
+        "image": "assets/img/products/loopcurve-sectional.webp",
+        "price": "7499.00",
+        "price_high": "7499.00"
+       },
+       {
+        "name": "PoiseLounge Sectional Sofa",
+        "path": "living-room/sectional-sofas/poiselounge-sectional-sofa",
+        "image": "assets/img/products/poiselounge-sectional-sofa.webp",
+        "price": "3499.00",
+        "price_high": "3499.00"
+       },
+       {
+        "name": "GrandeurForm Sectional Sofa",
+        "path": "living-room/sectional-sofas/grandeurform-sectional-sofa",
+        "image": "assets/img/products/grandeurform-sectional-sofa.webp",
+        "price": "12499.00",
+        "price_high": "12499.00"
+       },
+       {
+        "name": "LedgeCraft Sectional Sofa",
+        "path": "living-room/sectional-sofas/ledgecraft-sectional-sofa",
+        "image": "assets/img/products/ledgecraft-sectional-sofa.webp",
+        "price": "4499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "Dominion Sectional Sofa",
+        "path": "living-room/sectional-sofas/dominion-sectional-sofa",
+        "image": "assets/img/products/dominion-sectional-sofa.webp",
+        "price": "2999.00",
+        "price_high": "2999.00"
+       },
+       {
+        "name": "Grandis Sofa Bed",
+        "path": "living-room/sectional-sofas/premium-sofa-deals/grandis-sofa-bed",
+        "image": "assets/img/products/grandis-sofa-bed.webp",
+        "price": "2199.00",
+        "price_high": "2699.00"
+       },
+       {
+        "name": "Kavryn Storage Sectional Sofa",
+        "path": "living-room/sectional-sofas/sofa-in-1999/kavryn-storage-sectional-sofa",
+        "image": "assets/img/products/kavryn-storage-sectional-sofa.webp",
+        "price": "1999.00",
+        "price_high": "1999.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "bannerlink-sec",
+    "blocks": [
+     {
+      "t": "bannerlink",
+      "href": "/sofas/",
+      "img": "assets/img/pages2/newarrivals-sofas.webp",
+      "alt": "Sofas",
+      "title": "SOFAS"
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Sofas",
+      "href": "/sofas/",
+      "items": [
+       {
+        "name": "SpindleRoll Sofa",
+        "path": "living-room/sofas/spindleroll-sofa",
+        "image": "assets/img/products/spindleroll-sofa.webp",
+        "price": "4499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "SillEdge Lounge Sofa",
+        "path": "living-room/sofas/silledge-lounge-sofa",
+        "image": "assets/img/products/silledge-lounge-sofa.webp",
+        "price": "4499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "NovusLine Sofa",
+        "path": "living-room/sofas/novusline-sofa",
+        "image": "assets/img/products/novusline-sofa.webp",
+        "price": "3999.00",
+        "price_high": "3999.00"
+       },
+       {
+        "name": "ValenceLounge Sofa Set",
+        "path": "living-room/sofas/valencelounge-sofa-set",
+        "image": "assets/img/products/valencelounge-sofa-set.webp",
+        "price": "11499.00",
+        "price_high": "11499.00"
+       },
+       {
+        "name": "EclatForm Sofa",
+        "path": "living-room/sofas/eclatform-sofa",
+        "image": "assets/img/products/eclatform-sofa.webp",
+        "price": "3499.00",
+        "price_high": "3499.00"
+       },
+       {
+        "name": "AnnexLounge Sofa",
+        "path": "living-room/sofas/annexlounge-sofa",
+        "image": "assets/img/products/annexlounge-sofa.webp",
+        "price": "4999.00",
+        "price_high": "4999.00"
+       },
+       {
+        "name": "MonolithCraft Sofa",
+        "path": "living-room/sofas/monolithcraft-sofa",
+        "image": "assets/img/products/monolithcraft-sofa.webp",
+        "price": "3999.00",
+        "price_high": "3999.00"
+       },
+       {
+        "name": "CurvAspect Sofa",
+        "path": "living-room/sofas/curvaspect-sofa",
+        "image": "assets/img/products/curvaspect-sofa.webp",
+        "price": "4799.00",
+        "price_high": "5999.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Dining Sets",
+      "href": "/dining-sets/",
+      "items": [
+       {
+        "name": "Zorano Dining Set",
+        "path": "living-room/dining-sets/zorano-dining-set",
+        "image": "assets/img/products/zorano-dining.webp",
+        "price": "3799.00",
+        "price_high": "6499.00"
+       },
+       {
+        "name": "Luxora Dining Set",
+        "path": "living-room/dining-sets/luxora-dining-set",
+        "image": "assets/img/products/luxora-dining.webp",
+        "price": "4999.00",
+        "price_high": "7499.00"
+       },
+       {
+        "name": "Modenza Dining Set",
+        "path": "living-room/dining-sets/modenza-dining-set",
+        "image": "assets/img/products/modenza-dining.webp",
+        "price": "3999.00",
+        "price_high": "5999.00"
+       },
+       {
+        "name": "AxisWood Dining Set",
+        "path": "living-room/dining-sets/axiswood-dining-set",
+        "image": "assets/img/products/axiswood-dining-set.webp",
+        "price": "1899.00",
+        "price_high": "2499.00"
+       },
+       {
+        "name": "Marqura Dining Set",
+        "path": "living-room/dining-sets/marqura-dining-set",
+        "image": "assets/img/products/marqura-dining-set.webp",
+        "price": "2299.00",
+        "price_high": "2999.00"
+       },
+       {
+        "name": "ScandiOak Dining Set",
+        "path": "living-room/dining-sets/scandioak-dining-set",
+        "image": "assets/img/products/scandioak-dining-set.webp",
+        "price": "1999.00",
+        "price_high": "2499.00"
+       },
+       {
+        "name": "Sova Dining Set",
+        "path": "living-room/dining-sets/sova-dining-set",
+        "image": "assets/img/products/sova-dining-set.webp",
+        "price": "1899.00",
+        "price_high": "2699.00"
+       },
+       {
+        "name": "SunnyOak Dining Set",
+        "path": "living-room/dining-sets/sunnyoak-dining-set",
+        "image": "assets/img/products/sunnyoak-dining-set.webp",
+        "price": "1499.00",
+        "price_high": "1499.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Bedroom",
+      "href": "/bed-room/",
+      "items": [
+       {
+        "name": "Dovetail Bed",
+        "path": "bed-room/beds/dovetail-bed",
+        "image": "assets/img/products/dovetail-bed.webp",
+        "price": "2799.00",
+        "price_high": "3299.00"
+       },
+       {
+        "name": "CrownGrid Mirror",
+        "path": "bed-room/mirrors/crowngrid-mirror",
+        "image": "assets/img/products/crowngrid-mirror.webp",
+        "price": "1699.00",
+        "price_high": "1699.00"
+       },
+       {
+        "name": "Archevia Grand Wardrobe",
+        "path": "bed-room/wardrobes/archevia-grand-wardrobe",
+        "image": "assets/img/products/archevia-wardrobe.webp",
+        "price": "8999.00",
+        "price_high": "8999.00"
+       },
+       {
+        "name": "InsetBolster Bed",
+        "path": "bed-room/beds/insetbolster-bed",
+        "image": "assets/img/products/insetbolster-bed.webp",
+        "price": "4499.00",
+        "price_high": "5999.00"
+       },
+       {
+        "name": "TierFlute Vanity",
+        "path": "bed-room/dressing-tables/tierflute-vanity",
+        "image": "assets/img/products/tierflute-vanity.webp",
+        "price": "6499.00",
+        "price_high": "6499.00"
+       },
+       {
+        "name": "MontageChannel Bed",
+        "path": "bed-room/beds/montagechannel-bed",
+        "image": "assets/img/products/montagechannel-bed.webp",
+        "price": "4999.00",
+        "price_high": "6499.00"
+       },
+       {
+        "name": "CalmCase Nightstand",
+        "path": "bed-room/nightstands/calmcase-nightstand",
+        "image": "assets/img/products/calmcase-nightstand.webp",
+        "price": "1199.00",
+        "price_high": "1199.00"
+       },
+       {
+        "name": "TailorCase 3-Door Wardrobe",
+        "path": "bed-room/wardrobes/tailorcase-3-door-wardrobe",
+        "image": "assets/img/products/tailorcase-3-door-wardrobe.webp",
+        "price": "2499.00",
+        "price_high": "2499.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Mirrors",
+      "href": "/mirrors/",
+      "items": [
+       {
+        "name": "CrownGrid Mirror",
+        "path": "bed-room/mirrors/crowngrid-mirror",
+        "image": "assets/img/products/crowngrid-mirror.webp",
+        "price": "1699.00",
+        "price_high": "1699.00"
+       },
+       {
+        "name": "Eterna Glow Mirror",
+        "path": "bed-room/mirrors/eterna-glow-mirror",
+        "image": "assets/img/products/eterna-glow-mirror.webp",
+        "price": "699.00",
+        "price_high": "1099.00"
+       },
+       {
+        "name": "Paramount Luxe Mirror",
+        "path": "bed-room/mirrors/paramount-luxe-mirror",
+        "image": "assets/img/products/paramount-luxe-mirror.webp",
+        "price": "999.00",
+        "price_high": "1450.00"
+       },
+       {
+        "name": "Estelle Arch Mirror",
+        "path": "bed-room/mirrors/estelle-arch-mirror",
+        "image": "assets/img/products/estelle-arch-mirror.webp",
+        "price": "999.00",
+        "price_high": "999.00"
+       },
+       {
+        "name": "Crownline Arch Mirror",
+        "path": "bed-room/mirrors/crownline-arch-mirror",
+        "image": "assets/img/products/crownline-arch-mirror.webp",
+        "price": "1299.00",
+        "price_high": "1299.00"
+       },
+       {
+        "name": "Regal Arch Mirror",
+        "path": "bed-room/mirrors/regal-arch-mirror",
+        "image": "assets/img/products/regal-arch-mirror.webp",
+        "price": "899.00",
+        "price_high": "899.00"
+       },
+       {
+        "name": "Sovereign Arch Mirror",
+        "path": "bed-room/mirrors/sovereign-arch-mirror",
+        "image": "assets/img/products/sovereign-arch-mirror.webp",
+        "price": "899.00",
+        "price_high": "899.00"
+       },
+       {
+        "name": "Sophisticated Vertical Mirror",
+        "path": "bed-room/mirrors/sophisticated-vertical-mirror",
+        "image": "assets/img/products/sophisticated-vertical-mirror.webp",
+        "price": "999.00",
+        "price_high": "999.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Beds",
+      "href": "/beds/",
+      "items": [
+       {
+        "name": "Dovetail Bed",
+        "path": "bed-room/beds/dovetail-bed",
+        "image": "assets/img/products/dovetail-bed.webp",
+        "price": "2799.00",
+        "price_high": "3299.00"
+       },
+       {
+        "name": "InsetBolster Bed",
+        "path": "bed-room/beds/insetbolster-bed",
+        "image": "assets/img/products/insetbolster-bed.webp",
+        "price": "4499.00",
+        "price_high": "5999.00"
+       },
+       {
+        "name": "MontageChannel Bed",
+        "path": "bed-room/beds/montagechannel-bed",
+        "image": "assets/img/products/montagechannel-bed.webp",
+        "price": "4999.00",
+        "price_high": "6499.00"
+       },
+       {
+        "name": "SereneCurve Bed",
+        "path": "bed-room/beds/serenecurve-bed",
+        "image": "assets/img/products/serenecurve-bed.webp",
+        "price": "1899.00",
+        "price_high": "2399.00"
+       },
+       {
+        "name": "ArcEnclave Bed",
+        "path": "bed-room/beds/arcenclave-bed",
+        "image": "assets/img/products/arcenclave-bed.webp",
+        "price": "4999.00",
+        "price_high": "5999.00"
+       },
+       {
+        "name": "SanctuaryPanel Bed",
+        "path": "bed-room/beds/sanctuarypanel-bed",
+        "image": "assets/img/products/sanctuarypanel-bed.webp",
+        "price": "6999.00",
+        "price_high": "7999.00"
+       },
+       {
+        "name": "DynastyPanel Bed",
+        "path": "bed-room/beds/dynastpanel-bed",
+        "image": "assets/img/products/dynastpanel-bed.webp",
+        "price": "3499.00",
+        "price_high": "4299.00"
+       },
+       {
+        "name": "Glam Velvet Bed",
+        "path": "bed-room/beds/glam-velvet-bed",
+        "image": "assets/img/products/glam-velvet-bed.webp",
+        "price": "1399.00",
+        "price_high": "1799.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Dressing Tables",
+      "href": "/dressing-tables/",
+      "items": [
+       {
+        "name": "TierFlute Vanity",
+        "path": "bed-room/dressing-tables/tierflute-vanity",
+        "image": "assets/img/products/tierflute-vanity.webp",
+        "price": "6499.00",
+        "price_high": "6499.00"
+       },
+       {
+        "name": "ModestLine Vanity Set",
+        "path": "bed-room/dressing-tables/modestline-vanity-set",
+        "image": "assets/img/products/modestline-vanity-set.webp",
+        "price": "2799.00",
+        "price_high": "2799.00"
+       },
+       {
+        "name": "RoyalStrata Vanity",
+        "path": "bed-room/dressing-tables/royalstrata-vanity",
+        "image": "assets/img/products/royalstrata-vanity.webp",
+        "price": "4499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "Vero 6 Drawer Dresser with Mirror",
+        "path": "bed-room/dressing-tables/vero-6-drawer-dresser-with-mirror",
+        "image": "assets/img/products/vero-6-drawer-dresser-with-mirror.webp",
+        "price": "1599.00",
+        "price_high": "1999.00"
+       },
+       {
+        "name": "Artisana 6-Drawer Dresser",
+        "path": "bed-room/dressing-tables/artisana-6-drawer-dresser",
+        "image": "assets/img/products/artisana-6-drawer-dresser.webp",
+        "price": "1499.00",
+        "price_high": "1499.00"
+       },
+       {
+        "name": "Zivon Dressing Table",
+        "path": "bed-room/dressing-tables/zivon-dressing-table",
+        "image": "assets/img/products/zivon-dressing-table.webp",
+        "price": "1499.00",
+        "price_high": "1499.00"
+       },
+       {
+        "name": "Velador 6 drawer Dresser",
+        "path": "bed-room/dressing-tables/velador-6-drawer-dresser",
+        "image": "assets/img/products/velador-6-drawer-dresser.webp",
+        "price": "1599.00",
+        "price_high": "1999.00"
+       },
+       {
+        "name": "PrimeCircle Vanity",
+        "path": "bed-room/dressing-tables/primecircle-vanity",
+        "image": "assets/img/products/primecircle-vanity.webp",
+        "price": "999.00",
+        "price_high": "1599.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "bannerlink-sec",
+    "blocks": [
+     {
+      "t": "bannerlink",
+      "href": "/living-room/",
+      "img": "assets/img/pages2/newarrivals-living-room.webp",
+      "alt": "Living Room",
+      "title": "LIVING ROOM"
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Living Room",
+      "href": "/living-room/",
+      "items": [
+       {
+        "name": "LinearSpan Daybed",
+        "path": "living-room/daybeds/linearspan-daybed",
+        "image": "assets/img/products/linearspan-daybed.webp",
+        "price": "4999.00",
+        "price_high": "4999.00"
+       },
+       {
+        "name": "Dualis L Shape Sofa Bed",
+        "path": "living-room/sectional-sofas/dualis-l-shape-sofa-bed",
+        "image": "assets/img/products/dualis-sofa-bed.webp",
+        "price": "2999.00",
+        "price_high": "2999.00"
+       },
+       {
+        "name": "Masar Majlis",
+        "path": "living-room/arabic-majlis-collection/masar-majlis",
+        "image": "assets/img/products/masar-majlis.webp",
+        "price": "4499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "Xrail Console Table",
+        "path": "living-room/console-and-sideboards/xrail-console-table",
+        "image": "assets/img/products/xrail-console.webp",
+        "price": "1999.00",
+        "price_high": "1999.00"
+       },
+       {
+        "name": "SwivelDrum Accent Chair",
+        "path": "living-room/accent-arm-chairs/swiveldrum-accent-chair",
+        "image": "assets/img/products/swiveldrum-accent-chair.webp",
+        "price": "2499.00",
+        "price_high": "2499.00"
+       },
+       {
+        "name": "LoopCurve Sectional",
+        "path": "living-room/sectional-sofas/loopcurve-sectional",
+        "image": "assets/img/products/loopcurve-sectional.webp",
+        "price": "7499.00",
+        "price_high": "7499.00"
+       },
+       {
+        "name": "SpindleRoll Sofa",
+        "path": "living-room/sofas/spindleroll-sofa",
+        "image": "assets/img/products/spindleroll-sofa.webp",
+        "price": "4499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "BridgeBlock Console",
+        "path": "living-room/console-and-sideboards/bridgeblock-console",
+        "image": "assets/img/products/bridgeblock-console.webp",
+        "price": "2999.00",
+        "price_high": "2999.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Kids Furniture",
+      "href": "/kids-furniture/",
+      "items": [
+       {
+        "name": "RainbowGuard Kids Bed",
+        "path": "kids-furniture/kids-bed/rainbowguard-kids-bed",
+        "image": "assets/img/products/rainbowguard-kids-bed.webp",
+        "price": "3799.00",
+        "price_high": "4199.00"
+       },
+       {
+        "name": "PocketHaven Kids Bed",
+        "path": "kids-furniture/kids-bed/pockethaven-kids-bed",
+        "image": "assets/img/products/pockethaven-kids-bed.webp",
+        "price": "2799.00",
+        "price_high": "3199.00"
+       },
+       {
+        "name": "CozyCloud Bed",
+        "path": "kids-furniture/kids-bed/cozy-cloud-bed",
+        "image": "assets/img/products/cozy-cloud-bed.webp",
+        "price": "2499.00",
+        "price_high": "2999.00"
+       },
+       {
+        "name": "CozyKitten Bed",
+        "path": "kids-furniture/kids-bed/cozykitten-bed",
+        "image": "assets/img/products/cozykitten-bed.webp",
+        "price": "1199.00",
+        "price_high": "1399.00"
+       },
+       {
+        "name": "DreamLedge Kids Bed",
+        "path": "kids-furniture/kids-bed/dreamledge-kids-bed",
+        "image": "assets/img/products/dreamledge-kids-bed.webp",
+        "price": "1999.00",
+        "price_high": "2299.00"
+       },
+       {
+        "name": "OakNest Kids Storage Bed",
+        "path": "kids-furniture/kids-bed/oaknest-kids-storage-bed",
+        "image": "assets/img/products/oaknest-kids-storage-bed.webp",
+        "price": "1499.00",
+        "price_high": "1699.00"
+       },
+       {
+        "name": "DreamPlush Kids Bed",
+        "path": "kids-furniture/kids-bed/dreamplush-kids-bed",
+        "image": "assets/img/products/dreamplush-kids-bed.webp",
+        "price": "1199.00",
+        "price_high": "1399.00"
+       },
+       {
+        "name": "CozyCottage Kids Bed",
+        "path": "kids-furniture/kids-bed/cozycottage-kids-bed",
+        "image": "assets/img/products/cozycottage-kids-bed.webp",
+        "price": "3499.00",
+        "price_high": "3799.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "bannerlink-sec",
+    "blocks": [
+     {
+      "t": "bannerlink",
+      "href": "/arabic-majlis-collection/",
+      "img": "assets/img/pages2/newarrivals-majlis.webp",
+      "alt": "Majlis",
+      "title": "MAJLIS"
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Majlis Collection",
+      "href": "/arabic-majlis-collection/",
+      "items": [
+       {
+        "name": "Masar Majlis",
+        "path": "living-room/arabic-majlis-collection/masar-majlis",
+        "image": "assets/img/products/masar-majlis.webp",
+        "price": "4499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "Kinan Majlis",
+        "path": "living-room/arabic-majlis-collection/kinan-majlis",
+        "image": "assets/img/products/kinan-majlis.webp",
+        "price": "5499.00",
+        "price_high": "5499.00"
+       },
+       {
+        "name": "Alya Majlis",
+        "path": "living-room/arabic-majlis-collection/alya-majlis",
+        "image": "assets/img/products/alya-majlis.webp",
+        "price": "8999.00",
+        "price_high": "8999.00"
+       },
+       {
+        "name": "Layal Majlis",
+        "path": "living-room/arabic-majlis-collection/layal-majlis",
+        "image": "assets/img/products/layal-majlis.webp",
+        "price": "6499.00",
+        "price_high": "6499.00"
+       },
+       {
+        "name": "Samaa Majlis",
+        "path": "living-room/arabic-majlis-collection/samaa-majlis",
+        "image": "assets/img/products/samaa-majlis.webp",
+        "price": "5499.00",
+        "price_high": "5499.00"
+       },
+       {
+        "name": "Sifrah Majlis",
+        "path": "living-room/arabic-majlis-collection/sifrah-majlis",
+        "image": "assets/img/products/sifrah-majlis.webp",
+        "price": "7499.00",
+        "price_high": "7499.00"
+       },
+       {
+        "name": "Razana Majlis",
+        "path": "living-room/arabic-majlis-collection/razana-majlis",
+        "image": "assets/img/products/razana-majlis.webp",
+        "price": "9499.00",
+        "price_high": "9499.00"
+       },
+       {
+        "name": "Manara Majlis",
+        "path": "living-room/arabic-majlis-collection/manara-majlis",
+        "image": "assets/img/products/manara-majlis.webp",
+        "price": "9999.00",
+        "price_high": "9999.00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "product-rail",
+    "blocks": [
+     {
+      "t": "rail",
+      "title": "Home Office",
+      "href": "/home-office/",
+      "items": [
+       {
+        "name": "SplayCraft Desk",
+        "path": "bed-room/computer-study-desks/splaycraft-desk",
+        "image": "assets/img/products/splaycraft-desk.webp",
+        "price": "1299.00",
+        "price_high": "3299.00"
+       },
+       {
+        "name": "TimberWeave Desk",
+        "path": "bed-room/computer-study-desks/timberweave-desk",
+        "image": "assets/img/products/timberweave-desk.webp",
+        "price": "1499.00",
+        "price_high": "4499.00"
+       },
+       {
+        "name": "PrimeSpace Smart Desk",
+        "path": "home-office/primespace-home-office",
+        "image": "assets/img/products/primespace-home-office.webp",
+        "price": "3499.00",
+        "price_high": "3499.00"
+       },
+       {
+        "name": "LineaLuxe Designer Desk",
+        "path": "home-office/linealuxe-home-office",
+        "image": "assets/img/products/linealuxe-home-office.webp",
+        "price": "3999.00",
+        "price_high": "3999.00"
+       },
+       {
+        "name": "ProLine Professional Desk",
+        "path": "home-office/proline-home-office",
+        "image": "assets/img/products/proline-home-office.webp",
+        "price": "2799.00",
+        "price_high": "2799.00"
+       },
+       {
+        "name": "EcoWood Office Desk",
+        "path": "home-office/ecowood-home-office",
+        "image": "assets/img/products/ecowood-home-office.webp",
+        "price": "1999.00",
+        "price_high": "1999.00"
+       },
+       {
+        "name": "ContourWall Mounted Desk",
+        "path": "home-office/contourwall-home-office",
+        "image": "assets/img/products/contourwall-home-office.webp",
+        "price": "2999.00",
+        "price_high": "2999.00"
+       },
+       {
+        "name": "MetroFit Compact Desk",
+        "path": "home-office/metrofit-home-office",
+        "image": "assets/img/products/metrofit-home-office.webp",
+        "price": "3999.00",
+        "price_high": "3999.00"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "form": null,
+  "blocks": [],
+  "banner": ""
  }
 ]

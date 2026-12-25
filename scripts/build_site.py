@@ -41,7 +41,7 @@ STATIC_PATHS = {
     "enquiry/curtains", "enquiry/flooring", "enquiry/wall-art", "enquiry/wallpapers",
     "furniture-packages", "furniture-packages/signature", "furniture-packages/luxury",
     "furniture-packages/premium", "asghar-rewards", "awards", "b2b-services",
-    "custom-furniture", "free-interior-services",
+    "custom-furniture", "free-interior-services", "new-arrival",
 }
 PROMO_NO_EXPAND = {
     "asghar-deal", "bed-deals", "sofa-deals", "armchair-deals", "sale-50-off",
@@ -1031,6 +1031,25 @@ def _render_section(sec, page, prefix, form_spec, form_id):
             ctas = "".join(_cta_html(x, prefix) for x in c["ctas"])
             cards_html.append(f'<article class="pkg-card">{imgs}{htxt}{texts}{f"<p class=\"cta-row\">{ctas}</p>" if ctas else ""}</article>')
         return f'<section class="doc-section"><div class="container"><div class="pkg-grid">{"".join(cards_html)}</div></div></section>'
+    if "product-rail" in cls:
+        out = []
+        for b in blocks:
+            if b["t"] != "rail":
+                continue
+            cards = "".join(card_html(it, prefix) for it in b.get("items", []))
+            href = b.get("href", "")
+            href = (prefix + href.lstrip("/")) if href and not href.startswith("http") else href
+            out.append(f'<section class="doc-section" style="padding-top:10px"><div class="container"><div class="section-head"><h2>{esc(b.get("title", ""))}</h2><a class="view-all" href="{esc(href)}">View All \u2192</a></div><div class="product-grid">{cards}</div></div></section>')
+        return "\n".join(out)
+    if "bannerlink" in cls:
+        out = []
+        for b in blocks:
+            if b["t"] != "bannerlink":
+                continue
+            href = b.get("href", "")
+            href = (prefix + href.lstrip("/")) if href and not href.startswith("http") else href
+            out.append(f'<section class="doc-section" style="padding-top:6px;padding-bottom:6px"><div class="container"><a class="rail-banner" href="{esc(href)}" aria-label="{esc(b.get("title", ""))}"><img src="{prefix}{esc(b.get("img", ""))}" alt="{esc(b.get("alt", ""))}" loading="lazy" decoding="async"><span class="rail-banner-text"><strong>{esc(b.get("title", ""))}</strong><small>VIEW ALL</small></span></a></div></section>')
+        return "\n".join(out)
     if "portfolio" in cls or "awards" in cls:
         heads = [b for b in blocks if b["t"] in ("h2", "p")]
         imgs = [b for b in blocks if b["t"] == "img"]
