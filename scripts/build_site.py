@@ -654,34 +654,11 @@ def build_deals(cat, prod_by_path, cat_by_path, page_paths):
                 f'<a class="deal-shop" href="{prefix}{p["path"]}/">Shop this deal →</a>'
                 f'</article>')
 
-    # Hero collage: one striking product per department, biggest % first.
-    collage, used = [], set()
-    collage_preds = [
-        lambda r: "beds" in r["tags"],
-        lambda r: "sofas" in r["tags"],
-        lambda r: "dining" in r["tags"] or "mirror" in r["p"]["path"],
-        lambda r: "living" in r["tags"] and "sofas" not in r["tags"],
-    ]
-    for pred in collage_preds:
-        for r in rows:
-            if r["slug"] not in used and pred(r):
-                collage.append(r); used.add(r["slug"]); break
-    for r in rows:
-        if len(collage) >= 4:
-            break
-        if r["slug"] not in used:
-            collage.append(r); used.add(r["slug"])
-    photos = []
-    for i, r in enumerate(collage[:4]):
-        p = r["p"]
-        pri = ' fetchpriority="high"' if i == 0 else ""
-        photos.append(
-            f'<a class="deal-photo dp{i+1}" href="{prefix}{p["path"]}/">'
-            f'<img src="{prefix}{esc(p.get("image", ""))}" alt="{esc(p["name"])}" width="600" height="450"{pri}>'
-            f'<span class="deal-photo-pct">-{r["pct"]}%</span></a>')
-    sparks = "".join(
-        f'<span class="deals-spark" style="left:{x}%;top:{y}%;animation-delay:{d}s" aria-hidden="true">✦</span>'
-        for x, y, d in [(4, 12, 0), (48, 6, 0.7), (92, 18, 1.3), (30, 88, 0.4), (76, 82, 1.0)])
+    # Premium hero: one calm editorial image (official bedroom banner).
+    hero_media = (
+        '<figure class="deals-hero-media"><span class="deals-hero-img">'
+        f'<img src="{prefix}assets/img/banners/bedroom.webp" alt="Asghar Furniture bedroom collection" width="900" height="910" fetchpriority="high"></span>'
+        f'<figcaption class="deals-hero-card"><strong>Up to {max_pct}% off</strong><small>Selected furniture</small></figcaption></figure>')
     ticker_items = [f"UP TO {max_pct}% OFF SELECTED FURNITURE", "BEDS IN 999", "SOFAS IN 1999",
                     "FREE MATTRESS COMBOS"]
     if top_save_row:
@@ -782,28 +759,19 @@ def build_deals(cat, prod_by_path, cat_by_path, page_paths):
             wall_html += f'<figure class="deal-wall-item">{img}</figure>'
 
     main = f"""    <section class="deals-hero">
-      {sparks}
       <div class="container deals-hero-inner">
         <div class="deals-hero-copy">
           {breadcrumb_html([(cat["name"], None)], prefix)}
-          <p class="deals-eyebrow">✦ The big furniture sale ✦</p>
+          <p class="deals-eyebrow">The Furniture Sale</p>
           <h1>Furniture Deals <span class="deals-h1-accent">Dubai</span></h1>
           <p class="deals-hero-sub">{esc(cat.get("meta_description") or "")}</p>
-          <div class="deals-hero-chips">
-            <span class="deal-chip">⚡ Up to {max_pct}% off</span>
-            <span class="deal-chip">🛏 Beds from AED 999</span>
-            <span class="deal-chip">🎁 Free-mattress combos</span>
-          </div>
           <div class="hero-cta">
             <a class="btn btn-deal" href="#all-deals">Shop all deals ↓</a>
-            <a class="btn btn-ghost" href="{prefix}beds-in-999/">Beds in 999</a>
+            <a class="deals-text-link" href="{prefix}beds-in-999/">Beds from AED 999 \u2192</a>
           </div>
-          <p class="deals-hero-trust">✓ Made to order in the UAE &nbsp;·&nbsp; ✓ Your colour &amp; size &nbsp;·&nbsp; ✓ 12 interest-free payments on AED 600+</p>
+          <p class="deals-hero-trust">Made to order in the UAE \u2014 in your colour and size.</p>
         </div>
-        <div class="deals-collage">
-          {''.join(photos)}
-          <div class="deals-burst" aria-hidden="true"><span class="burst-star"></span><span class="burst-text">UP TO<small>{max_pct}%</small>OFF</span></div>
-        </div>
+        {hero_media}
       </div>
     </section>
     <div class="deals-ticker" aria-hidden="true">{ticker}</div>
