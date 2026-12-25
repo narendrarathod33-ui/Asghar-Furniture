@@ -21,7 +21,7 @@
   {"@context": "https://schema.org", "@type": "Product", "name": "Vida Platform Storage Bed", "sku": "AFBE29172", "image": ["https://www.asgharfurniture.ae/assets/img/products/vida-platform-storage-bed.webp", "https://www.asgharfurniture.ae/assets/img/gallery/product-images/vida-platform-storage-bed/Vida-Platform-Storage-Bed-2.webp", "https://www.asgharfurniture.ae/assets/img/gallery/product-images/vida-platform-storage-bed/Vida-Platform-Storage-Bed-3.webp", "https://www.asgharfurniture.ae/assets/img/gallery/product-images/vida-platform-storage-bed/Vida-Platform-Storage-Bed-1.webp", "https://www.asgharfurniture.ae/assets/img/gallery/product-images/vida-platform-storage-bed/Vida-Platform-Storage-Bed-5.webp"], "description": "Vida Platform Storage Bed a magnificent piece of furniture by Asghar Furniture, features a low button tufted headboard and a purely decent design to create a simple but charming atmosphere in your room. Vida Platform Storage Bed comes with a built-in pullout storage space spanning the width of the bed which provides a handsome storage capacity.\nSpecifications:\nModern & Contemporary Style\nLarge end opening drawer\nMaterial: solid wood, Plywood\nHeadboard Height From Floor: 125cm including 3cm legs\nUpholstery: Soft Linen Fabric\nSize: Queen, King, Super King\nCan be Customize In Any Color/Size\nBrowse More Product\nArm Chairs Chest Of Drawers Bedroom Sets Mattresses", "url": "https://www.asgharfurniture.ae/bed-room/beds/vida-platform-storage-bed/", "category": "Bedroom", "brand": {"@type": "Brand", "name": "Asghar Furniture"}, "offers": {"@type": "AggregateOffer", "url": "https://www.asgharfurniture.ae/bed-room/beds/vida-platform-storage-bed/", "priceCurrency": "AED", "availability": "https://schema.org/PreOrder", "itemCondition": "https://schema.org/NewCondition", "lowPrice": "1299.00", "highPrice": "1699.00", "offerCount": 9}}
   </script>
 </head>
-<body>
+<body data-root-prefix="../../../">
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="announce" role="region" aria-label="Promotion">
     <a href="../../../asghar-deal/">🎄 Christmas Sale — up to 50% off selected furniture</a>
@@ -35,6 +35,13 @@
       <a class="logo" href="../../../" aria-label="Asghar Furniture — home">
         <img class="site-logo" src="../../../assets/img/logo.svg" alt="Asghar Furniture" width="132" height="62">
       </a>
+      <form class="hdr-search" id="hdrSearch" action="../../../search/" method="get" role="search">
+        <div class="hdr-search-box">
+          <img src="../../../assets/img/header-opt/01_Search.svg" alt="" width="18" height="18" aria-hidden="true">
+          <input type="search" name="q" id="hdrSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+        </div>
+        <div class="hdr-suggest" id="hdrSuggest" hidden></div>
+      </form>
       <nav class="main-nav" id="mainNav" aria-label="Primary">
         <span class="nav-item"><a href="../../../living-room/">Living Room</a><span class="nav-sub"><a href="../../../living-room/accent-arm-chairs/">Accent Arm Chairs</a><a href="../../../living-room/arabic-majlis-collection/">Arabic / Majlis Collection</a><a href="../../../living-room/bar-chairs/">Bar Chairs</a><a href="../../../living-room/center-tables/">Center Tables</a><a href="../../../living-room/chaise-lounges/">Chaise Lounges</a><a href="../../../living-room/console-and-sideboards/">Console And Sideboards</a><a href="../../../living-room/daybeds/">Daybeds</a><a href="../../../living-room/dining-chairs/">Dining Chairs</a><a href="../../../living-room/dining-sets/">Dining Sets</a><a href="../../../living-room/dining-tables/">Dining Tables</a><a href="../../../living-room/loveseats/">Loveseats</a><a href="../../../living-room/partitions/">Partitions</a><a href="../../../living-room/sectional-sofas/">Sectional Sofas</a><a href="../../../living-room/sofas/">Sofas</a><a href="../../../living-room/tv-cabinets/">TV Cabinets</a></span></span>
         <span class="nav-item"><a href="../../../bed-room/">Bedroom</a><span class="nav-sub"><a href="../../../bed-room/bedroom-sets/">Bedroom Sets</a><a href="../../../bed-room/beds/">Beds</a><a href="../../../bed-room/bunk-beds/">Bunk Beds</a><a href="../../../bed-room/chest-of-drawers/">Chest Of Drawers</a><a href="../../../bed-room/computer-study-desks/">Computer Study Desks</a><a href="../../../bed-room/dressing-tables/">Dressing Tables</a><a href="../../../bed-room/mattresses/">Mattresses</a><a href="../../../bed-room/mirrors/">Mirrors</a><a href="../../../bed-room/nightstands/">Nightstands</a><a href="../../../bed-room/ottomans/">Ottomans</a><a href="../../../bed-room/wardrobes/">Wardrobes</a></span></span>
@@ -46,17 +53,28 @@
         <span class="nav-item"><a href="../../../asghar-deal/" class="nav-deal">Deals</a></span>
       </nav>
       <div class="header-actions">
-        <a href="../../../search/" aria-label="Search products">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        </a>
-        <a href="../../../cart/" aria-label="Cart">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartCount" hidden>0</span>
-        </a>
+        <button type="button" class="hdr-action hdr-search-btn" id="hdrSearchBtn" aria-label="Search"><img src="../../../assets/img/header-opt/01_Search.svg" alt="" width="18" height="18" aria-hidden="true"><span>Search</span></button>
+        <a class="hdr-action hdr-mini" href="../../../contact/" aria-label="Store Locator"><img src="../../../assets/img/header-opt/01_Location.svg" alt="" width="18" height="18" aria-hidden="true"><span>Store Locator</span></a>
+        <a class="hdr-action hdr-mini" href="tel:800274427" aria-label="Call 800274427"><img src="../../../assets/img/header-opt/01_Phone.svg" alt="" width="18" height="18" aria-hidden="true"><span>800274427</span></a>
+        <a class="hdr-action" href="../../../wishlist/" aria-label="Wishlist"><img src="../../../assets/img/header-opt/01_Like.svg" alt="" width="18" height="18" aria-hidden="true"><span>Wishlist</span></a>
+        <a class="hdr-action" href="../../../account/" aria-label="Account"><img src="../../../assets/img/header-opt/01_User.svg" alt="" width="18" height="18" aria-hidden="true"><span>Account</span></a>
+        <a class="hdr-action" href="../../../cart/" aria-label="Cart"><img src="../../../assets/img/header-opt/01_Shopping.svg" alt="" width="18" height="18" aria-hidden="true"><span>Cart</span><span class="cart-badge" id="cartCount" hidden>0</span></a>
       </div>
     </div>
   </header>
+  <div class="m-search" id="mobileSearch" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <form class="m-search-form" id="mSearchForm" action="../../../search/" method="get" role="search">
+      <div class="hdr-search-box">
+        <img src="../../../assets/img/header-opt/01_Search.svg" alt="" width="18" height="18" aria-hidden="true">
+        <input type="search" name="q" id="mSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+      </div>
+      <button type="submit" class="m-search-go">Search</button>
+      <button type="button" class="m-search-close" id="mSearchClose" aria-label="Close search">✕</button>
+    </form>
+    <div class="hdr-suggest m-suggest" id="mSuggest" hidden></div>
+  </div>
   <main id="main">
-    <section class="section pd-page" style="padding-top:36px" data-slug="vida-platform-storage-bed" data-path="bed-room/beds/vida-platform-storage-bed" data-name="Vida Platform Storage Bed" data-image="assets/img/products/vida-platform-storage-bed.webp" data-price="1299" data-price-high="1699" data-variant-map="{&quot;Queen- 160 x 200 cm|&quot;: 1299.0, &quot;King- 180 x 200 cm|&quot;: 1499.0, &quot;Super King- 200 x 200 cm|&quot;: 1699.0, &quot;Queen- 160 x 200 cm|Black&quot;: 1299.0, &quot;Queen- 160 x 200 cm|Grey&quot;: 1299.0, &quot;Queen- 160 x 200 cm|Navy Blue&quot;: 1299.0, &quot;King- 180 x 200 cm|Black&quot;: 1499.0, &quot;King- 180 x 200 cm|Grey&quot;: 1499.0, &quot;King- 180 x 200 cm|Navy Blue&quot;: 1499.0, &quot;Super King- 200 x 200 cm|Black&quot;: 1699.0, &quot;Super King- 200 x 200 cm|Grey&quot;: 1699.0, &quot;Super King- 200 x 200 cm|Navy Blue&quot;: 1699.0}" data-compare-map="{}">
+    <section class="section pd-page" style="padding-top:36px" data-slug="vida-platform-storage-bed" data-path="bed-room/beds/vida-platform-storage-bed" data-name="Vida Platform Storage Bed" data-image="assets/img/products/vida-platform-storage-bed.webp" data-price="1299" data-price-high="1699" data-prefix="../../../" data-variant-map="{&quot;Queen- 160 x 200 cm|&quot;: 1299.0, &quot;King- 180 x 200 cm|&quot;: 1499.0, &quot;Super King- 200 x 200 cm|&quot;: 1699.0, &quot;Queen- 160 x 200 cm|Black&quot;: 1299.0, &quot;Queen- 160 x 200 cm|Grey&quot;: 1299.0, &quot;Queen- 160 x 200 cm|Navy Blue&quot;: 1299.0, &quot;King- 180 x 200 cm|Black&quot;: 1499.0, &quot;King- 180 x 200 cm|Grey&quot;: 1499.0, &quot;King- 180 x 200 cm|Navy Blue&quot;: 1499.0, &quot;Super King- 200 x 200 cm|Black&quot;: 1699.0, &quot;Super King- 200 x 200 cm|Grey&quot;: 1699.0, &quot;Super King- 200 x 200 cm|Navy Blue&quot;: 1699.0}" data-compare-map="{}">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><button type="button" class="back-btn" data-back data-fallback="../../../" aria-label="Go back to previous page">← Back</button><a href="../../../">Home</a><span class="sep">›</span><a href="../../../bed-room/">Bedroom</a><span class="sep">›</span><a href="../../../bed-room/beds/">Beds</a><span class="sep">›</span><span aria-current="page">Vida Platform Storage Bed</span></nav>
         <div class="product-layout">
@@ -78,7 +96,7 @@
             <p class="pd-sku">SKU: AFBE29172
              · <a href="../../../bed-room/beds/">Bedroom</a></p>
             <div class="pd-buybox" id="pdBuyBox">
-              <p class="pd-price"><span class="from">From</span> <span class="aed">AED</span> 1,299.00</p>
+              <p class="pd-price"><span class="from">From</span> <span class="aed">AED</span> 1,299.00</p><p class="pd-vat-note">Inclusive of VAT</p>
               <p class="pd-install">or 12 interest-free payments of <strong>AED 108.00</strong> — Shop now, pay later</p>
               
               <p class="pd-price-note">9 size / option combinations — final price depends on the size you choose.</p>
@@ -91,9 +109,11 @@
               <div class="pd-option-wrap"><label>Size <select id="pdSize" data-opt><option value="Queen- 160 x 200 cm" data-price="1299">Queen- 160 x 200 cm — AED 1,299</option><option value="King- 180 x 200 cm" data-price="1499">King- 180 x 200 cm — AED 1,499</option><option value="Super King- 200 x 200 cm" data-price="1699">Super King- 200 x 200 cm — AED 1,699</option></select></label></div><div class="pd-option-wrap"><label>Color / Finish <select id="pdOption" data-opt><option value="Black" data-price="1299">Black — AED 1,299</option><option value="Grey" data-price="1299">Grey — AED 1,299</option><option value="Navy Blue" data-price="1299">Navy Blue — AED 1,299</option></select></label></div>
               <div class="pd-buyrow">
                 <div class="pd-qty"><button type="button" id="pdQtyMinus" aria-label="Decrease quantity">&#8722;</button><input id="pdQty" type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" id="pdQtyPlus" aria-label="Increase quantity">+</button></div>
-                <a class="btn btn-gold" href="../../../cart/?add=vida-platform-storage-bed" data-add-to-cart data-slug="vida-platform-storage-bed" data-name="Vida Platform Storage Bed" data-price="1299" data-image="assets/img/products/vida-platform-storage-bed.webp">Add to Cart</a>
-                <a class="btn btn-dark" href="../../../contact/">Enquire Now</a>
-                <a class="btn btn-whatsapp" data-wa data-wa-base="Hi Asghar Furniture, I am interested in the Vida Platform Storage Bed (SKU AFBE29172). Please share price and customization details." href="https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%20am%20interested%20in%20the%20Vida%20Platform%20Storage%20Bed%20%28SKU%20AFBE29172%29.%20Please%20share%20price%20and%20customization%20details." target="_blank" rel="noopener">WhatsApp Us</a>
+                <button type="button" class="pd-btn-add" data-add-to-cart data-slug="vida-platform-storage-bed" data-name="Vida Platform Storage Bed" data-price="1299" data-image="assets/img/products/vida-platform-storage-bed.webp" data-sku="AFBE29172">ADD TO CART</button>
+              </div>
+              <div class="pd-two-btns">
+                <button type="button" class="pd-btn-cust" id="custOpen">CUSTOMIZATION</button>
+                <button type="button" class="pd-btn-buy" data-buy-now data-add-to-cart data-slug="vida-platform-storage-bed" data-name="Vida Platform Storage Bed" data-price="1299" data-image="assets/img/products/vida-platform-storage-bed.webp" data-sku="AFBE29172">BUY NOW</button>
               </div>
             </div>
             <div class="pd-trust"><div><img src="../../../assets/img/features/truck.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Free Delivery</strong>within 5–7 working days</span></div><div><img src="../../../assets/img/features/uae.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Made in the UAE</strong>crafted to order</span></div><div><img src="../../../assets/img/features/time.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Shop Now, Pay Later</strong>12 interest-free installments</span></div><div><img src="../../../assets/img/features/customer.svg" alt="" width="34" height="34" loading="lazy"><span><strong>500K+</strong>happy customers</span></div></div>
@@ -120,13 +140,31 @@
       <button type="button" class="pd-lb-btn pd-lb-next" aria-label="Next photo">&#8250;</button>
       <p class="pd-lb-count"></p>
     </div>
-      <div class="pd-bar" id="pdStickyBar">
-      <div class="pd-bar-inner">
-        <img src="../../../assets/img/products/vida-platform-storage-bed.webp" alt="" width="46" height="46" loading="lazy">
-        <div class="pd-bar-info"><strong>Vida Platform Storage Bed</strong><span class="pd-bar-price">From AED 1,299.00 · Made to order</span></div>
-        <a class="btn btn-gold" href="../../../cart/?add=vida-platform-storage-bed" data-add-to-cart data-slug="vida-platform-storage-bed" data-name="Vida Platform Storage Bed" data-price="1299" data-image="assets/img/products/vida-platform-storage-bed.webp">Add to Cart</a>
-        <a class="btn btn-dark" href="../../../contact/">Enquire</a>
+      <div class="cust-overlay" id="custModal" hidden role="dialog" aria-modal="true" aria-label="Customize this furniture">
+      <div class="cust-modal">
+        <button type="button" class="cust-close" id="custClose" aria-label="Close customization form">&#215;</button>
+        <div class="cust-body">
+          <h2>Want to customize your furniture?</h2>
+          <p class="cust-sub">Fill out the form, and we'll get back to you shortly.</p>
+          <form class="cust-form" id="custForm" data-product-name="Vida Platform Storage Bed" data-product-sku="AFBE29172">
+            <div class="cust-row">
+              <input required type="text" name="fullName" placeholder="Full Name" aria-label="Full Name">
+              <div class="cust-phone-wrap"><span class="cust-phone-prefix">+971</span><input required type="tel" name="phone" placeholder="Phone number" aria-label="Phone number"></div>
+            </div>
+            <input required type="email" name="email" placeholder="Email" aria-label="Email">
+            <textarea required name="details" rows="5" placeholder="Please describe the customization details" aria-label="Please describe the customization details"></textarea>
+            <label class="cust-file-label"><span>Please attach a reference image (if any):</span>
+              <div class="cust-file-row"><button type="button" class="cust-file-btn" id="custFileBtn">Choose File</button><span class="cust-file-name" id="custFileName">No file chosen</span></div>
+              <input class="cust-file-input" type="file" id="custFileInput" accept="image/*" aria-label="Attach a reference image">
+            </label>
+            <p class="cust-error" id="custError" hidden></p>
+            <button type="submit" class="cust-submit" id="custSubmit">SEND</button>
+          </form>
+        </div>
       </div>
+    </div>
+      <div class="pd-bar" id="pdStickyBar" data-pdpbar="1">
+      <button type="button" class="pd-mob-add" data-add-to-cart data-slug="vida-platform-storage-bed" data-name="Vida Platform Storage Bed" data-price="1299" data-image="assets/img/products/vida-platform-storage-bed.webp" data-sku="AFBE29172" aria-label="Add to cart">ADD TO CART</button>
     </div>
     </section>
     <section class="section section-alt related"><div class="container"><div class="section-head"><h2>You May Also Like</h2></div><div class="product-grid"><article class="card" data-name="Acel Rolled Top Bed" data-price="1199">
@@ -150,51 +188,81 @@
               <p class="price"><span class="from">From</span> <span class="aed">AED</span> 1,199.00</p>
             </article></div></div></section>
   </main>
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="logo light" href="../../../" aria-label="Asghar Furniture — home">
-          <img class="footer-logo" src="../../../assets/img/footer-logo.png" alt="Asghar Furniture" width="300" height="141">
-        </a>
-        <p>Custom furniture crafted in the UAE since 1977. Choose fabric, color, style and dimensions — furniture that’s truly yours.</p>
+  <footer class="af-footer">
+    <section class="af-nl-wrap" aria-label="Newsletter signup"><div class="af-nl-inner">
+      <h3 class="af-nl-title">Sign up to our newsletter</h3>
+      <p class="af-nl-sub">Get the latest news and special offers</p>
+      <form class="nl-form" novalidate><div class="af-nl-row"><input class="nl-email" type="email" placeholder="Your email address" aria-label="Email address" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../../../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../../../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" hidden></p></form>
+    </div></section>
+    <section class="af-partners-wrap">
+      <p class="af-partners-title">PARTNERED WITH</p>
+      <div class="af-partners-row"><div class="af-partners-left"><a href="https://www.noon.com/uae-en/asghar_furniture/" target="_blank" rel="noopener noreferrer"><img src="../../../assets/img/footer-opt/noon-ae.webp" alt="Noon" width="140" height="64" loading="lazy"></a><a href="https://www.amazon.ae/s?k=asghar+furniture&amp;crid=LH9O9H7DE8B7&amp;sprefix=asghar+furniture%2Caps%2C155&amp;ref=nb_sb_noss_1" target="_blank" rel="noopener noreferrer"><img src="../../../assets/img/footer-opt/Amazon.webp" alt="Amazon" width="140" height="64" loading="lazy"></a><a href="https://www.fazaa.ae/offers/view/asghar-furniture" target="_blank" rel="noopener noreferrer"><img src="../../../assets/img/footer-opt/Fazaa.webp" alt="Fazaa" width="140" height="64" loading="lazy"></a></div><div></div><div class="af-partners-right"><a href="../../../awards/" target="_blank" rel="noopener noreferrer"><img src="../../../assets/img/footer-opt/Certificates.webp" alt="Certificates" width="360" height="64" loading="lazy"></a></div></div>
+    </section>
+    <section class="af-grid">
+      <div class="af-brand">
+        <div><a href="../../../" aria-label="Asghar Furniture"><img src="../../../assets/img/footer-opt/AF-Logo.png" alt="Asghar Furniture" width="240" height="120" loading="lazy"></a></div>
+        <div class="af-brand-div"></div>
+        <div><a href="../../../awards/"><img src="../../../assets/img/footer-opt/Footer-Logos-1.webp" alt="Awards &amp; Years" width="240" height="120" loading="lazy"></a></div>
+        <div class="af-brand-div"></div>
+        <div class="af-app-badges">
+          <a href="https://apps.apple.com/us/app/asghar-furniture/id6758392207" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store" title="Download on the App Store"><img src="../../../assets/img/footer-opt/App-Store.webp" alt="Download on the App Store" loading="lazy"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.asgharfurniture.app" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play" title="Get it on Google Play"><img src="../../../assets/img/footer-opt/Google-play.webp" alt="Get it on Google Play" loading="lazy"></a>
+        </div>
       </div>
-      <nav aria-label="Shop">
-        <h3>Shop</h3>
-        <a href="../../../living-room/">Living Room</a>
-        <a href="../../../bed-room/">Bedroom</a>
-        <a href="../../../dining-sets/">Dining Sets</a>
-        <a href="../../../arabic-majlis-collection/">Majlis Collection</a>
-        <a href="../../../tv-cabinets/">TV Cabinets</a>
-        <a href="../../../sectional-sofas/">Sectional Sofas</a>
-      </nav>
-      <nav aria-label="Services">
-        <h3>Services</h3>
-        <a href="../../../enquiry/flooring/">Flooring</a>
-        <a href="../../../enquiry/curtains/">Curtains</a>
-        <a href="../../../enquiry/wallpapers/">Wallpaper &amp; Wall Paneling</a>
-        <a href="../../../enquiry/wall-art/">Wall Art</a>
-        <a href="../../../kids-furniture/">Kids Furniture</a>
-        <a href="../../../furniture-packages/">Furniture Packages</a>
-        <a href="../../../custom-furniture/">Custom Furniture</a>
-        <a href="../../../free-interior-services/">Free Interior Services</a>
-        <a href="../../../b2b-services/">B2B Services</a>
-      </nav>
-      <nav aria-label="Company">
-        <h3>Company</h3>
-        <a href="../../../blog/">News &amp; Blogs</a>
-        <a href="../../../new-arrival/">New Arrivals</a>
-        <a href="../../../asghar-deal/">Deals</a>
-        <a href="../../../shop-catalog/">Shop All</a>
-        <a href="../../../asghar-rewards/">Asghar Rewards</a>
-        <a href="../../../awards/">Awards &amp; Certifications</a>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <p>© <span id="year">2026</span> Asghar Furniture. All rights reserved. · Made in the UAE 🇦🇪</p>
-      </div>
-    </div>
+      <div class="af-col"><h4><a href="../../../bed-room/">Bedrooms</a></h4><ul><li><a href="../../../wall-panel-beds/">Wall Panel Beds</a></li><li><a href="../../../beds/">Beds</a></li><li><a href="../../../chest-of-drawers/">Chests Of Drawers</a></li><li><a href="../../../mirrors/">Mirrors</a></li><li><a href="../../../dressing-tables/">Dressing Tables</a></li><li><a href="../../../ottomans/">Ottomans</a></li><li><a href="../../../shoe-cabinets/">Shoe Cabinets</a></li><li><a href="../../../bunk-beds/">Bunk Beds</a></li><li><a href="../../../bedroom-sets/">Bedroom Sets</a></li><li><a href="../../../wardrobes/">Wardrobes</a></li><li><a href="../../../computer-study-desks/">Study Desks</a></li><li><a href="../../../mattresses/">Mattresses</a></li><li><a href="../../../nightstands/">Nightstands</a></li></ul></div>
+      <div class="af-col"><h4><a href="../../../living-room/">Living Rooms</a></h4><ul><li><a href="../../../arabic-majlis-collection/">Arabic / Majlis Collection</a></li><li><a href="../../../sofas/">Sofas</a></li><li><a href="../../../accent-arm-chairs/">Accent / Arm Chairs</a></li><li><a href="../../../chaise-lounges/">Chaises</a></li><li><a href="../../../sectional-sofas/">Sectional Sofas</a></li><li><a href="../../../daybeds/">Daybeds</a></li><li><a href="../../../nest-of-tables/">Nest of Tables</a></li><li><a href="../../../cushions/">Cushions</a></li><li><a href="../../../dining-tables/">Dining Tables</a></li><li><a href="../../../loveseats/">Loveseats</a></li><li><a href="../../../tv-cabinets/">TV Cabinets</a></li><li><a href="../../../bar-chairs/">Bar Chairs</a></li><li><a href="../../../dining-sets/">Dining Sets</a></li></ul></div>
+      <div class="af-col"><h4>Quick Links</h4><ul><li><a href="../../../furniture-packages/">Furniture Packages</a></li><li><a href="../../../blog/">Blogs</a></li><li><a href="../../../storage-furniture/">Storage Furniture</a></li><li><a href="../../../enquiry/curtains/">Curtain</a></li><li><a href="../../../blog/how-to-design-your-dream-home-with-bespoke-furniture-create-an-unparalleled-space/">Bespoke Furniture</a></li><li><a href="../../../enquiry/flooring/">Flooring</a></li><li><a href="../../../order-tracking/">Track your order</a></li><li><a href="../../../enquiry/wallpapers/">Wallpaper</a></li><li><a href="../../../home-office/">Home Office</a></li><li><a href="../../../asghar-deal/">Christmas Deals</a></li><li><a href="../../../new-arrival/">New Arrivals</a></li><li><a href="../../../kids-furniture/">Kids Furniture</a></li><li><a href="../../../partitions/">Partitions</a></li></ul></div>
+      <div class="af-col"><h4>Company</h4><ul><li><a href="../../../asghar-rewards/">Asghar Rewards</a></li><li><a href="../../../terms-and-conditions/">Terms and Conditions</a></li><li><a href="../../../awards/">Awards</a></li><li><a href="../../../privacy-policy/">Privacy Policy</a></li><li><a href="../../../cookie-policy/">Cookie Policy</a></li><li><a href="../../../shipping/">Shipping</a></li><li><a href="../../../work-with-us/">Work with Us</a></li><li><a href="../../../about/">About Us</a></li><li><a href="../../../frequently-asked-questions/">FAQs</a></li><li><a href="../../../contact/">Contact Us</a></li><li><a href="../../../b2b-services/">B2B Services</a></li><li><a href="../../../free-interior-services/">Free Interior Services</a></li></ul></div>
+    </section>
+    <section class="af-bottom">
+      <div class="af-payments"><img src="../../../assets/img/footer-opt/Payments-2.webp" alt="Payment Methods" width="260" height="36" loading="lazy"></div>
+      <div class="af-follow"><span class="af-follow-label">FOLLOW US</span><div class="af-socials"><a href="https://www.facebook.com/asgharfurnitureuae/" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="Facebook" title="Facebook"><img src="../../../assets/img/footer-opt/facebook.png" alt="Facebook" width="18" height="18" loading="lazy"></a><a href="https://www.instagram.com/asgharfurniture/" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="Instagram" title="Instagram"><img src="../../../assets/img/footer-opt/instagram.png" alt="Instagram" width="18" height="18" loading="lazy"></a><a href="https://x.com/AsgharFurniture" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="X (Twitter)" title="X (Twitter)"><img src="../../../assets/img/footer-opt/x.png" alt="X (Twitter)" width="18" height="18" loading="lazy"></a><a href="https://www.youtube.com/@asgharfurniture920" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="YouTube" title="YouTube"><img src="../../../assets/img/footer-opt/youtube.png" alt="YouTube" width="18" height="18" loading="lazy"></a><a href="https://www.tiktok.com/@asgharfurniturellc" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="TikTok" title="TikTok"><img src="../../../assets/img/footer-opt/tik-tok.png" alt="TikTok" width="18" height="18" loading="lazy"></a><a href="https://www.linkedin.com/company/asghar-furniture/" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="LinkedIn" title="LinkedIn"><img src="../../../assets/img/footer-opt/linkedin.png" alt="LinkedIn" width="18" height="18" loading="lazy"></a><a href="https://www.pinterest.com/asgharfurnituretrading/_created/" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="Pinterest" title="Pinterest"><img src="../../../assets/img/footer-opt/pinterest.png" alt="Pinterest" width="18" height="18" loading="lazy"></a><a href="https://www.snapchat.com/@asgharfurni1977" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="Snapchat" title="Snapchat"><img src="../../../assets/img/footer-opt/Untitled-design-2.png" alt="Snapchat" width="18" height="18" loading="lazy"></a></div></div>
+      <div class="af-copy">© Copyright 2026 Asghar Furniture LLC – All Rights Reserved.</div>
+    </section>
   </footer>
+  <div class="af-footer-m">
+    <section class="af-nl-wrap" aria-label="Newsletter signup"><div class="af-nl-inner">
+      <h3 class="af-nl-title">Sign up to our newsletter</h3>
+      <p class="af-nl-sub">Get the latest news and special offers</p>
+      <form class="nl-form" novalidate><div class="af-nl-row"><input class="nl-email" type="email" placeholder="Your email address" aria-label="Email address" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../../../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../../../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" hidden></p></form>
+    </div></section>
+    <section class="af-m-partners">
+      <p class="af-partners-title">PARTNERED WITH</p>
+      <div class="af-m-partners-row"><div class="af-partners-left"><a href="https://www.noon.com/uae-en/asghar_furniture/" target="_blank" rel="noopener noreferrer"><img src="../../../assets/img/footer-opt/noon-ae.webp" alt="Noon" width="140" height="64" loading="lazy"></a><a href="https://www.amazon.ae/s?k=asghar+furniture&amp;crid=LH9O9H7DE8B7&amp;sprefix=asghar+furniture%2Caps%2C155&amp;ref=nb_sb_noss_1" target="_blank" rel="noopener noreferrer"><img src="../../../assets/img/footer-opt/Amazon.webp" alt="Amazon" width="140" height="64" loading="lazy"></a><a href="https://www.fazaa.ae/offers/view/asghar-furniture" target="_blank" rel="noopener noreferrer"><img src="../../../assets/img/footer-opt/Fazaa.webp" alt="Fazaa" width="140" height="64" loading="lazy"></a></div><div></div><div class="af-partners-right"><a href="../../../awards/" target="_blank" rel="noopener noreferrer"><img src="../../../assets/img/footer-opt/Certificates.webp" alt="Certificates" width="360" height="64" loading="lazy"></a></div></div>
+    </section>
+    <div class="af-m-brand">
+      <a href="../../../" aria-label="Asghar Furniture"><img src="../../../assets/img/footer-opt/AF-Logo.png" alt="Asghar Furniture" width="200" height="94" loading="lazy"></a>
+      <div class="af-m-app-badges">
+        <a href="https://apps.apple.com/us/app/asghar-furniture/id6758392207" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><img src="../../../assets/img/footer-opt/App-Store.webp" alt="Download on the App Store" loading="lazy"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.asgharfurniture.app" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play"><img src="../../../assets/img/footer-opt/Google-play.webp" alt="Get it on Google Play" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="af-m-accs">
+      <details class="af-acc"><summary class="af-acc-head">Bedrooms<span class="af-acc-icon" aria-hidden="true">+</span></summary><ul class="af-acc-list"><li><a href="../../../wall-panel-beds/">Wall Panel Beds</a></li><li><a href="../../../beds/">Beds</a></li><li><a href="../../../chest-of-drawers/">Chests Of Drawers</a></li><li><a href="../../../mirrors/">Mirrors</a></li><li><a href="../../../dressing-tables/">Dressing Tables</a></li><li><a href="../../../ottomans/">Ottomans</a></li><li><a href="../../../shoe-cabinets/">Shoe Cabinets</a></li><li><a href="../../../bunk-beds/">Bunk Beds</a></li><li><a href="../../../bedroom-sets/">Bedroom Sets</a></li><li><a href="../../../wardrobes/">Wardrobes</a></li><li><a href="../../../computer-study-desks/">Study Desks</a></li><li><a href="../../../mattresses/">Mattresses</a></li><li><a href="../../../nightstands/">Nightstands</a></li></ul></details>
+      <details class="af-acc"><summary class="af-acc-head">Living Rooms<span class="af-acc-icon" aria-hidden="true">+</span></summary><ul class="af-acc-list"><li><a href="../../../arabic-majlis-collection/">Arabic / Majlis Collection</a></li><li><a href="../../../sofas/">Sofas</a></li><li><a href="../../../accent-arm-chairs/">Accent / Arm Chairs</a></li><li><a href="../../../chaise-lounges/">Chaises</a></li><li><a href="../../../sectional-sofas/">Sectional Sofas</a></li><li><a href="../../../daybeds/">Daybeds</a></li><li><a href="../../../nest-of-tables/">Nest of Tables</a></li><li><a href="../../../cushions/">Cushions</a></li><li><a href="../../../dining-tables/">Dining Tables</a></li><li><a href="../../../loveseats/">Loveseats</a></li><li><a href="../../../tv-cabinets/">TV Cabinets</a></li><li><a href="../../../bar-chairs/">Bar Chairs</a></li><li><a href="../../../dining-sets/">Dining Sets</a></li></ul></details>
+      <details class="af-acc"><summary class="af-acc-head">Quick Links<span class="af-acc-icon" aria-hidden="true">+</span></summary><ul class="af-acc-list"><li><a href="../../../furniture-packages/">Furniture Packages</a></li><li><a href="../../../blog/">Blogs</a></li><li><a href="../../../storage-furniture/">Storage Furniture</a></li><li><a href="../../../enquiry/curtains/">Curtain</a></li><li><a href="../../../blog/how-to-design-your-dream-home-with-bespoke-furniture-create-an-unparalleled-space/">Bespoke Furniture</a></li><li><a href="../../../enquiry/flooring/">Flooring</a></li><li><a href="../../../order-tracking/">Track your order</a></li><li><a href="../../../enquiry/wallpapers/">Wallpaper</a></li><li><a href="../../../home-office/">Home Office</a></li><li><a href="../../../asghar-deal/">Christmas Deals</a></li><li><a href="../../../new-arrival/">New Arrivals</a></li><li><a href="../../../kids-furniture/">Kids Furniture</a></li><li><a href="../../../partitions/">Partitions</a></li></ul></details>
+      <details class="af-acc"><summary class="af-acc-head">Company<span class="af-acc-icon" aria-hidden="true">+</span></summary><ul class="af-acc-list"><li><a href="../../../asghar-rewards/">Asghar Rewards</a></li><li><a href="../../../terms-and-conditions/">Terms and Conditions</a></li><li><a href="../../../awards/">Awards</a></li><li><a href="../../../privacy-policy/">Privacy Policy</a></li><li><a href="../../../cookie-policy/">Cookie Policy</a></li><li><a href="../../../shipping/">Shipping</a></li><li><a href="../../../work-with-us/">Work with Us</a></li><li><a href="../../../about/">About Us</a></li><li><a href="../../../frequently-asked-questions/">FAQs</a></li><li><a href="../../../contact/">Contact Us</a></li><li><a href="../../../b2b-services/">B2B Services</a></li><li><a href="../../../free-interior-services/">Free Interior Services</a></li></ul></details>
+    </div>
+    <div class="af-m-bottom">
+      <img class="af-m-payments" src="../../../assets/img/footer-opt/Payments-2.webp" alt="Payment Methods" width="260" height="36" loading="lazy">
+      <div class="af-follow"><span class="af-follow-label">FOLLOW US</span><div class="af-socials"><a href="https://www.facebook.com/asgharfurnitureuae/" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="Facebook" title="Facebook"><img src="../../../assets/img/footer-opt/facebook.png" alt="Facebook" width="18" height="18" loading="lazy"></a><a href="https://www.instagram.com/asgharfurniture/" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="Instagram" title="Instagram"><img src="../../../assets/img/footer-opt/instagram.png" alt="Instagram" width="18" height="18" loading="lazy"></a><a href="https://x.com/AsgharFurniture" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="X (Twitter)" title="X (Twitter)"><img src="../../../assets/img/footer-opt/x.png" alt="X (Twitter)" width="18" height="18" loading="lazy"></a><a href="https://www.youtube.com/@asgharfurniture920" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="YouTube" title="YouTube"><img src="../../../assets/img/footer-opt/youtube.png" alt="YouTube" width="18" height="18" loading="lazy"></a><a href="https://www.tiktok.com/@asgharfurniturellc" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="TikTok" title="TikTok"><img src="../../../assets/img/footer-opt/tik-tok.png" alt="TikTok" width="18" height="18" loading="lazy"></a><a href="https://www.linkedin.com/company/asghar-furniture/" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="LinkedIn" title="LinkedIn"><img src="../../../assets/img/footer-opt/linkedin.png" alt="LinkedIn" width="18" height="18" loading="lazy"></a><a href="https://www.pinterest.com/asgharfurnituretrading/_created/" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="Pinterest" title="Pinterest"><img src="../../../assets/img/footer-opt/pinterest.png" alt="Pinterest" width="18" height="18" loading="lazy"></a><a href="https://www.snapchat.com/@asgharfurni1977" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="Snapchat" title="Snapchat"><img src="../../../assets/img/footer-opt/Untitled-design-2.png" alt="Snapchat" width="18" height="18" loading="lazy"></a></div></div>
+      <p class="af-m-copy">© Copyright 2026 Asghar Furniture LLC – All Rights Reserved.</p>
+    </div>
+  </div>
+  <a class="wa-fab" href="https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+  <div class="mini-overlay" id="miniOverlay" hidden></div>
+  <aside class="mini-drawer" id="miniDrawer" aria-hidden="true" role="dialog" aria-label="Mini cart" tabindex="-1">
+    <div class="mini-handle" aria-hidden="true"></div>
+    <div class="mini-topbar">
+      <div class="mini-titlearea"><div class="mini-htitle">Your cart</div><div class="mini-subtitle" id="miniSubtitle">Cart is empty</div></div>
+      <button type="button" class="mini-close" id="miniClose" aria-label="Close">✕</button>
+    </div>
+    <div class="mini-content" id="miniContent"></div>
+    <div class="mini-footer">
+      <button type="button" class="mini-btn mini-btn-primary" id="miniCheckout" disabled>Checkout</button>
+      <button type="button" class="mini-btn mini-btn-ghost" id="miniViewCart" disabled>View cart</button>
+    </div>
+  </aside>
   <button class="back-fab" data-back data-fallback="../../../" aria-label="Go back to previous page">← Back</button>
   <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
   <script src="../../../assets/js/main.js" defer></script>

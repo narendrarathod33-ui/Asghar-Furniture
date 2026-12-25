@@ -178,87 +178,249 @@
   }
   function closestEl(el, sel) { return el && el.closest ? el.closest(sel) : null; }
 
-  /* ----- Cart (localStorage) ----- */
+  /* ----- Cart (official af_cart_v1 store) ----- */
   var CART_KEY = "af_cart_v1";
-  function loadCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
-  function saveCart(c) { try { localStorage.setItem(CART_KEY, JSON.stringify(c)); } catch (e) {} }
+  function rootPrefix() {
+    var p = document.body && document.body.getAttribute("data-root-prefix");
+    return p || "../";
+  }
+  function dirhamIcon(size) {
+    size = size || 18;
+    return '<img class="aed-icon" src="' + rootPrefix() + 'assets/img/icons/uae-dirham.png" alt="AED" width="' + size + '" height="' + size + '">';
+  }
+  function priceHtml(amount, currency) {
+    if (currency && currency !== "AED") return escHtml(currency) + " " + fmtMoney(amount);
+    return '<span class="price-wrap">' + dirhamIcon() + fmtMoney(amount) + "</span>";
+  }
+  function cartKeyFor(item) {
+    var attrs = item.attrs && Object.keys(item.attrs).length ? JSON.stringify(item.attrs) : "";
+    return (item.productId || item.slug || "") + "::" + (item.variantId || "") + "::" + attrs;
+  }
+  function normalizeItem(it) {
+    if (!it) return null;
+    if (it.title || it.productId) {
+      it.productId = String(it.productId || it.slug || "");
+      it.title = it.title || it.name || "";
+      it.attrs = it.attrs || {};
+      it.currency = it.currency || "AED";
+      it.qty = Math.max(1, Math.floor(it.qty || 1));
+      it.price = parseFloat(it.price) || 0;
+      if (!it.key) it.key = cartKeyFor(it);
+      return it;
+    }
+    var out = {
+      productId: String(it.slug || ""), slug: it.slug || "", title: it.name || "",
+      sku: "", price: parseFloat(it.price) || 0, compareAtPrice: null,
+      qty: Math.max(1, Math.floor(it.qty || 1)), image: it.image || "",
+      currency: "AED", variantId: null, href: "", attrs: {}, option: it.option || ""
+    };
+    out.key = cartKeyFor(out);
+    return out;
+  }
+  function loadCartItems() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(CART_KEY)); } catch (e) {}
+    var arr = [];
+    if (Array.isArray(raw)) arr = raw;
+    else if (raw && Array.isArray(raw.items)) arr = raw.items;
+    var out = [];
+    arr.forEach(function (it) { var n = normalizeItem(it); if (n) out.push(n); });
+    return out;
+  }
+  function saveCartItems(items) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify({ items: items })); } catch (e) {}
+    updateBadge();
+  }
+  function cartSubtotal(items) { return (items || loadCartItems()).reduce(function (s, i) { return s + (i.price || 0) * (i.qty || 0); }, 0); }
+  function cartCountItems(items) { return (items || loadCartItems()).reduce(function (s, i) { return s + (i.qty || 0); }, 0); }
+  function addCartItem(item) {
+    var items = loadCartItems();
+    item.key = cartKeyFor(item);
+    var found = null;
+    for (var i = 0; i < items.length; i++) if (items[i].key === item.key) { found = items[i]; break; }
+    if (found) found.qty += item.qty > 0 ? item.qty : 1;
+    else items.push(item);
+    saveCartItems(items);
+    return item.key;
+  }
+  function updateCartQty(key, qty) {
+    var items = loadCartItems();
+    for (var i = 0; i < items.length; i++) if (items[i].key === key) items[i].qty = Math.max(1, Math.floor(qty || 1));
+    saveCartItems(items);
+  }
+  function removeCartItem(key) { saveCartItems(loadCartItems().filter(function (i) { return i.key !== key; })); }
+  function clearCart() { saveCartItems([]); }
   function updateBadge() {
     var b = document.getElementById("cartCount"); if (!b) return;
-    var n = loadCart().reduce(function (s, i) { return s + (+i.qty || 0); }, 0);
+    var n = cartCountItems();
     b.textContent = n; b.hidden = n === 0;
+    b.setAttribute("aria-label", n + " items in cart");
   }
-  function addToCart(item) {
-    var cart = loadCart(), found = null;
-    for (var i = 0; i < cart.length; i++) {
-      if (cart[i].slug === item.slug && cart[i].option === item.option) { found = cart[i]; break; }
+  function refreshCartUI() { updateBadge(); renderCartPage(); renderMiniCart(); }
+  window.AF_CART = {
+    items: loadCartItems, save: saveCartItems, add: addCartItem, updateQty: updateCartQty,
+    remove: removeCartItem, clear: clearCart, subtotal: cartSubtotal, count: cartCountItems,
+    keyFor: cartKeyFor, priceHtml: priceHtml, fmt: fmtMoney, rootPrefix: rootPrefix, refresh: refreshCartUI
+  };
+  window.addEventListener("storage", function (e) { if (e.key === CART_KEY) refreshCartUI(); });
+  function attrsLine(it) {
+    var a = it.attrs || {}, parts = [];
+    var size = a.size || a.Size, color = a.color || a.Color || a.colour || a.Colour;
+    if (size) parts.push("Size: " + size);
+    if (color) parts.push("Color: " + color);
+    Object.keys(a).forEach(function (k) {
+      var lk = k.toLowerCase();
+      if (lk === "size" || lk === "color" || lk === "colour") return;
+      if (a[k]) parts.push(k + ": " + a[k]);
+    });
+    if (parts.length) return parts.join(" • ");
+    return it.option || "";
+  }
+  /* ----- Mini cart drawer (official "Your cart" drawer) ----- */
+  var miniDrawer = document.getElementById("miniDrawer"), miniOverlay = document.getElementById("miniOverlay");
+  var latestKey = null;
+  function renderMiniCart() {
+    if (!miniDrawer) return;
+    var items = loadCartItems();
+    var sub = document.getElementById("miniSubtitle"), content = document.getElementById("miniContent");
+    var btnCo = document.getElementById("miniCheckout"), btnVc = document.getElementById("miniViewCart");
+    if (sub) sub.textContent = items.length ? (items.length + " item" + (items.length === 1 ? "" : "s") + " in cart") : "Cart is empty";
+    if (btnCo) btnCo.disabled = !items.length;
+    if (btnVc) btnVc.disabled = !items.length;
+    if (!content) return;
+    if (!items.length) { content.innerHTML = '<div class="mini-empty">Your cart is empty.</div>'; return; }
+    var ordered = items.slice();
+    if (latestKey) {
+      var li = -1;
+      ordered.forEach(function (it, i) { if (it.key === latestKey) li = i; });
+      if (li > 0) ordered.splice(0, 0, ordered.splice(li, 1)[0]);
     }
-    if (found) found.qty = Math.min(99, found.qty + item.qty); else cart.push(item);
-    saveCart(cart); updateBadge();
+    var html = '<div class="mini-list">';
+    ordered.forEach(function (it) {
+      var line = (it.price || 0) * (it.qty || 0);
+      html += '<div class="mini-row' + (it.key === latestKey ? " mini-latest" : "") + '" data-key="' + escHtml(it.key) + '">'
+        + '<div class="mini-thumb">' + (it.image ? '<img src="' + rootPrefix() + escHtml(it.image) + '" alt="' + escHtml(it.title) + '">' : "") + "</div>"
+        + '<div class="mini-info"><div class="mini-ptitle">' + escHtml(it.title) + "</div>"
+        + (attrsLine(it) ? '<div class="mini-attrs">' + escHtml(attrsLine(it)) + "</div>" : "")
+        + '<div class="mini-meta"><div class="mini-qtywrap">'
+        + '<button type="button" class="mini-qty-btn" data-mini-dec aria-label="Decrease quantity">–</button>'
+        + '<input class="mini-qty-input" value="' + it.qty + '" readonly aria-label="Quantity">'
+        + '<button type="button" class="mini-qty-btn" data-mini-inc aria-label="Increase quantity">+</button></div>'
+        + '<div class="mini-line-total">' + priceHtml(line, it.currency) + "</div></div>"
+        + '<button type="button" class="mini-remove" data-mini-remove aria-label="Remove item" title="Remove">Remove</button>'
+        + "</div></div>";
+    });
+    html += "</div>";
+    html += '<div class="mini-summary"><div class="mini-sum-row"><span>Subtotal</span><span class="mini-sum-val">' + priceHtml(cartSubtotal(items)) + "</span></div>"
+      + '<div class="mini-vat">Inclusive of VAT</div>'
+      + '<div class="mini-trust-row" aria-hidden="true"><span>Free delivery &amp; installation</span><span class="mini-sep">•</span><span>Secure payments</span></div></div>';
+    content.innerHTML = html;
   }
+  function openMiniCart() {
+    if (!miniDrawer) return;
+    renderMiniCart();
+    miniDrawer.classList.add("open"); miniDrawer.setAttribute("aria-hidden", "false");
+    if (miniOverlay) { miniOverlay.hidden = false; requestAnimationFrame(function () { miniOverlay.classList.add("show"); }); }
+    document.body.style.overflow = "hidden";
+    var c = document.getElementById("miniClose"); if (c) setTimeout(function () { c.focus(); }, 0);
+  }
+  function closeMiniCart() {
+    if (!miniDrawer) return;
+    miniDrawer.classList.remove("open"); miniDrawer.setAttribute("aria-hidden", "true");
+    if (miniOverlay) { miniOverlay.classList.remove("show"); miniOverlay.hidden = true; }
+    document.body.style.overflow = "";
+  }
+  if (miniDrawer) {
+    var mc = document.getElementById("miniClose"); if (mc) mc.addEventListener("click", closeMiniCart);
+    if (miniOverlay) miniOverlay.addEventListener("click", closeMiniCart);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && miniDrawer.classList.contains("open")) closeMiniCart(); });
+    var mco = document.getElementById("miniCheckout"); if (mco) mco.addEventListener("click", function () { window.location.href = rootPrefix() + "checkout/"; });
+    var mvc = document.getElementById("miniViewCart"); if (mvc) mvc.addEventListener("click", function () { window.location.href = rootPrefix() + "cart/"; });
+    miniDrawer.addEventListener("click", function (e) {
+      var row = closestEl(e.target, ".mini-row"); if (!row) return;
+      var key = row.getAttribute("data-key");
+      var items = loadCartItems(), cur = null;
+      items.forEach(function (i) { if (i.key === key) cur = i; });
+      if (e.target.closest("[data-mini-inc]")) { if (cur) updateCartQty(key, cur.qty + 1); }
+      else if (e.target.closest("[data-mini-dec]")) { if (cur) updateCartQty(key, cur.qty - 1); }
+      else if (e.target.closest("[data-mini-remove]")) { removeCartItem(key); }
+      else return;
+      renderMiniCart(); renderCartPage();
+    });
+    renderMiniCart();
+  }
+  /* ----- Add to cart / Buy now (official PDP pathway) ----- */
   document.addEventListener("click", function (e) {
     var btn = closestEl(e.target, "[data-add-to-cart]"); if (!btn) return;
     e.preventDefault();
     var scope = closestEl(btn, ".pd-page") || document;
     var qtyEl = scope.querySelector("#pdQty");
-    var optParts = [];
-    scope.querySelectorAll("select[data-opt]").forEach(function (s) { if (s.value) optParts.push(s.value); });
     var qty = qtyEl ? Math.max(1, Math.min(10, parseInt(qtyEl.value || "1", 10) || 1)) : 1;
-    addToCart({
-      slug: btn.getAttribute("data-slug"), name: btn.getAttribute("data-name"),
-      price: parseFloat(btn.getAttribute("data-price")) || 0,
-      image: btn.getAttribute("data-image"), qty: qty,
-      option: optParts.join("; ")
+    var sizeSel = scope.querySelector("#pdSize"), colorSel = scope.querySelector("#pdOption");
+    var attrs = {};
+    if (sizeSel && sizeSel.value) attrs.Size = sizeSel.value;
+    if (colorSel && colorSel.value) attrs.Color = colorSel.value;
+    var slug = btn.getAttribute("data-slug") || "";
+    var variantId = (sizeSel ? sizeSel.value : "") + "|" + (colorSel ? colorSel.value : "");
+    latestKey = addCartItem({
+      productId: slug, slug: slug, title: btn.getAttribute("data-name") || "",
+      sku: btn.getAttribute("data-sku") || "", price: parseFloat(btn.getAttribute("data-price")) || 0,
+      compareAtPrice: btn.getAttribute("data-compare") ? parseFloat(btn.getAttribute("data-compare")) : null,
+      qty: qty, image: btn.getAttribute("data-image") || "", currency: "AED",
+      variantId: variantId || null, href: scope.getAttribute("data-path") || "", attrs: attrs
     });
-    var old = btn.textContent;
-    btn.textContent = "Added to Cart ✓"; btn.classList.add("added");
-    setTimeout(function () { btn.textContent = old; btn.classList.remove("added"); }, 1600);
+    if (btn.hasAttribute("data-buy-now")) { window.location.href = rootPrefix() + "checkout/"; return; }
+    openMiniCart();
   });
   updateBadge();
-
-  /* ----- Cart page ----- */
-  function renderCart() {
+  /* ----- Cart page (official MY SHOPPING BAG) ----- */
+  function renderCartPage() {
     var wrap = document.getElementById("cartItems"); if (!wrap) return;
-    var cart = loadCart();
-    var empty = document.getElementById("cartEmpty"), summary = document.getElementById("cartSummary");
-    if (!cart.length) { wrap.innerHTML = ""; if (empty) empty.hidden = false; if (summary) summary.hidden = true; return; }
-    if (empty) empty.hidden = true; if (summary) summary.hidden = false;
-    var html = "", total = 0;
-    cart.forEach(function (it, idx) {
-      total += it.price * it.qty;
-      html += '<div class="cart-row" data-idx="' + idx + '">'
-        + '<img src="../' + escHtml(it.image) + '" alt="" width="72" height="72">'
-        + '<div class="cart-row-info"><strong>' + escHtml(it.name) + '</strong>'
-        + (it.option ? '<span>' + escHtml(it.option) + '</span>' : '')
-        + '<span class="cart-row-price">AED ' + fmtMoney(it.price) + "</span></div>"
-        + '<div class="cart-qty"><button type="button" data-cartdec aria-label="Decrease quantity">−</button><span>' + it.qty + '</span><button type="button" data-cartinc aria-label="Increase quantity">+</button></div>'
-        + '<div class="cart-row-total">AED ' + fmtMoney(it.price * it.qty) + '</div>'
-        + '<button type="button" class="cart-remove" data-cartremove>Remove</button></div>';
+    var items = loadCartItems();
+    var empty = document.getElementById("cartEmpty");
+    if (empty) empty.hidden = items.length > 0;
+    var html = "";
+    items.forEach(function (it) {
+      var a = it.attrs || {};
+      var meta = "";
+      var color = a.color || a.Color || a.colour || a.Colour, size = a.size || a.Size;
+      if (color) meta += '<span><span class="cart-meta-key">Color:</span> <span class="cart-meta-val">' + escHtml(color) + "</span></span>";
+      if (size) meta += '<span><span class="cart-meta-val">' + escHtml(size) + "</span></span>";
+      Object.keys(a).forEach(function (k) {
+        var lk = k.toLowerCase();
+        if (lk === "size" || lk === "color" || lk === "colour") return;
+        if (a[k]) meta += "<span>" + escHtml(k.charAt(0).toUpperCase() + k.slice(1) + ":") + ' <span class="cart-meta-val">' + escHtml(a[k]) + "</span></span>";
+      });
+      if (!meta && it.option) meta = '<span><span class="cart-meta-val">' + escHtml(it.option) + "</span></span>";
+      html += '<div class="cart-item-card" data-key="' + escHtml(it.key) + '">'
+        + (it.image ? '<img class="cart-item-thumb" src="' + rootPrefix() + escHtml(it.image) + '" alt="' + escHtml(it.title) + '" width="90" height="90">' : '<div class="cart-item-thumb"></div>')
+        + '<div class="cart-item-main"><a class="cart-item-title" href="' + rootPrefix() + escHtml(it.href || it.slug) + '/">' + escHtml(it.title) + "</a>"
+        + (meta ? '<div class="cart-meta-row">' + meta + "</div>" : "")
+        + '<div class="cart-price-qty"><span class="cart-price">' + priceHtml(it.price, it.currency) + "</span>"
+        + '<div class="cart-qtywrap"><button type="button" class="cart-qty-btn" data-cart-dec aria-label="Decrease quantity">–</button><input class="cart-qty-input" value="' + it.qty + '" readonly><button type="button" class="cart-qty-btn" data-cart-inc aria-label="Increase quantity">+</button></div>'
+        + '<button type="button" class="cart-remove-icon" data-cart-remove aria-label="Remove item" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6"/></svg></button>'
+        + "</div></div></div>";
     });
     wrap.innerHTML = html;
-    var sub = document.getElementById("cartSubtotal");
-    if (sub) sub.textContent = "AED " + fmtMoney(total);
-    var wa = document.getElementById("cartWhatsApp");
-    if (wa) {
-      var lines = cart.map(function (it) {
-        return "• " + it.name + (it.option ? " (" + it.option + ")" : "") + " × " + it.qty + " — AED " + fmtMoney(it.price * it.qty);
-      });
-      wa.href = "https://wa.me/971800274427?text=" + encodeURIComponent("Hi Asghar Furniture, I would like to order:\n" + lines.join("\n") + "\nTotal: AED " + fmtMoney(total));
-    }
+    var total = cartSubtotal(items);
+    var sub = document.getElementById("cartSubtotal"), tot = document.getElementById("cartTotal");
+    if (sub) sub.textContent = fmtMoney(total);
+    if (tot) tot.innerHTML = priceHtml(total);
   }
-  if (document.getElementById("cartItems")) renderCart();
+  if (document.getElementById("cartItems")) renderCartPage();
   document.addEventListener("click", function (e) {
-    var inc = closestEl(e.target, "[data-cartinc]"), dec = closestEl(e.target, "[data-cartdec]"), rem = closestEl(e.target, "[data-cartremove]");
+    var inc = closestEl(e.target, "[data-cart-inc]"), dec = closestEl(e.target, "[data-cart-dec]"), rem = closestEl(e.target, "[data-cart-remove]");
     if (!inc && !dec && !rem) return;
-    var row = closestEl(e.target, ".cart-row"); if (!row) return;
-    var idx = +row.getAttribute("data-idx"), cart = loadCart();
-    if (!cart[idx]) return;
-    if (inc) cart[idx].qty = Math.min(99, cart[idx].qty + 1);
-    if (dec) cart[idx].qty -= 1;
-    if (rem || cart[idx].qty <= 0) cart.splice(idx, 1);
-    saveCart(cart); updateBadge(); renderCart();
+    var card = closestEl(e.target, ".cart-item-card"); if (!card) return;
+    var key = card.getAttribute("data-key");
+    var items = loadCartItems(), cur = null;
+    items.forEach(function (i) { if (i.key === key) cur = i; });
+    if (!cur) return;
+    if (inc) updateCartQty(key, cur.qty + 1);
+    else if (dec) updateCartQty(key, cur.qty - 1);
+    else if (rem) removeCartItem(key);
+    renderCartPage(); renderMiniCart();
   });
-  var clearBtn = document.getElementById("cartClear");
-  if (clearBtn) clearBtn.addEventListener("click", function () { saveCart([]); updateBadge(); renderCart(); });
 
   /* ----- Product gallery + lightbox ----- */
   var stage = document.getElementById("pdStage");
@@ -428,7 +590,11 @@
   if (buyBox && stickyBar && "IntersectionObserver" in window) {
     var ob = new IntersectionObserver(function (entries) {
       entries.forEach(function (x) {
-        stickyBar.classList.toggle("show", !x.isIntersecting && x.boundingClientRect.top < 0);
+        var _sh = !x.isIntersecting && x.boundingClientRect.top < 0;
+        stickyBar.classList.toggle("show", _sh);
+        if (window.matchMedia("(max-width: 768px)").matches) {
+          if (_sh) document.body.setAttribute("data-pdpbar", "1"); else document.body.removeAttribute("data-pdpbar");
+        }
       });
     }, { threshold: 0 });
     ob.observe(buyBox);
@@ -580,3 +746,526 @@
   window.addEventListener("pageshow", restore);
   window.addEventListener("load", restore);
 })();
+
+/* ============================================================
+   Official pathways: newsletter, header search, search page,
+   customization modal, checkout (added to match live store)
+   ============================================================ */
+function afEsc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function afMoney(n) {
+  return Number(n || 0).toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function afRoot() {
+  return (document.body && document.body.getAttribute("data-root-prefix")) || "../";
+}
+
+/* ----- Newsletter signup (official footer pathway) ----- */
+(function () {
+  document.querySelectorAll(".nl-form").forEach(function (form) {
+    var emailEl = form.querySelector(".nl-email"), agreeEl = form.querySelector(".nl-agree"),
+      btn = form.querySelector(".nl-btn"), msg = form.querySelector(".af-nl-msg");
+    function showMsg(text, ok) {
+      if (!msg) return;
+      msg.textContent = text; msg.hidden = false; msg.classList.toggle("ok", !!ok);
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!agreeEl.checked) { showMsg("Please agree to the terms to subscribe.", false); return; }
+      var email = emailEl.value.trim();
+      if (!email) return;
+      btn.disabled = true;
+      var old = btn.textContent; btn.textContent = "PLEASE WAIT...";
+      fetch("https://react.asgharfurniture.ae/api/newsletter/subscribe", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email })
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        if (res.ok) { showMsg((res.j && res.j.message) || "Subscribed!", true); emailEl.value = ""; agreeEl.checked = false; }
+        else showMsg((res.j && res.j.message) || "Something went wrong. Please try again.", false);
+      }).catch(function () { showMsg("Network error. Please try again.", false); })
+        .finally(function () { btn.disabled = false; btn.textContent = old; });
+    });
+  });
+})();
+
+/* ----- Header search: live suggestions + submit to /search/?q= (official pathway) ----- */
+(function () {
+  var API = "https://react.asgharfurniture.ae/api/search/full";
+  var slugMapCache = null;
+  function slugMap() {
+    if (window.AF_SEARCH_INDEX) {
+      var m = {};
+      window.AF_SEARCH_INDEX.forEach(function (p) { m[p.s] = p; });
+      return Promise.resolve(m);
+    }
+    if (!slugMapCache) {
+      slugMapCache = fetch(afRoot() + "data/products.json").then(function (r) { return r.json(); })
+        .then(function (arr) {
+          var m = {};
+          arr.forEach(function (p) { m[p.slug] = { s: p.slug, p: p.path, i: p.image, n: p.name, pr: parseFloat(p.price) || 0, ph: parseFloat(p.price_high) || 0 }; });
+          return m;
+        }).catch(function () { return {}; });
+    }
+    return slugMapCache;
+  }
+  function localSuggest(q) {
+    return slugMap().then(function (m) {
+      var ql = q.toLowerCase(), out = [];
+      Object.keys(m).forEach(function (k) {
+        var p = m[k];
+        if (out.length < 6 && ((p.n || "").toLowerCase().indexOf(ql) >= 0 || (p.p || "").toLowerCase().indexOf(ql) >= 0)) {
+          out.push({ name: p.n, path: p.p, image: p.i, price: p.pr });
+        }
+      });
+      return out;
+    });
+  }
+  function remoteSuggest(q) {
+    return fetch(API + "?s=" + encodeURIComponent(q) + "&page=1&perPage=6", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+      .then(function (j) {
+        var items = (j.items || []).map(function (it) {
+          var cats = Array.isArray(it.categoryPathSlugs) ? it.categoryPathSlugs.join("/") : "";
+          return { name: it.title, slug: it.slug, path: cats ? cats + "/" + it.slug : it.slug, image: "", price: it.price };
+        });
+        return slugMap().then(function (m) {
+          items.forEach(function (it) {
+            var hit = m[it.slug];
+            if (hit) { it.path = hit.p; it.image = hit.i; }
+          });
+          return items;
+        });
+      });
+  }
+  function renderSuggest(box, items) {
+    if (!box) return;
+    if (!items.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.innerHTML = items.map(function (it) {
+      return '<a class="hdr-suggest-item" href="' + afRoot() + afEsc(it.path) + '/">'
+        + (it.image ? '<img src="' + afRoot() + afEsc(it.image) + '" alt="" width="44" height="44" loading="lazy">' : "")
+        + '<span class="hdr-suggest-main"><span class="hdr-suggest-name">' + afEsc(it.name) + '</span>'
+        + '<span class="hdr-suggest-price">AED ' + afMoney(it.price) + "</span></span></a>";
+    }).join("");
+    box.hidden = false;
+  }
+  function bindSearch(input, box) {
+    if (!input) return;
+    var t = null;
+    input.addEventListener("input", function () {
+      var q = input.value.trim();
+      clearTimeout(t);
+      if (q.length < 2) { if (box) box.hidden = true; return; }
+      t = setTimeout(function () {
+        remoteSuggest(q).then(function (items) { renderSuggest(box, items); })
+          .catch(function () { return localSuggest(q).then(function (items) { renderSuggest(box, items); }); });
+      }, 250);
+    });
+    input.addEventListener("keydown", function (e) { if (e.key === "Escape" && box) box.hidden = true; });
+  }
+  bindSearch(document.getElementById("hdrSearchInput"), document.getElementById("hdrSuggest"));
+  bindSearch(document.getElementById("mSearchInput"), document.getElementById("mSuggest"));
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".hdr-search, .m-search")) {
+      document.querySelectorAll(".hdr-suggest").forEach(function (el) { el.hidden = true; });
+    }
+  });
+  var mBtn = document.getElementById("hdrSearchBtn"), mPanel = document.getElementById("mobileSearch"), mClose = document.getElementById("mSearchClose");
+  function openMobileSearch() {
+    if (!mPanel) return;
+    mPanel.hidden = false; document.body.style.overflow = "hidden";
+    var i = document.getElementById("mSearchInput"); if (i) setTimeout(function () { i.focus(); }, 30);
+  }
+  function closeMobileSearch() {
+    if (!mPanel || mPanel.hidden) return;
+    mPanel.hidden = true; document.body.style.overflow = "";
+  }
+  if (mBtn) mBtn.addEventListener("click", openMobileSearch);
+  if (mClose) mClose.addEventListener("click", closeMobileSearch);
+  if (mPanel) mPanel.addEventListener("click", function (e) { if (e.target === mPanel) closeMobileSearch(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMobileSearch(); });
+})();
+
+/* ----- Search results page (/search/?q=) ----- */
+(function () {
+  var resultsEl = document.getElementById("searchResults");
+  if (!resultsEl) return;
+  var input = document.getElementById("searchPageInput"), sortSel = document.getElementById("searchSort"),
+    countEl = document.getElementById("searchCount"), emptyEl = document.getElementById("searchEmpty");
+  var q = (new URLSearchParams(location.search).get("q") || "").trim();
+  if (input) input.value = q;
+  var idx = window.AF_SEARCH_INDEX || [];
+  var currentItems = [];
+  function fmt(n) { return window.AF_CART ? window.AF_CART.fmt(n) : afMoney(n); }
+  function cardHtml(p) {
+    var from = p.ph > p.pr ? '<span class="from">From</span> ' : "";
+    return '<article class="card"><a href="' + afRoot() + afEsc(p.p) + '/"><img src="' + afRoot() + afEsc(p.i) + '" alt="' + afEsc(p.n) + '" width="600" height="450" loading="lazy" decoding="async"></a><h3><a href="' + afRoot() + afEsc(p.p) + '/">' + afEsc(p.n) + '</a></h3><p class="price">' + from + '<span class="aed">AED</span> ' + fmt(p.pr) + "</p></article>";
+  }
+  function render(items) {
+    resultsEl.innerHTML = items.map(cardHtml).join("");
+    if (countEl) countEl.textContent = items.length ? (items.length + " result" + (items.length === 1 ? "" : "s") + (q ? ' for "' + q + '"' : "")) : "";
+    if (emptyEl) emptyEl.hidden = items.length > 0;
+  }
+  function applySort(items) {
+    var mode = sortSel ? sortSel.value : "default";
+    var arr = items.slice();
+    if (mode === "price-asc") arr.sort(function (a, b) { return a.pr - b.pr; });
+    else if (mode === "price-desc") arr.sort(function (a, b) { return b.pr - a.pr; });
+    render(arr);
+  }
+  function localFilter(query) {
+    var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return idx.slice();
+    return idx.filter(function (p) {
+      var hay = (p.n + " " + p.p + " " + p.s).toLowerCase().replace(/-/g, " ");
+      return terms.every(function (t) { return hay.indexOf(t) >= 0; });
+    });
+  }
+  if (sortSel) sortSel.addEventListener("change", function () { applySort(currentItems); });
+  if (!q) {
+    currentItems = idx.slice(0, 24);
+    render(currentItems);
+    if (countEl) countEl.textContent = "Search the full Asghar Furniture catalog.";
+    return;
+  }
+  fetch("https://react.asgharfurniture.ae/api/search/full?s=" + encodeURIComponent(q) + "&page=1&perPage=100", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+    .then(function (j) {
+      var bySlug = {};
+      idx.forEach(function (p) { bySlug[p.s] = p; });
+      var items = (j.items || []).map(function (it) { return bySlug[it.slug]; }).filter(Boolean);
+      if (!items.length && j.total > 0) throw new Error("unmapped");
+      currentItems = items;
+      applySort(items);
+    })
+    .catch(function () { currentItems = localFilter(q); applySort(currentItems); });
+})();
+
+/* ----- Customization modal (official PDP pathway) ----- */
+(function () {
+  var modal = document.getElementById("custModal");
+  if (!modal) return;
+  var form = document.getElementById("custForm"), openBtn = document.getElementById("custOpen"),
+    closeBtn = document.getElementById("custClose"), fileInput = document.getElementById("custFileInput"),
+    fileBtn = document.getElementById("custFileBtn"), fileName = document.getElementById("custFileName"),
+    errEl = document.getElementById("custError"), submitBtn = document.getElementById("custSubmit");
+  var lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.hidden = false; document.body.style.overflow = "hidden";
+    var f = form.querySelector("input[name=fullName]"); if (f) setTimeout(function () { f.focus(); }, 30);
+  }
+  function close() {
+    modal.hidden = true; document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (openBtn) openBtn.addEventListener("click", open);
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
+  if (fileBtn && fileInput) fileBtn.addEventListener("click", function () { fileInput.click(); });
+  if (fileInput) fileInput.addEventListener("change", function () {
+    if (fileName) fileName.textContent = (fileInput.files && fileInput.files[0]) ? fileInput.files[0].name : "No file chosen";
+  });
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errEl.hidden = true;
+    var fd = new FormData();
+    fd.append("fullName", form.querySelector("[name=fullName]").value);
+    fd.append("phone", form.querySelector("[name=phone]").value);
+    fd.append("email", form.querySelector("[name=email]").value);
+    fd.append("details", form.querySelector("[name=details]").value);
+    fd.append("productName", form.getAttribute("data-product-name") || "");
+    var sku = form.getAttribute("data-product-sku");
+    if (sku) fd.append("productSku", sku);
+    if (fileInput && fileInput.files && fileInput.files[0]) fd.append("file", fileInput.files[0]);
+    submitBtn.disabled = true; submitBtn.textContent = "SENDING...";
+    fetch("https://react.asgharfurniture.ae/api/forms/customization", { method: "POST", body: fd })
+      .then(function (r) {
+        if (!r.ok) throw new Error("bad");
+        window.location.href = afRoot() + "customization/thank-you/";
+      })
+      .catch(function () {
+        errEl.textContent = "Something went wrong. Please try again.";
+        errEl.hidden = false;
+        submitBtn.disabled = false; submitBtn.textContent = "SEND";
+      });
+  });
+})();
+
+/* ----- Checkout (official guest pathway) ----- */
+(function () {
+  var formWrap = document.getElementById("ckFormWrap");
+  if (!formWrap || !window.AF_CART) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var areas = window.AF_CHECKOUT_AREAS || [];
+  var coupon = null;
+  function items() { return window.AF_CART.items(); }
+  function attrsText(it) {
+    var a = it.attrs || {}, parts = [];
+    var size = a.size || a.Size, color = a.color || a.Color || a.colour || a.Colour;
+    if (size) parts.push("Size: " + size);
+    if (color) parts.push("Color: " + color);
+    Object.keys(a).forEach(function (k) {
+      var lk = k.toLowerCase();
+      if (lk === "size" || lk === "color" || lk === "colour") return;
+      if (a[k]) parts.push(k + ": " + a[k]);
+    });
+    return parts.length ? parts.join(" • ") : (it.option || "");
+  }
+  function deliveryCharge() {
+    var city = $("ckCity").value, area = $("ckArea").value;
+    for (var i = 0; i < areas.length; i++) if (areas[i].city === city && areas[i].area === area) return areas[i].charge || 0;
+    return 0;
+  }
+  function totals() {
+    var list = items();
+    var sub = list.reduce(function (s, i) { return s + (i.price || 0) * (i.qty || 0); }, 0);
+    var saleSub = list.reduce(function (s, i) {
+      return (i.compareAtPrice != null && Number(i.compareAtPrice) > Number(i.price)) ? s + (i.price || 0) * (i.qty || 0) : s;
+    }, 0);
+    var pct = coupon ? (coupon.pct || 0) : 0;
+    var base = sub;
+    if (coupon && coupon.scope === "non_sale") base = sub - saleSub;
+    else if (coupon && coupon.scope === "sale") base = saleSub;
+    var disc = base * pct / 100;
+    var del = deliveryCharge();
+    return { sub: sub, pct: pct, disc: disc, del: del, total: Math.max(0, Math.round(sub - disc + del)) };
+  }
+  function renderSummary() {
+    var list = items(), t = totals();
+    var mini = $("ckMiniItems");
+    if (mini) {
+      mini.innerHTML = list.map(function (it) {
+        return '<div class="mini-item ck-mini-item">'
+          + (it.image ? '<img class="mini-thumb" src="' + afRoot() + afEsc(it.image) + '" alt="" width="64" height="64">' : '<span class="mini-thumb"></span>')
+          + '<div class="ck-mini-main"><div class="ck-mini-title">' + afEsc(it.title) + "</div>"
+          + (attrsText(it) ? '<div class="ck-mini-meta">' + afEsc(attrsText(it)) + "</div>" : "")
+          + '<div class="ck-mini-qty">Qty: ' + it.qty + "</div></div>"
+          + '<div class="ck-mini-right">' + window.AF_CART.priceHtml((it.price || 0) * (it.qty || 0), it.currency) + "</div></div>";
+      }).join("");
+    }
+    if ($("ckSubtotal")) $("ckSubtotal").textContent = afMoney(t.sub);
+    if ($("ckDelivery")) $("ckDelivery").textContent = t.del === 0 ? "Free" : afMoney(t.del);
+    var dRow = $("ckDiscountRow");
+    if (dRow) {
+      dRow.hidden = !(coupon && t.disc > 0);
+      if ($("ckDiscountLabel")) $("ckDiscountLabel").textContent = "Discount (" + t.pct + "%)";
+      if ($("ckDiscount")) $("ckDiscount").textContent = "-" + afMoney(t.disc);
+    }
+    if ($("ckTotal")) $("ckTotal").textContent = afMoney(t.total);
+    var emptyCard = $("ckEmptyCard");
+    if (emptyCard) emptyCard.hidden = list.length > 0;
+    var success = $("ckSuccess");
+    var showForm = list.length > 0 && !(success && !success.hidden);
+    formWrap.style.display = showForm ? "" : "none";
+  }
+  function fillCities() {
+    var sel = $("ckCity"), seen = {};
+    areas.forEach(function (a) {
+      if (!seen[a.city]) {
+        seen[a.city] = 1;
+        var o = document.createElement("option");
+        o.value = a.city; o.textContent = a.city;
+        sel.appendChild(o);
+      }
+    });
+  }
+  function fillAreas() {
+    var city = $("ckCity").value, sel = $("ckArea");
+    sel.innerHTML = "";
+    if (!city) {
+      sel.disabled = true;
+      sel.innerHTML = '<option value="">Select city first</option>';
+      renderSummary();
+      return;
+    }
+    sel.disabled = false;
+    var first = document.createElement("option");
+    first.value = ""; first.textContent = "Select area";
+    sel.appendChild(first);
+    areas.filter(function (a) { return a.city === city; }).forEach(function (a) {
+      var o = document.createElement("option");
+      o.value = a.area; o.textContent = a.area;
+      sel.appendChild(o);
+    });
+    renderSummary();
+  }
+  if ($("ckCity")) $("ckCity").addEventListener("change", fillAreas);
+  if ($("ckArea")) $("ckArea").addEventListener("change", renderSummary);
+  function showCouponMsg(text) {
+    var m = $("ckCouponMsg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.hidden = !text;
+  }
+  function applyCouponState() {
+    var applied = $("ckCouponApplied");
+    if (applied) applied.hidden = !coupon;
+    if (coupon && $("ckCouponCode")) $("ckCouponCode").textContent = coupon.code;
+    renderSummary();
+  }
+  var applyBtn = $("ckCouponApply");
+  if (applyBtn) applyBtn.addEventListener("click", function () {
+    var code = ($("ckCoupon").value || "").trim().toUpperCase();
+    showCouponMsg("");
+    if (code === "FAZAA20") { coupon = null; applyCouponState(); showCouponMsg("Please verify Fazaa first to use FAZAA20."); return; }
+    if (!code) { coupon = null; applyCouponState(); return; }
+    var email = ($("ckEmail").value || "").trim();
+    if (["ADCB5", "ADCB10", "AHB5", "AHB10"].indexOf(code) < 0 && !email) {
+      showCouponMsg("Please enter your email first, then apply the coupon.");
+      return;
+    }
+    fetch("https://react.asgharfurniture.ae/api/coupons/validate", {
+      method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
+      body: JSON.stringify({
+        code: code, email: email,
+        items: items().map(function (i) { return { price: i.price, qty: i.qty, compareAtPrice: i.compareAtPrice != null ? i.compareAtPrice : null }; })
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, j: j }; });
+    }).then(function (res) {
+      if (!res.ok || !res.j || !res.j.ok) {
+        coupon = null; applyCouponState();
+        showCouponMsg((res.j && res.j.message) || "This coupon code is not valid.");
+        return;
+      }
+      coupon = res.j.coupon;
+      applyCouponState();
+    }).catch(function () {
+      coupon = null; applyCouponState();
+      showCouponMsg("Could not validate coupon. Please try again.");
+    });
+  });
+  var removeBtn = $("ckCouponRemove");
+  if (removeBtn) removeBtn.addEventListener("click", function () {
+    coupon = null;
+    $("ckCoupon").value = "";
+    showCouponMsg("");
+    applyCouponState();
+  });
+  var emailInput = $("ckEmail");
+  if (emailInput) emailInput.addEventListener("input", function () {
+    if (coupon && ["FAZAA20", "ADCB5", "ADCB10"].indexOf(String(coupon.code || "").toUpperCase()) < 0) {
+      coupon = null; applyCouponState();
+      showCouponMsg("Email changed. Please apply the coupon again.");
+    }
+  });
+  function setErr(id, text) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text || "";
+    el.hidden = !text;
+  }
+  function validate() {
+    var errs = {};
+    var email = $("ckEmail").value.trim();
+    if (email) { if (!/\S+@\S+\.\S+/.test(email)) errs.email = "Please enter a valid email address."; }
+    else errs.email = "Email is required.";
+    if (!$("ckFirst").value.trim()) errs.first = "First name is required.";
+    var phone = $("ckPhone").value.trim();
+    if (phone) { if (phone.replace(/\D/g, "").length < 9) errs.phone = "Please enter a valid phone number."; }
+    else errs.phone = "Phone number is required.";
+    if (!$("ckCity").value) errs.city = "Please select a city / emirate.";
+    if (!$("ckArea").value) errs.area = "Please select an area.";
+    if (!$("ckAddress1").value.trim()) errs.address1 = "Address line 1 is required.";
+    if (!$("ckAgree").checked) errs.agree = "You must accept the terms to continue.";
+    setErr("errEmail", errs.email); setErr("errFirst", errs.first); setErr("errPhone", errs.phone);
+    setErr("errCity", errs.city); setErr("errArea", errs.area); setErr("errAddress1", errs.address1);
+    setErr("errAgree", errs.agree);
+    return errs;
+  }
+  function selectedPayment() {
+    var r = document.querySelector('input[name="pay"]:checked');
+    return r ? r.value : "tabby";
+  }
+  function waFallbackLink(contact, list, t, payment) {
+    var lines = list.map(function (it) {
+      return "• " + it.title + (attrsText(it) ? " (" + attrsText(it) + ")" : "") + " × " + it.qty + " — AED " + afMoney((it.price || 0) * (it.qty || 0));
+    });
+    var msg = "Hi Asghar Furniture, I would like to place an order:\n" + lines.join("\n")
+      + "\nTotal: AED " + afMoney(t.total)
+      + "\nName: " + contact.first + " " + contact.last
+      + "\nPhone: +971 " + contact.phone
+      + "\nEmail: " + contact.email
+      + "\nAddress: " + contact.address1 + (contact.address2 ? ", " + contact.address2 : "") + ", " + contact.area + ", " + contact.city
+      + "\nPayment: " + payment;
+    return "https://wa.me/971800274427?text=" + encodeURIComponent(msg);
+  }
+  var placeBtn = $("ckPlaceOrder");
+  if (placeBtn) placeBtn.addEventListener("click", function () {
+    var list = items();
+    if (!list.length) { alert("Your cart is empty."); return; }
+    var errs = validate();
+    if (Object.keys(errs).length) return;
+    var payment = selectedPayment();
+    if (payment === "applepay" && !(window.ApplePaySession && window.ApplePaySession.canMakePayments && window.ApplePaySession.canMakePayments())) {
+      alert("Apple Pay is not available on this device/browser.");
+      return;
+    }
+    var contact = {
+      email: $("ckEmail").value.trim(), first: $("ckFirst").value.trim(), last: $("ckLast").value.trim(),
+      phone: $("ckPhone").value.trim(), city: $("ckCity").value, area: $("ckArea").value,
+      address1: $("ckAddress1").value.trim(), address2: $("ckAddress2").value.trim()
+    };
+    var t = totals();
+    var payErr = $("ckPayErr");
+    if (payErr) payErr.hidden = true;
+    placeBtn.disabled = true;
+    fetch("https://react.asgharfurniture.ae/api/checkout", {
+      method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
+      body: JSON.stringify({
+        contact: contact, items: list, coupon: coupon, payment: payment, fazaa: null,
+        loyalty: null,
+        totals: { subtotal: t.sub, discountPct: t.pct, discount: t.disc, delivery: t.del, total: t.total, loyalty_discount_aed: 0, currency: "AED" }
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, j: j || {} }; });
+    }).then(function (res) {
+      placeBtn.disabled = false;
+      var j = res.j;
+      if (!res.ok || !j.ok) {
+        var msg = j.error || j.message || "Failed to create order. Please choose another payment method.";
+        alert(msg);
+        var fb = $("ckWaFallback"), send = $("ckWaSend");
+        if (fb && send) { send.href = waFallbackLink(contact, list, t, payment); fb.hidden = false; }
+        return;
+      }
+      if ((j.paymentProvider === "tabby" || j.paymentProvider === "tamara") && j.redirectUrl) {
+        window.location.href = j.redirectUrl; return;
+      }
+      if (j.paymentProvider === "ccavenue" && j.ccavenue) {
+        var wrap = $("ckCcavWrap"), frame = $("ckCcavFrame");
+        if (wrap && frame) {
+          frame.src = j.ccavenue.url + "?command=initiateTransaction&encRequest=" + encodeURIComponent(j.ccavenue.encRequest) + "&access_code=" + encodeURIComponent(j.ccavenue.accessCode);
+          wrap.hidden = false;
+          wrap.scrollIntoView({ behavior: "smooth" });
+        }
+        return;
+      }
+      window.AF_CART.clear();
+      coupon = null; applyCouponState();
+      var success = $("ckSuccess");
+      if (success) success.hidden = false;
+      renderSummary();
+      if (window.AF_CART.refresh) window.AF_CART.refresh();
+    }).catch(function () {
+      placeBtn.disabled = false;
+      alert("Could not contact server. Please try again.");
+      var fb2 = $("ckWaFallback"), send2 = $("ckWaSend");
+      if (fb2 && send2) { send2.href = waFallbackLink(contact, list, t, payment); fb2.hidden = false; }
+    });
+  });
+  // Apple Pay row only where the device supports it (official behaviour)
+  if (window.ApplePaySession && window.ApplePaySession.canMakePayments && window.ApplePaySession.canMakePayments()) {
+    var ar = $("ckAppleRow"); if (ar) ar.hidden = false;
+  }
+  fillCities();
+  renderSummary();
+  if (window.AF_CART.refresh) window.AF_CART.refresh();
+})();
+

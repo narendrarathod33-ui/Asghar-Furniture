@@ -33,6 +33,11 @@ _vp_path = os.path.join(DATA_DIR, "variants.json")
 if os.path.exists(_vp_path):
     VARIANTS = json.load(open(_vp_path, encoding="utf-8"))
 
+CHECKOUT_AREAS = []
+_ca_path = os.path.join(DATA_DIR, "checkout_areas.json")
+if os.path.exists(_ca_path):
+    CHECKOUT_AREAS = json.load(open(_ca_path, encoding="utf-8"))
+
 def discount_pct(slug):
     d = DISCOUNTS.get(slug)
     if not d:
@@ -80,6 +85,7 @@ UTILITY_PAGES = [
     ("wishlist", "Wishlist", "Items you save to your wishlist will appear here. Browse the catalog to start collecting ideas."),
     ("order-tracking", "Order Tracking", "Track your Asghar Furniture delivery with the order number from your confirmation. This static copy keeps the tracking page structure ready for integration."),
     ("search", "Search", "Search the full Asghar Furniture catalog by product name."),
+    ("customization/thank-you", "Thank You", "We have received your request. Our team will contact you shortly to confirm the details."),
 ]
 NAME_OVERRIDES = {
     "bed-room": "Bedroom", "living-room": "Living Room",
@@ -423,6 +429,7 @@ def header_html(prefix):
             sub_html = f'<span class="nav-sub">{items}</span>'
         return f'<span class="nav-item"><a href="{prefix}{p}/"{deal}>{esc(t)}</a>{sub_html}</span>'
     links = "\n        ".join(_nav_item(p, t) for p, t in nav)
+    _ic = lambda f: f'<img src="{prefix}assets/img/header-opt/{f}" alt="" width="18" height="18" aria-hidden="true">'
     return f"""<a class="skip-link" href="#main">Skip to main content</a>
   <div class="announce" role="region" aria-label="Promotion">
     <a href="{prefix}asghar-deal/">🎄 Christmas Sale — up to 50% off selected furniture</a>
@@ -436,51 +443,169 @@ def header_html(prefix):
       <a class="logo" href="{prefix}" aria-label="Asghar Furniture — home">
         <img class="site-logo" src="{prefix}assets/img/logo.svg" alt="Asghar Furniture" width="132" height="62">
       </a>
+      <form class="hdr-search" id="hdrSearch" action="{prefix}search/" method="get" role="search">
+        <div class="hdr-search-box">
+          {_ic("01_Search.svg")}
+          <input type="search" name="q" id="hdrSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+        </div>
+        <div class="hdr-suggest" id="hdrSuggest" hidden></div>
+      </form>
       <nav class="main-nav" id="mainNav" aria-label="Primary">
         {links}
       </nav>
       <div class="header-actions">
-        <a href="{prefix}search/" aria-label="Search products">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        </a>
-        <a href="{prefix}cart/" aria-label="Cart">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartCount" hidden>0</span>
-        </a>
+        <button type="button" class="hdr-action hdr-search-btn" id="hdrSearchBtn" aria-label="Search">{_ic("01_Search.svg")}<span>Search</span></button>
+        <a class="hdr-action hdr-mini" href="{prefix}contact/" aria-label="Store Locator">{_ic("01_Location.svg")}<span>Store Locator</span></a>
+        <a class="hdr-action hdr-mini" href="tel:800274427" aria-label="Call 800274427">{_ic("01_Phone.svg")}<span>800274427</span></a>
+        <a class="hdr-action" href="{prefix}wishlist/" aria-label="Wishlist">{_ic("01_Like.svg")}<span>Wishlist</span></a>
+        <a class="hdr-action" href="{prefix}account/" aria-label="Account">{_ic("01_User.svg")}<span>Account</span></a>
+        <a class="hdr-action" href="{prefix}cart/" aria-label="Cart">{_ic("01_Shopping.svg")}<span>Cart</span><span class="cart-badge" id="cartCount" hidden>0</span></a>
       </div>
     </div>
-  </header>"""
+  </header>
+  <div class="m-search" id="mobileSearch" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <form class="m-search-form" id="mSearchForm" action="{prefix}search/" method="get" role="search">
+      <div class="hdr-search-box">
+        {_ic("01_Search.svg")}
+        <input type="search" name="q" id="mSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+      </div>
+      <button type="submit" class="m-search-go">Search</button>
+      <button type="button" class="m-search-close" id="mSearchClose" aria-label="Close search">✕</button>
+    </form>
+    <div class="hdr-suggest m-suggest" id="mSuggest" hidden></div>
+  </div>"""
 
 def footer_html(prefix):
-    shop = [("living-room", "Living Room"), ("bed-room", "Bedroom"), ("dining-sets", "Dining Sets"),
-            ("arabic-majlis-collection", "Majlis Collection"), ("tv-cabinets", "TV Cabinets"), ("sectional-sofas", "Sectional Sofas")]
-    svc = [("enquiry/flooring", "Flooring"), ("enquiry/curtains", "Curtains"),
-           ("enquiry/wallpapers", "Wallpaper & Wall Paneling"), ("enquiry/wall-art", "Wall Art"),
-           ("kids-furniture", "Kids Furniture"), ("furniture-packages", "Furniture Packages"),
-           ("custom-furniture", "Custom Furniture"), ("free-interior-services", "Free Interior Services"),
-           ("b2b-services", "B2B Services")]
-    comp = [("blog", "News & Blogs"), ("new-arrival", "New Arrivals"), ("asghar-deal", "Deals"), ("shop-catalog", "Shop All"),
-            ("asghar-rewards", "Asghar Rewards"), ("awards", "Awards & Certifications")]
-    def col(title, items):
-        ls = "\n        ".join(f'<a href="{prefix}{p}/">{esc(t)}</a>' for p, t in items)
-        return f'<nav aria-label="{esc(title)}">\n        <h3>{esc(title)}</h3>\n        {ls}\n      </nav>'
-    return f"""<footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="logo light" href="{prefix}" aria-label="Asghar Furniture — home">
-          <img class="footer-logo" src="{prefix}assets/img/footer-logo.png" alt="Asghar Furniture" width="300" height="141">
-        </a>
-        <p>Custom furniture crafted in the UAE since 1977. Choose fabric, color, style and dimensions — furniture that’s truly yours.</p>
+    # Official footer (desktop grid + mobile accordion), structure/links/imagery
+    # matched to the live site footer.
+    bedrooms = [("wall-panel-beds", "Wall Panel Beds"), ("beds", "Beds"), ("chest-of-drawers", "Chests Of Drawers"),
+                ("mirrors", "Mirrors"), ("dressing-tables", "Dressing Tables"), ("ottomans", "Ottomans"),
+                ("shoe-cabinets", "Shoe Cabinets"), ("bunk-beds", "Bunk Beds"), ("bedroom-sets", "Bedroom Sets"),
+                ("wardrobes", "Wardrobes"), ("computer-study-desks", "Study Desks"), ("mattresses", "Mattresses"),
+                ("nightstands", "Nightstands")]
+    living = [("arabic-majlis-collection", "Arabic / Majlis Collection"), ("sofas", "Sofas"),
+              ("accent-arm-chairs", "Accent / Arm Chairs"), ("chaise-lounges", "Chaises"),
+              ("sectional-sofas", "Sectional Sofas"), ("daybeds", "Daybeds"), ("nest-of-tables", "Nest of Tables"),
+              ("cushions", "Cushions"), ("dining-tables", "Dining Tables"), ("loveseats", "Loveseats"),
+              ("tv-cabinets", "TV Cabinets"), ("bar-chairs", "Bar Chairs"), ("dining-sets", "Dining Sets")]
+    quick = [("furniture-packages", "Furniture Packages"), ("blog", "Blogs"), ("storage-furniture", "Storage Furniture"),
+             ("enquiry/curtains", "Curtain"),
+             ("blog/how-to-design-your-dream-home-with-bespoke-furniture-create-an-unparalleled-space", "Bespoke Furniture"),
+             ("enquiry/flooring", "Flooring"), ("order-tracking", "Track your order"),
+             ("enquiry/wallpapers", "Wallpaper"), ("home-office", "Home Office"), ("asghar-deal", "Christmas Deals"),
+             ("new-arrival", "New Arrivals"), ("kids-furniture", "Kids Furniture"), ("partitions", "Partitions")]
+    company = [("asghar-rewards", "Asghar Rewards"), ("terms-and-conditions", "Terms and Conditions"),
+               ("awards", "Awards"), ("privacy-policy", "Privacy Policy"), ("cookie-policy", "Cookie Policy"),
+               ("shipping", "Shipping"), ("work-with-us", "Work with Us"), ("about", "About Us"),
+               ("frequently-asked-questions", "FAQs"), ("contact", "Contact Us"),
+               ("b2b-services", "B2B Services"), ("free-interior-services", "Free Interior Services")]
+    socials = [("https://www.facebook.com/asgharfurnitureuae/", "facebook.png", "Facebook"),
+               ("https://www.instagram.com/asgharfurniture/", "instagram.png", "Instagram"),
+               ("https://x.com/AsgharFurniture", "x.png", "X (Twitter)"),
+               ("https://www.youtube.com/@asgharfurniture920", "youtube.png", "YouTube"),
+               ("https://www.tiktok.com/@asgharfurniturellc", "tik-tok.png", "TikTok"),
+               ("https://www.linkedin.com/company/asghar-furniture/", "linkedin.png", "LinkedIn"),
+               ("https://www.pinterest.com/asgharfurnituretrading/_created/", "pinterest.png", "Pinterest"),
+               ("https://www.snapchat.com/@asgharfurni1977", "Untitled-design-2.png", "Snapchat")]
+    def _links(items):
+        return "".join(f'<li><a href="{prefix}{p}/">{esc(t)}</a></li>' for p, t in items)
+    def _col(title, href, items):
+        head = f'<h4><a href="{prefix}{href}/">{esc(title)}</a></h4>' if href else f"<h4>{esc(title)}</h4>"
+        return f'<div class="af-col">{head}<ul>{_links(items)}</ul></div>'
+    def _acc(title, items):
+        return f'<details class="af-acc"><summary class="af-acc-head">{esc(title)}<span class="af-acc-icon" aria-hidden="true">+</span></summary><ul class="af-acc-list">{_links(items)}</ul></details>'
+    def _nl():
+        return (f'<form class="nl-form" novalidate>'
+                f'<div class="af-nl-row"><input class="nl-email" type="email" placeholder="Your email address" aria-label="Email address" required>'
+                f'<button class="nl-btn" type="submit">SIGN UP</button></div>'
+                f'<label class="af-nl-consent"><input class="nl-agree" type="checkbox" required>'
+                f'<span class="af-nl-consent-text">By signing up you agree to our <a href="{prefix}terms-and-conditions/">Terms and Conditions</a> and have read our <a href="{prefix}privacy-policy/">Privacy Policy</a>.</span></label>'
+                f'<p class="af-nl-msg" hidden></p></form>')
+    def _socials():
+        return "".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="{a}" title="{a}"><img src="{prefix}assets/img/footer-opt/{img}" alt="{a}" width="18" height="18" loading="lazy"></a>' for u, img, a in socials)
+    def _partners():
+        return (f'<div class="af-partners-left">'
+                f'<a href="https://www.noon.com/uae-en/asghar_furniture/" target="_blank" rel="noopener noreferrer"><img src="{prefix}assets/img/footer-opt/noon-ae.webp" alt="Noon" width="140" height="64" loading="lazy"></a>'
+                f'<a href="https://www.amazon.ae/s?k=asghar+furniture&amp;crid=LH9O9H7DE8B7&amp;sprefix=asghar+furniture%2Caps%2C155&amp;ref=nb_sb_noss_1" target="_blank" rel="noopener noreferrer"><img src="{prefix}assets/img/footer-opt/Amazon.webp" alt="Amazon" width="140" height="64" loading="lazy"></a>'
+                f'<a href="https://www.fazaa.ae/offers/view/asghar-furniture" target="_blank" rel="noopener noreferrer"><img src="{prefix}assets/img/footer-opt/Fazaa.webp" alt="Fazaa" width="140" height="64" loading="lazy"></a></div>'
+                f'<div></div>'
+                f'<div class="af-partners-right"><a href="{prefix}awards/" target="_blank" rel="noopener noreferrer"><img src="{prefix}assets/img/footer-opt/Certificates.webp" alt="Certificates" width="360" height="64" loading="lazy"></a></div>')
+    wa_svg = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
+    return f"""<footer class="af-footer">
+    <section class="af-nl-wrap" aria-label="Newsletter signup"><div class="af-nl-inner">
+      <h3 class="af-nl-title">Sign up to our newsletter</h3>
+      <p class="af-nl-sub">Get the latest news and special offers</p>
+      {_nl()}
+    </div></section>
+    <section class="af-partners-wrap">
+      <p class="af-partners-title">PARTNERED WITH</p>
+      <div class="af-partners-row">{_partners()}</div>
+    </section>
+    <section class="af-grid">
+      <div class="af-brand">
+        <div><a href="{prefix}" aria-label="Asghar Furniture"><img src="{prefix}assets/img/footer-opt/AF-Logo.png" alt="Asghar Furniture" width="240" height="120" loading="lazy"></a></div>
+        <div class="af-brand-div"></div>
+        <div><a href="{prefix}awards/"><img src="{prefix}assets/img/footer-opt/Footer-Logos-1.webp" alt="Awards &amp; Years" width="240" height="120" loading="lazy"></a></div>
+        <div class="af-brand-div"></div>
+        <div class="af-app-badges">
+          <a href="https://apps.apple.com/us/app/asghar-furniture/id6758392207" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store" title="Download on the App Store"><img src="{prefix}assets/img/footer-opt/App-Store.webp" alt="Download on the App Store" loading="lazy"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.asgharfurniture.app" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play" title="Get it on Google Play"><img src="{prefix}assets/img/footer-opt/Google-play.webp" alt="Get it on Google Play" loading="lazy"></a>
+        </div>
       </div>
-      {col("Shop", shop)}
-      {col("Services", svc)}
-      {col("Company", comp)}
-    </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <p>© <span id="year">2026</span> Asghar Furniture. All rights reserved. · Made in the UAE 🇦🇪</p>
-      </div>
-    </div>
+      {_col("Bedrooms", "bed-room", bedrooms)}
+      {_col("Living Rooms", "living-room", living)}
+      {_col("Quick Links", None, quick)}
+      {_col("Company", None, company)}
+    </section>
+    <section class="af-bottom">
+      <div class="af-payments"><img src="{prefix}assets/img/footer-opt/Payments-2.webp" alt="Payment Methods" width="260" height="36" loading="lazy"></div>
+      <div class="af-follow"><span class="af-follow-label">FOLLOW US</span><div class="af-socials">{_socials()}</div></div>
+      <div class="af-copy">© Copyright 2026 Asghar Furniture LLC – All Rights Reserved.</div>
+    </section>
   </footer>
+  <div class="af-footer-m">
+    <section class="af-nl-wrap" aria-label="Newsletter signup"><div class="af-nl-inner">
+      <h3 class="af-nl-title">Sign up to our newsletter</h3>
+      <p class="af-nl-sub">Get the latest news and special offers</p>
+      {_nl()}
+    </div></section>
+    <section class="af-m-partners">
+      <p class="af-partners-title">PARTNERED WITH</p>
+      <div class="af-m-partners-row">{_partners()}</div>
+    </section>
+    <div class="af-m-brand">
+      <a href="{prefix}" aria-label="Asghar Furniture"><img src="{prefix}assets/img/footer-opt/AF-Logo.png" alt="Asghar Furniture" width="200" height="94" loading="lazy"></a>
+      <div class="af-m-app-badges">
+        <a href="https://apps.apple.com/us/app/asghar-furniture/id6758392207" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><img src="{prefix}assets/img/footer-opt/App-Store.webp" alt="Download on the App Store" loading="lazy"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.asgharfurniture.app" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play"><img src="{prefix}assets/img/footer-opt/Google-play.webp" alt="Get it on Google Play" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="af-m-accs">
+      {_acc("Bedrooms", bedrooms)}
+      {_acc("Living Rooms", living)}
+      {_acc("Quick Links", quick)}
+      {_acc("Company", company)}
+    </div>
+    <div class="af-m-bottom">
+      <img class="af-m-payments" src="{prefix}assets/img/footer-opt/Payments-2.webp" alt="Payment Methods" width="260" height="36" loading="lazy">
+      <div class="af-follow"><span class="af-follow-label">FOLLOW US</span><div class="af-socials">{_socials()}</div></div>
+      <p class="af-m-copy">© Copyright 2026 Asghar Furniture LLC – All Rights Reserved.</p>
+    </div>
+  </div>
+  <a class="wa-fab" href="https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">{wa_svg}</a>
+  <div class="mini-overlay" id="miniOverlay" hidden></div>
+  <aside class="mini-drawer" id="miniDrawer" aria-hidden="true" role="dialog" aria-label="Mini cart" tabindex="-1">
+    <div class="mini-handle" aria-hidden="true"></div>
+    <div class="mini-topbar">
+      <div class="mini-titlearea"><div class="mini-htitle">Your cart</div><div class="mini-subtitle" id="miniSubtitle">Cart is empty</div></div>
+      <button type="button" class="mini-close" id="miniClose" aria-label="Close">✕</button>
+    </div>
+    <div class="mini-content" id="miniContent"></div>
+    <div class="mini-footer">
+      <button type="button" class="mini-btn mini-btn-primary" id="miniCheckout" disabled>Checkout</button>
+      <button type="button" class="mini-btn mini-btn-ghost" id="miniViewCart" disabled>View cart</button>
+    </div>
+  </aside>
   <button class="back-fab" data-back data-fallback="{prefix}" aria-label="Go back to previous page">← Back</button>
   <button class="to-top" id="toTop" aria-label="Back to top">↑</button>"""
 
@@ -490,7 +615,7 @@ def page_shell(title, meta_desc, path, prefix, main_html, ld=None, og_image=""):
 <head>
   {head_html(title, meta_desc, path, prefix, og_image, ld)}
 </head>
-<body>
+<body data-root-prefix="{prefix}">
   {header_html(prefix)}
   <main id="main">
 {main_html}
@@ -998,7 +1123,9 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
     if p.get("offer_count") and int(p["offer_count"]) > 1:
         price_note = f'<p class="pd-price-note">{p["offer_count"]} size / option combinations — final price depends on the size you choose.</p>'
     add_attrs = (f'data-add-to-cart data-slug="{esc(p["slug"])}" data-name="{esc(p["name"])}" '
-                 f'data-price="{price_num:g}" data-image="{esc(main_local)}"')
+                 f'data-price="{price_num:g}" data-image="{esc(main_local)}" data-sku="{esc(p.get("sku") or "")}"'
+                 + (f' data-compare="{float(DISCOUNTS[p["slug"]]["compare"]):g}"' if p["slug"] in DISCOUNTS else ""))
+    price_block += '<p class="pd-vat-note">Inclusive of VAT</p>'
     wa_base = f"Hi Asghar Furniture, I am interested in the {p['name']}"
     if p.get("sku"):
         wa_base += f" (SKU {p['sku']})"
@@ -1145,16 +1272,33 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
       <button type="button" class="pd-lb-btn pd-lb-next" aria-label="Next photo">&#8250;</button>
       <p class="pd-lb-count"></p>
     </div>"""
-    bar_price = f"From AED {fmt_price(price_num)}" if is_range else f"AED {fmt_price(price_num)}"
-    bar_html = f"""<div class="pd-bar" id="pdStickyBar">
-      <div class="pd-bar-inner">
-        <img src="{prefix}{esc(main_local)}" alt="" width="46" height="46" loading="lazy">
-        <div class="pd-bar-info"><strong>{esc(p['name'])}</strong><span class="pd-bar-price">{bar_price} · Made to order</span></div>
-        <a class="btn btn-gold" href="{prefix}cart/?add={esc(p['slug'])}" {add_attrs}>Add to Cart</a>
-        <a class="btn btn-dark" href="{prefix}contact/">Enquire</a>
+    modal_html = f"""<div class="cust-overlay" id="custModal" hidden role="dialog" aria-modal="true" aria-label="Customize this furniture">
+      <div class="cust-modal">
+        <button type="button" class="cust-close" id="custClose" aria-label="Close customization form">&#215;</button>
+        <div class="cust-body">
+          <h2>Want to customize your furniture?</h2>
+          <p class="cust-sub">Fill out the form, and we'll get back to you shortly.</p>
+          <form class="cust-form" id="custForm" data-product-name="{esc(p['name'])}" data-product-sku="{esc(p.get('sku') or '')}">
+            <div class="cust-row">
+              <input required type="text" name="fullName" placeholder="Full Name" aria-label="Full Name">
+              <div class="cust-phone-wrap"><span class="cust-phone-prefix">+971</span><input required type="tel" name="phone" placeholder="Phone number" aria-label="Phone number"></div>
+            </div>
+            <input required type="email" name="email" placeholder="Email" aria-label="Email">
+            <textarea required name="details" rows="5" placeholder="Please describe the customization details" aria-label="Please describe the customization details"></textarea>
+            <label class="cust-file-label"><span>Please attach a reference image (if any):</span>
+              <div class="cust-file-row"><button type="button" class="cust-file-btn" id="custFileBtn">Choose File</button><span class="cust-file-name" id="custFileName">No file chosen</span></div>
+              <input class="cust-file-input" type="file" id="custFileInput" accept="image/*" aria-label="Attach a reference image">
+            </label>
+            <p class="cust-error" id="custError" hidden></p>
+            <button type="submit" class="cust-submit" id="custSubmit">SEND</button>
+          </form>
+        </div>
       </div>
     </div>"""
-    main = f"""    <section class="section pd-page" style="padding-top:36px" data-slug="{esc(p['slug'])}" data-path="{path}" data-name="{esc(p['name'])}" data-image="{esc(main_local)}" data-price="{price_num:g}" data-price-high="{high_num:g}" data-variant-map="{esc(json.dumps(variant_map, ensure_ascii=False))}" data-compare-map="{esc(json.dumps(compare_map, ensure_ascii=False))}">
+    bar_html = f"""<div class="pd-bar" id="pdStickyBar" data-pdpbar="1">
+      <button type="button" class="pd-mob-add" {add_attrs} aria-label="Add to cart">ADD TO CART</button>
+    </div>"""
+    main = f"""    <section class="section pd-page" style="padding-top:36px" data-slug="{esc(p['slug'])}" data-path="{path}" data-name="{esc(p['name'])}" data-image="{esc(main_local)}" data-price="{price_num:g}" data-price-high="{high_num:g}" data-prefix="{prefix}" data-variant-map="{esc(json.dumps(variant_map, ensure_ascii=False))}" data-compare-map="{esc(json.dumps(compare_map, ensure_ascii=False))}">
       <div class="container">
         {breadcrumb_html(trail, prefix)}
         <div class="product-layout">
@@ -1177,9 +1321,11 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
               {option_html}
               <div class="pd-buyrow">
                 <div class="pd-qty"><button type="button" id="pdQtyMinus" aria-label="Decrease quantity">&#8722;</button><input id="pdQty" type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" id="pdQtyPlus" aria-label="Increase quantity">+</button></div>
-                <a class="btn btn-gold" href="{prefix}cart/?add={esc(p['slug'])}" {add_attrs}>Add to Cart</a>
-                <a class="btn btn-dark" href="{prefix}contact/">Enquire Now</a>
-                <a class="btn btn-whatsapp" data-wa data-wa-base="{esc(wa_base)}" href="{wa_href}" target="_blank" rel="noopener">WhatsApp Us</a>
+                <button type="button" class="pd-btn-add" {add_attrs}>ADD TO CART</button>
+              </div>
+              <div class="pd-two-btns">
+                <button type="button" class="pd-btn-cust" id="custOpen">CUSTOMIZATION</button>
+                <button type="button" class="pd-btn-buy" data-buy-now {add_attrs}>BUY NOW</button>
               </div>
             </div>
             {trust_html}
@@ -1193,6 +1339,7 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
       </div>
       {recent_html}
       {lightbox_html}
+      {modal_html}
       {bar_html}
     </section>{related}"""
     offers = {"@type": "Offer", "url": f"{BASE}/{path}/", "priceCurrency": "AED",
@@ -1484,28 +1631,182 @@ def build_static(page, enquiry_form_spec=None):
     main = head + "\n" + "\n".join(p for p in parts if p)
     return page_shell(page["title"] or page["name"], page["meta_description"], path, prefix, main)
 
-def build_utility(path, label, text):
+def build_utility(path, label, text, products=None, categories=None):
     prefix = prefix_for(path)
+    products = products or []
     if path == "search":
-        body = f"""<form class="enquiry-form" method="get" action="{prefix}shop-catalog/" style="margin-top:0">
-          <label>Search products <input type="search" name="q" placeholder="e.g. dining set, majlis, bed…"></label>
-          <button class="btn btn-gold" type="submit">Search</button></form>"""
-    elif path == "cart":
-        body = f"""<div id="cartRoot">
-          <p id="cartEmpty">Your cart is empty. Browse the catalog and add furniture you love — every piece is made to order in the UAE.</p>
-          <div id="cartItems"></div>
-          <div id="cartSummary" hidden>
-            <p class="cart-subtotal">Subtotal: <strong id="cartSubtotal">AED 0.00</strong></p>
-            <p class="cart-note">Free delivery within 5–7 working days anywhere in the UAE. Send your order on WhatsApp and our team will confirm your size, color and delivery details.</p>
-            <div class="cart-actions">
-              <a class="btn btn-whatsapp" id="cartWhatsApp" href="https://wa.me/971800274427" target="_blank" rel="noopener">Send Order via WhatsApp</a>
-              <button type="button" class="btn btn-dark" id="cartClear">Clear Cart</button>
-              <a class="btn btn-gold" href="{prefix}shop-catalog/">Continue Shopping</a>
+        def _fnum(v):
+            try:
+                return float(v)
+            except Exception:
+                return 0
+        _idx = [{"s": p["slug"], "p": p["path"], "n": p["name"], "pr": _fnum(p.get("price")),
+                 "ph": _fnum(p.get("price_high")), "i": p.get("image", "")} for p in products]
+        _idx_json = json.dumps(_idx, ensure_ascii=False).replace("</", "<\\/")
+        body = f"""<form class="search-page-form" id="searchForm" method="get" action="{prefix}search/" role="search">
+          <input type="search" name="q" id="searchPageInput" placeholder="Search products…" aria-label="Search products">
+          <button class="btn btn-gold" type="submit">Search</button></form>
+        <div class="search-tools"><label>Sort products <select id="searchSort" aria-label="Sort products">
+          <option value="default">Default sorting</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="popular">Popularity</option></select></label>
+          <p class="search-count" id="searchCount"></p></div>
+        <div class="product-grid" id="searchResults"></div>
+        <p id="searchEmpty" hidden>No products found. Try a different search.</p>
+        <script>window.AF_SEARCH_INDEX = {_idx_json};</script>"""
+        main = f"""    <section class="section"><div class="container">
+      {breadcrumb_html([("Search", None)], prefix)}
+      <div class="placeholder-card"><h1>Search</h1>{body}</div>
+    </div></section>"""
+        return page_shell("Search | Asghar Furniture", text, path, prefix, main)
+    if path == "cart":
+        _by_slug = {p["slug"]: p for p in products}
+        _deal_cat = next((c for c in (categories or []) if c["path"] == "deal-of-the-week"), None)
+        _deal_items = [_by_slug[s] for s in (_deal_cat.get("members", []) if _deal_cat else []) if s in _by_slug][:8]
+        if len(_deal_items) < 8:
+            for _p in products:
+                if _p in _deal_items:
+                    continue
+                if _p["slug"] in DISCOUNTS:
+                    _deal_items.append(_p)
+                if len(_deal_items) >= 8:
+                    break
+        _cards = "".join(card_html(q, prefix) for q in _deal_items)
+        body = f"""<div class="cart-grid">
+          <div class="cart-bag">
+            <h1 class="cart-block-title">MY SHOPPING BAG</h1>
+            <div class="cart-empty" id="cartEmpty">Your bag is empty. <a class="cart-linkbtn" href="{prefix}shop-catalog/">← CONTINUE SHOPPING</a></div>
+            <div id="cartItems"></div>
+          </div>
+          <aside class="cart-summary"><div class="cart-sum-card">
+            <h2 class="cart-sum-title">ORDER SUMMARY</h2>
+            <div class="cart-sum-row"><span>Subtotal</span><span id="cartSubtotal">0.00</span></div>
+            <div class="cart-sum-row"><span>Delivery</span><span>Free Delivery</span></div>
+            <div class="cart-sum-row cart-sum-total"><span>Order Total</span><span id="cartTotal">0.00</span></div>
+            <div class="cart-sum-vat">Inclusive of VAT</div>
+            <div class="cart-tabby"><img src="{prefix}assets/img/pay/logo_green.png" alt="Tabby" width="80" height="24" loading="lazy"><span>Pay later with <b>Tabby</b>.</span><a href="https://tabby.ai/" target="_blank" rel="noopener noreferrer">Learn more</a></div>
+            <a class="cart-checkout-btn" href="{prefix}checkout/">CONTINUE TO CHECKOUT</a>
+          </div></aside>
+        </div>
+        <section class="cart-maylike">
+          <div class="section-head cart-maylike-head"><h2>You May Also Like</h2><a href="{prefix}deal-of-the-week/">View All</a></div>
+          <div class="product-grid">{_cards}</div>
+        </section>"""
+        main = f"""    <section class="section cart-page"><div class="container">
+      {breadcrumb_html([("Cart", None)], prefix)}
+      {body}
+    </div></section>"""
+        return page_shell("Cart | Asghar Furniture", "Your shopping bag at Asghar Furniture.", path, prefix, main)
+    if path == "checkout":
+        _areas_json = json.dumps(CHECKOUT_AREAS, ensure_ascii=False).replace("</", "<\\/")
+        body = f"""<div class="ck-grid">
+          <div class="ck-main">
+            <div class="af-card" id="ckEmptyCard" hidden>
+              <h2 class="af-h2">Your cart is empty</h2>
+              <p class="af-help">Add items to your cart and come back to checkout.</p>
+              <div class="af-action-row"><a class="af-btn af-btn-primary" href="{prefix}">Continue shopping</a></div>
+            </div>
+            <div id="ckFormWrap">
+              <div class="af-card">
+                <h2 class="af-h2">Contact information</h2>
+                <div class="af-field"><label class="af-label" for="ckEmail">Email address *</label>
+                  <input class="af-input" id="ckEmail" type="email" placeholder="name@email.com" autocomplete="email">
+                  <p class="af-error" id="errEmail" hidden></p></div>
+                <div class="coupon-bar">
+                  <input class="af-input" id="ckCoupon" type="text" placeholder="Coupon code" aria-label="Coupon code">
+                  <button type="button" class="af-btn af-btn-primary" id="ckCouponApply">Apply</button>
+                </div>
+                <div class="coupon-applied" id="ckCouponApplied" hidden><span class="af-help coupon-ok">Coupon <b id="ckCouponCode"></b> applied.</span><button type="button" class="coupon-remove" id="ckCouponRemove">Remove</button></div>
+                <p class="af-help af-error" id="ckCouponMsg" hidden></p>
+              </div>
+              <div class="af-card">
+                <h2 class="af-h2">Billing &amp; Delivery</h2>
+                <div class="af-row af-row-2">
+                  <div class="af-field"><label class="af-label" for="ckFirst">First Name *</label>
+                    <input class="af-input" id="ckFirst" type="text" placeholder="First name" autocomplete="given-name">
+                    <p class="af-error" id="errFirst" hidden></p></div>
+                  <div class="af-field"><label class="af-label" for="ckLast">Last Name</label>
+                    <input class="af-input" id="ckLast" type="text" placeholder="Last name" autocomplete="family-name"></div>
+                </div>
+                <div class="af-row af-row-2">
+                  <div class="af-field"><label class="af-label" for="ckPhone">Phone number *</label>
+                    <div class="ck-phone-wrap"><span class="ck-phone-prefix">+971</span><input class="af-input" id="ckPhone" type="tel" placeholder="Phone number" autocomplete="tel"></div>
+                    <p class="af-error" id="errPhone" hidden></p></div>
+                  <div class="af-field"><label class="af-label" for="ckCity">City / Emirate *</label>
+                    <select class="af-input" id="ckCity"><option value="">Select city / emirate</option></select>
+                    <p class="af-error" id="errCity" hidden></p></div>
+                </div>
+                <div class="af-row">
+                  <div class="af-field"><label class="af-label" for="ckArea">Area *</label>
+                    <select class="af-input" id="ckArea" disabled><option value="">Select city first</option></select>
+                    <p class="af-error" id="errArea" hidden></p></div>
+                </div>
+                <div class="af-field"><label class="af-label" for="ckAddress1">Address Line 1 *</label>
+                  <input class="af-input" id="ckAddress1" type="text" placeholder="Street, Building, Flat" autocomplete="address-line1">
+                  <p class="af-error" id="errAddress1" hidden></p></div>
+                <div class="af-field"><label class="af-label" for="ckAddress2">Address Line 2</label>
+                  <input class="af-input" id="ckAddress2" type="text" placeholder="Landmark, etc." autocomplete="address-line2"></div>
+              </div>
+              <div class="af-card">
+                <h2 class="af-h2">Choose a Payment Gateway</h2>
+                <div class="pay-list">
+                  <label class="pay-row"><input type="radio" name="pay" value="tabby" checked><span class="pay-dot" aria-hidden="true"></span><span class="pay-mid"><span class="pay-title">Pay in 4 with <b>Tabby</b></span><span class="pay-sub">No interest, no fees</span></span><span class="pay-right"><img src="{prefix}assets/img/pay/logo_green.png" alt="Tabby" width="80" height="24" loading="lazy"></span></label>
+                  <label class="pay-row"><input type="radio" name="pay" value="tamara"><span class="pay-dot" aria-hidden="true"></span><span class="pay-mid"><span class="pay-title">Split in 4 with <b>Tamara</b></span><span class="pay-sub">No interest, no fees</span></span><span class="pay-right"><img src="{prefix}assets/img/pay/tamarasvg.svg" alt="Tamara" width="80" height="24" loading="lazy"></span></label>
+                  <label class="pay-row"><input type="radio" name="pay" value="ccavenue"><span class="pay-dot" aria-hidden="true"></span><span class="pay-mid"><span class="pay-title"><b>CCAvenue</b></span><span class="pay-sub">Visa / MasterCard / AMEX</span></span><span class="pay-right"><img src="{prefix}assets/img/pay/ccavenue.webp" alt="CCAvenue" width="90" height="26" loading="lazy"></span></label>
+                  <label class="pay-row"><input type="radio" name="pay" value="paypal"><span class="pay-dot" aria-hidden="true"></span><span class="pay-mid"><span class="pay-title"><b>PayPal</b></span><span class="pay-sub">Wallet / Card</span></span><span class="pay-right"><img src="{prefix}assets/img/pay/paypal.webp" alt="PayPal" width="90" height="26" loading="lazy"></span></label>
+                  <label class="pay-row" id="ckAppleRow" hidden><input type="radio" name="pay" value="applepay"><span class="pay-dot" aria-hidden="true"></span><span class="pay-mid"><span class="pay-title"><b>Apple Pay</b></span><span class="pay-sub">Fast, secure payment</span></span><span class="pay-right"><img src="{prefix}assets/img/pay/apple_pay.svg" alt="Apple Pay" width="60" height="20" loading="lazy"></span></label>
+                </div>
+                <div class="af-divider"></div>
+                <label class="af-check"><input type="checkbox" id="ckAgree"><span>I agree to the <a class="af-link" href="{prefix}terms-and-conditions/">Terms &amp; Conditions</a> and <a class="af-link" href="{prefix}privacy-policy/">Privacy Policy</a>.</span></label>
+                <p class="af-error" id="errAgree" hidden></p>
+                <div class="af-action-row"><button type="button" class="af-btn af-btn-primary ck-place-btn" id="ckPlaceOrder">Place Order</button></div>
+                <p class="af-help af-error" id="ckPayErr" hidden></p>
+                <div id="ckCcavWrap" hidden>
+                  <h2 class="af-h2" style="font-size:18px;margin:24px 0 8px">Secure card payment</h2>
+                  <p class="af-help" style="margin-bottom:12px">Please enter your card details below to complete your payment via CCAvenue.</p>
+                  <iframe id="ckCcavFrame" name="ccavenue_iframe" title="CCAvenue Payment" style="width:100%;min-height:600px;border:1px solid #e5e7eb;border-radius:12px;background:#fff"></iframe>
+                </div>
+                <div class="ck-wa-fallback" id="ckWaFallback" hidden>
+                  <p class="af-help">Could not contact server. Please try again — or send your order on WhatsApp and our team will confirm it.</p>
+                  <a class="btn btn-whatsapp" id="ckWaSend" href="https://wa.me/971800274427" target="_blank" rel="noopener">Send order on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+            <div class="af-card" id="ckSuccess" hidden>
+              <h2 class="af-h2">Order created.</h2>
+              <p class="af-help">Thank you — we have received your order. Our team will contact you shortly to confirm the details.</p>
+              <div class="af-action-row"><a class="af-btn af-btn-primary" href="{prefix}shop-catalog/">Continue Shopping</a></div>
             </div>
           </div>
-        </div>"""
-    else:
-        body = f'<p>{esc(text)}</p><p><a class="btn btn-gold" href="{prefix}shop-catalog/">Browse the Catalog</a></p>'
+          <aside class="checkout-aside"><div class="af-card ck-summary-card">
+            <div id="ckMiniItems"></div>
+            <div class="af-divider"></div>
+            <div class="summary-list">
+              <div class="summary-row"><span>Subtotal</span><span id="ckSubtotal">0.00</span></div>
+              <div class="summary-row"><span>Delivery</span><span id="ckDelivery">Free</span></div>
+              <div class="summary-row" id="ckDiscountRow" hidden><span id="ckDiscountLabel">Discount</span><span id="ckDiscount">0.00</span></div>
+              <div class="summary-row summary-row-total"><span>Total (Incl. VAT)</span><span id="ckTotal">0.00</span></div>
+            </div>
+          </div></aside>
+        </div>
+        <script>window.AF_CHECKOUT_AREAS = {_areas_json};</script>"""
+        main = f"""    <section class="section checkout-page"><div class="container">
+      {breadcrumb_html([("Checkout", None)], prefix)}
+      <h1 class="checkout-title">Checkout</h1>
+      {body}
+    </div></section>"""
+        return page_shell("Checkout | Asghar Furniture", "Secure checkout at Asghar Furniture.", path, prefix, main)
+    if path == "customization/thank-you":
+        body = f"""<div class="placeholder-card"><h1>Thank You</h1>
+          <p>We have received your request. Our team will contact you shortly to confirm the details.</p>
+          <p><a class="btn btn-gold" href="{prefix}shop-catalog/">Continue Shopping</a></p></div>"""
+        main = f"""    <section class="section"><div class="container">
+      {breadcrumb_html([("Thank You", None)], prefix)}
+      {body}
+    </div></section>"""
+        return page_shell("Customization | Thank You | Asghar Furniture", "Thank you — Asghar Furniture has received your customization request.", path, prefix, main)
+    body = f'<p>{esc(text)}</p><p><a class="btn btn-gold" href="{prefix}shop-catalog/">Browse the Catalog</a></p>'
     main = f"""    <section class="section"><div class="container">
       {breadcrumb_html([(label, None)], prefix)}
       <div class="placeholder-card"><h1>{esc(label)}</h1>{body}</div>
@@ -1565,7 +1866,7 @@ def main():
         write_page(post["path"], build_blog_post(post, blog["posts"])); count += 1
     write_page("blog", build_blog_index(blog)); count += 1
     for path, label, text in UTILITY_PAGES:
-        write_page(path, build_utility(path, label, text)); count += 1
+        write_page(path, build_utility(path, label, text, products, categories)); count += 1
 
     # sitemap.xml (copied locations on the canonical domain)
     all_paths = [""] + sorted(page_paths) + sorted(prod_by_path)
