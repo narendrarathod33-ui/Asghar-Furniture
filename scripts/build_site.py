@@ -28,6 +28,11 @@ _dm_path = os.path.join(DATA_DIR, "discounts.json")
 if os.path.exists(_dm_path):
     DISCOUNTS = json.load(open(_dm_path, encoding="utf-8"))
 
+VARIANTS = {}
+_vp_path = os.path.join(DATA_DIR, "variants.json")
+if os.path.exists(_vp_path):
+    VARIANTS = json.load(open(_vp_path, encoding="utf-8"))
+
 def discount_pct(slug):
     d = DISCOUNTS.get(slug)
     if not d:
@@ -999,49 +1004,81 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
         wa_base += f" (SKU {p['sku']})"
     wa_base += ". Please share price and customization details."
     wa_href = "https://wa.me/971800274427?text=" + urllib.parse.quote(wa_base)
-    colors = []
-    for k, v in specs:
-        if str(k).strip().lower().startswith(("color", "colour")):
-            colors = [c.strip() for c in str(v).split(",") if c.strip()][:14]
-            break
-    BED_SIZE_ORDER = ["Twin", "Single", "Small Double", "Double", "Queen", "King", "Super King"]
-    def _parse_sizes(val):
-        found = []
-        low = str(val).lower()
-        for i, nm in enumerate(BED_SIZE_ORDER):
-            if re.search(r'\b' + re.escape(nm.lower()) + r'\b', low):
-                found.append((i, nm))
-        if len(found) >= 2:
-            return [n for _, n in sorted(found)]
-        dims = re.findall(r'(\d{2,3}(?:\.\d+)?)\s*cm\s*(?:\(w\))?\s*(?:x|\u00d7)\s*(\d{2,3}(?:\.\d+)?)\s*cm', str(val), re.I)
-        parts = [s.strip() for s in re.split(r'[,/]', str(val)) if 'cm' in s.lower()]
-        if len(parts) >= 2 and len(dims) >= 2:
-            return [t for _, t in sorted(zip([float(d[0]) for d in dims], parts))]
-        return []
-    sizes = []
-    for k, v in specs:
-        if "size" in str(k).lower():
-            sizes = _parse_sizes(v)
-            if len(sizes) >= 2:
+    # Official options/variant prices (data/variants.json, from the live
+    # by-slug API). Beds & mattresses get a priced Size dropdown; other
+    # products keep only their colour dropdown (also priced). No dropdown
+    # is invented where the official product has no such option.
+    _var = VARIANTS.get(p["slug"]) or {}
+    _bed_segs = {"beds", "beds-in-999", "bed-with-free-mattress", "beds-combo-deals",
+                 "beds-combo-deal", "wall-panel-beds", "mattresses", "kids-bed",
+                 "bunk-beds", "daybeds", "bedroom-sets"}
+    _is_bed_mattress = any(s in _bed_segs for s in path.split("/"))
+    colors = []  # (name, from-price)
+    if _var.get("colors"):
+        colors = [(c["name"], c["price"]) for c in _var["colors"] if c.get("name")]
+    else:
+        _spec_colors = []
+        for k, v in specs:
+            if str(k).strip().lower().startswith(("color", "colour")):
+                _spec_colors = [c.strip() for c in str(v).split(",") if c.strip()][:14]
                 break
-    if len(sizes) < 2:
-        for m in re.finditer(r'(?:bed\s*sizes?|sizes?|bed\s*size)\s*:\s*([^\n.;]+)', str(p.get("description") or ""), re.I):
-            sizes = _parse_sizes(m.group(1))
-            if len(sizes) >= 2:
-                break
+        colors = [(c, price_num) for c in _spec_colors]
+    sizes = []  # (label, price, compare)
+    if _is_bed_mattress:
+        if _var.get("sizes"):
+            sizes = [(s["label"], s["price"], s.get("compare")) for s in _var["sizes"] if s.get("label")]
+            def _dim_key(item):
+                m = re.search(r"(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)", item[0])
+                return (float(m.group(1)), float(m.group(2))) if m else (1e9, 0)
+            if sizes and all(re.search(r"\d+\s*x\s*\d+", s[0]) for s in sizes):
+                sizes = [s for _, s in sorted(enumerate(sizes), key=lambda t: (_dim_key(t[1]), t[0]))]
+        else:
+            _BED_SIZE_ORDER = ["Single", "Twin", "Small Double", "Double", "Queen", "King", "Super King"]
+            def _parse_sizes_fb(val):
+                found = []
+                low = str(val).lower()
+                for i, nm in enumerate(_BED_SIZE_ORDER):
+                    if re.search(r"\b" + re.escape(nm.lower()) + r"\b", low):
+                        found.append((i, nm))
+                return [n for _, n in sorted(found)] if len(found) >= 2 else []
+            _parsed = []
+            for k, v in specs:
+                if "size" in str(k).lower():
+                    _parsed = _parse_sizes_fb(v)
+                    if len(_parsed) >= 2:
+                        break
+            if len(_parsed) < 2:
+                for m in re.finditer(r"(?:bed\s*sizes?|sizes?|bed\s*size)\s*:\s*([^\n.;]+)", str(p.get("description") or ""), re.I):
+                    _parsed = _parse_sizes_fb(m.group(1))
+                    if len(_parsed) >= 2:
+                        break
+            for i, nm in enumerate(_parsed):
+                if len(_parsed) == 1 or i == 0:
+                    _pr = price_num
+                elif i == len(_parsed) - 1:
+                    _pr = high_num
+                else:
+                    _pr = round(price_num + (high_num - price_num) * i / (len(_parsed) - 1))
+                sizes.append((nm, _pr, None))
     option_html = ""
+    variant_map, compare_map = {}, {}
     if sizes:
-        opts = "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in sizes)
-        option_html += f'<div class="pd-option-wrap"><label>Size <select id="pdSize" data-opt>{opts}</select></label></div>'
+        _opts = ""
+        for _label, _pr, _comp in sizes:
+            variant_map[_label + "|"] = _pr
+            if _comp:
+                compare_map[_label + "|"] = _comp
+            _opts += f'<option value="{esc(_label)}" data-price="{_pr:g}">{esc(_label)} \u2014 AED {_fmt_int(_pr)}</option>'
+        option_html += f'<div class="pd-option-wrap"><label>Size <select id="pdSize" data-opt>{_opts}</select></label></div>'
     if colors:
-        opts = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in colors)
-        option_html += f'<div class="pd-option-wrap"><label>Color / Finish <select id="pdOption" data-opt>{opts}</select></label></div>'
-    elif not sizes and p.get("offer_count") and int(p["offer_count"]) > 1:
-        option_html += ('<div class="pd-option-wrap"><label>Size / Option <select id="pdOption" data-opt>'
-                        '<option>Standard \u2014 as shown</option>'
-                        '<option>Custom size (made to order)</option>'
-                        '<option>Custom color or fabric (made to order)</option>'
-                        '</select></label></div>')
+        _opts = ""
+        for _cname, _cprice in colors:
+            if not sizes:
+                variant_map["|" + _cname] = _cprice
+            _opts += f'<option value="{esc(_cname)}" data-price="{_cprice:g}">{esc(_cname)} \u2014 AED {_fmt_int(_cprice)}</option>'
+        option_html += f'<div class="pd-option-wrap"><label>Color / Finish <select id="pdOption" data-opt>{_opts}</select></label></div>'
+    for _k, _pr in (_var.get("combos") or {}).items():
+        variant_map[_k] = _pr
     arrows = ""
     if multi:
         arrows = ('<button type="button" class="pd-nav pd-prev" aria-label="Previous photo">&#8249;</button>'
@@ -1112,12 +1149,12 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
     bar_html = f"""<div class="pd-bar" id="pdStickyBar">
       <div class="pd-bar-inner">
         <img src="{prefix}{esc(main_local)}" alt="" width="46" height="46" loading="lazy">
-        <div class="pd-bar-info"><strong>{esc(p['name'])}</strong><span>{bar_price} · Made to order</span></div>
+        <div class="pd-bar-info"><strong>{esc(p['name'])}</strong><span class="pd-bar-price">{bar_price} · Made to order</span></div>
         <a class="btn btn-gold" href="{prefix}cart/?add={esc(p['slug'])}" {add_attrs}>Add to Cart</a>
         <a class="btn btn-dark" href="{prefix}contact/">Enquire</a>
       </div>
     </div>"""
-    main = f"""    <section class="section pd-page" style="padding-top:36px" data-slug="{esc(p['slug'])}" data-path="{path}" data-name="{esc(p['name'])}" data-image="{esc(main_local)}" data-price="{price_num:g}" data-price-high="{high_num:g}">
+    main = f"""    <section class="section pd-page" style="padding-top:36px" data-slug="{esc(p['slug'])}" data-path="{path}" data-name="{esc(p['name'])}" data-image="{esc(main_local)}" data-price="{price_num:g}" data-price-high="{high_num:g}" data-variant-map="{esc(json.dumps(variant_map, ensure_ascii=False))}" data-compare-map="{esc(json.dumps(compare_map, ensure_ascii=False))}">
       <div class="container">
         {breadcrumb_html(trail, prefix)}
         <div class="product-layout">

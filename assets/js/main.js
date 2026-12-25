@@ -359,6 +359,43 @@
     if (qInput) msg += " Quantity: " + (qInput.value || "1") + ".";
     waBtn.href = "https://wa.me/971800274427?text=" + encodeURIComponent(msg);
   }
+  /* ----- Variant price: dropdown selection drives displayed/cart price ----- */
+  var pdSection = document.querySelector(".pd-page");
+  function pdPriceUpdate() {
+    if (!pdSection || !optSels.length) return;
+    var vmap = {}, cmap = {};
+    try { vmap = JSON.parse(pdSection.getAttribute("data-variant-map") || "{}"); } catch (e) {}
+    try { cmap = JSON.parse(pdSection.getAttribute("data-compare-map") || "{}"); } catch (e) {}
+    if (!Object.keys(vmap).length) return;
+    var sizeSel = document.getElementById("pdSize");
+    var colorSel = document.getElementById("pdOption");
+    var sv = sizeSel ? sizeSel.value : "", cv = colorSel ? colorSel.value : "";
+    var price = vmap[sv + "|" + cv] || vmap[sv + "|"] || vmap["|" + cv] || null;
+    if (!price) return;
+    var priceEl = pdSection.querySelector(".pd-price");
+    if (priceEl) priceEl.innerHTML = '<span class="aed">AED</span> ' + fmtMoney(price);
+    pdSection.querySelectorAll("[data-add-to-cart]").forEach(function (b) { b.setAttribute("data-price", String(price)); });
+    pdSection.setAttribute("data-price", String(price));
+    var barPrice = pdSection.querySelector(".pd-bar-price");
+    if (barPrice) barPrice.textContent = "AED " + fmtMoney(price) + " \u00b7 Made to order";
+    var inst = pdSection.querySelector(".pd-install strong");
+    if (inst) inst.textContent = "AED " + fmtMoney(Math.round(price / 12));
+    if (Object.keys(cmap).length) {
+      var comp = cmap[sv + "|" + cv] || cmap[sv + "|"] || cmap["|" + cv] || null;
+      var discEl = pdSection.querySelector(".pd-discount");
+      if (comp && comp > price) {
+        if (!discEl) {
+          discEl = document.createElement("p");
+          discEl.className = "pd-discount";
+          if (priceEl) priceEl.after(discEl);
+        }
+        discEl.innerHTML = "<s>AED " + fmtMoney(comp) + '</s><span class="pd-save">Save ' + Math.round((1 - price / comp) * 100) + "%</span>";
+        discEl.hidden = false;
+      } else if (discEl) {
+        discEl.hidden = true;
+      }
+    }
+  }
   if (qInput) {
     if (qMinus) qMinus.addEventListener("click", function () { qInput.value = Math.max(1, (parseInt(qInput.value || "1", 10) || 1) - 1); waUpdate(); });
     if (qPlus) qPlus.addEventListener("click", function () { qInput.value = Math.min(10, (parseInt(qInput.value || "1", 10) || 1) + 1); waUpdate(); });
@@ -368,8 +405,9 @@
       qInput.value = v; waUpdate();
     });
   }
-  optSels.forEach(function (s) { s.addEventListener("change", waUpdate); });
+  optSels.forEach(function (s) { s.addEventListener("change", function () { pdPriceUpdate(); waUpdate(); }); });
   waUpdate();
+  pdPriceUpdate();
 
   /* ----- Copy link ----- */
   var copyBtn = document.querySelector("[data-copy-link]");
