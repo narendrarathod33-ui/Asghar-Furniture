@@ -397,10 +397,11 @@ def header_html(prefix):
     def _nav_item(p, t):
         deal = ' class="nav-deal"' if p == "asghar-deal" else ""
         subs = NAV_SUBS.get(p) or []
+        sub_html = ""
         if subs:
             items = "".join(f'<a href="{prefix}{sp}/">{esc(sn)}</a>' for sp, sn in subs)
-            return f'<span class="nav-item"><a href="{prefix}{p}/"{deal}>{esc(t)}</a><span class="nav-sub">{items}</span></span>'
-        return f'<a href="{prefix}{p}/"{deal}>{esc(t)}</a>'
+            sub_html = f'<span class="nav-sub">{items}</span>'
+        return f'<span class="nav-item"><a href="{prefix}{p}/"{deal}>{esc(t)}</a>{sub_html}</span>'
     links = "\n        ".join(_nav_item(p, t) for p, t in nav)
     return f"""<a class="skip-link" href="#main">Skip to main content</a>
   <div class="announce" role="region" aria-label="Promotion">
