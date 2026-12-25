@@ -740,24 +740,189 @@ def build_blog_index(blog):
                       blog["index"].get("meta_description", ""), "blog", prefix, main,
                       og_image=f"{BASE}/{banner}" if banner else "")
 
-def build_static(page):
+def _img(b, prefix, cls=""):
+    if not b.get("local"):
+        return ""
+    return f'<img class="{cls}" src="{prefix}{esc(b["local"])}" alt="{esc(b.get("alt", ""))}" width="{b.get("w", 0)}" height="{b.get("h", 0)}" loading="lazy" decoding="async">'
+
+def _cta_html(b, prefix):
+    text = b.get("text", "")
+    href = b.get("href", "") or ""
+    if text.strip().upper().startswith("ENQUIRE"):
+        return f'<a class="btn btn-gold" href="#enquiry-form">{esc(text)}</a>'
+    if href.startswith("http"):
+        return f'<a class="btn btn-dark" href="{esc(href)}" target="_blank" rel="noopener">{esc(text)}</a>'
+    if href:
+        return f'<a class="btn btn-dark" href="{esc(href)}">{esc(text)}</a>'
+    return f'<span class="btn btn-dark">{esc(text)}</span>'
+
+def _form_html_v2(spec, form_id):
+    spec = spec or {}
+    parts = [f'<form class="enquiry-form" id="{form_id}" novalidate>']
+    for f in spec.get("fields", []):
+        ph = f.get("placeholder") or f.get("name") or "Message"
+        nm = (f.get("name") or ph).lower().replace(" ", "-")
+        if f.get("tag") == "textarea":
+            parts.append(f'<textarea name="{esc(nm)}" placeholder="{esc(ph)}" rows="4" aria-label="{esc(ph)}"></textarea>')
+        else:
+            typ = f.get("type") or "text"
+            if typ not in ("text", "email", "tel"):
+                typ = "text"
+            parts.append(f'<input type="{typ}" name="{esc(nm)}" placeholder="{esc(ph)}" aria-label="{esc(ph)}">')
+    parts.append(f'<button class="btn btn-gold" type="submit">{esc(spec.get("submit") or "SEND")}</button>')
+    parts.append("</form>")
+    parts.append('<p class="form-success" id="formSuccess">Thank you! Your enquiry has been noted locally in this static copy \u2014 connect a backend or CRM to receive it by email.</p>')
+    return "\n".join(parts)
+
+def _blocks_html(blocks, prefix, skip_h1=True, form_spec=None, form_id="contact-form"):
+    out, li = [], []
+    def flush():
+        if li:
+            out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in li) + "</ul>")
+            li.clear()
+    for b in blocks or []:
+        t = b["t"]
+        if t == "h1" and skip_h1:
+            continue
+        if t == "li":
+            li.append(b.get("text", "")); continue
+        flush()
+        if t == "img":
+            cls = "img-icon" if (b.get("w") or 9999) <= 320 else "img-content"
+            out.append(_img(b, prefix, cls))
+        elif t == "details":
+            out.append(f'<details class="acc-item"><summary>{esc(b.get("q", ""))}</summary><div class="acc-a">{esc(b.get("a", ""))}</div></details>')
+        elif t == "cta":
+            out.append(f'<p class="cta-row">{_cta_html(b, prefix)}</p>')
+        elif t == "form":
+            out.append(_form_html_v2(form_spec or {"fields": b.get("fields", []), "submit": b.get("submit", "Submit")}, form_id))
+        elif t == "video":
+            out.append(f'<div class="video-wrap"><iframe src="{esc(b.get("src", ""))}" title="{esc(b.get("title", ""))}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>')
+        elif t in ("h2", "h3", "h4"):
+            out.append(f"<{t}>{esc(b.get('text', ''))}</{t}>")
+        elif t == "p":
+            out.append(f"<p>{esc(b.get('text', ''))}</p>")
+    flush()
+    return "\n".join(out)
+
+def _cards_from_blocks(blocks):
+    title, cards, cur = [], [], None
+    for b in blocks or []:
+        t = b["t"]
+        if t == "h2" and cur is None and not cards:
+            title.append(b); continue
+        if t == "img" and cur and cur.get("heading"):
+            cur = None
+        if t in ("h3", "h4") and cur and cur.get("heading"):
+            cur = None
+        if cur is None:
+            cur = {"imgs": [], "heading": "", "texts": []}
+            cards.append(cur)
+        if t == "img":
+            cur["imgs"].append(b)
+        elif t in ("h3", "h4") and not cur["heading"]:
+            cur["heading"] = b.get("text", "")
+        elif t == "h2" and not cur["heading"]:
+            cur["heading"] = b.get("text", "")
+        elif t in ("p", "li"):
+            cur["texts"].append(b)
+    return title, cards
+
+def _render_section(sec, page, prefix, form_spec, form_id):
+    cls = sec.get("cls", "")
+    blocks = sec.get("blocks", [])
+    if "hero" in cls:
+        return ""
+    if "quick-actions" in cls:
+        items = []
+        for b in blocks:
+            if b["t"] != "actioncard":
+                continue
+            items.append(
+                f'<a class="action-card" href="{esc(b.get("href", ""))}">'
+                f'<img class="ac-icon" src="{prefix}{esc(b.get("icon_local", ""))}" alt="" width="104" height="104">'
+                f'<span class="ac-copy"><strong>{esc(b.get("title", ""))}</strong><small>{esc(b.get("text", ""))}</small></span>'
+                f'<img class="ac-arrow" src="{prefix}{esc(b.get("arrow_local", ""))}" alt="" width="24" height="24"></a>')
+        return f'<section class="doc-section" style="padding-top:0"><div class="container"><div class="action-cards">{"".join(items)}</div></div></section>'
+    if "showrooms" in cls:
+        thumbs, rest = "", []
+        for b in blocks:
+            if b["t"] == "branchthumbs":
+                figs = "".join(
+                    f'<figure><img src="{prefix}{esc(it.get("local", ""))}" alt="{esc(it.get("label", ""))}" loading="lazy" decoding="async"><figcaption>{esc(it.get("label", ""))}</figcaption></figure>'
+                    for it in b["items"] if it.get("local"))
+                thumbs = f'<div class="branch-thumbs">{figs}</div>'
+            else:
+                rest.append(b)
+        if thumbs:
+            rest = [b for b in rest if b["t"] != "cta"]
+        return f'<section class="doc-section"><div class="container">{thumbs}<div class="article">{_blocks_html(rest, prefix, form_spec=form_spec, form_id=form_id)}</div></div></section>'
+    if "portfolio" in cls or "awards" in cls:
+        heads = [b for b in blocks if b["t"] in ("h2", "p")]
+        imgs = [b for b in blocks if b["t"] == "img"]
+        head_html = "".join(f"<h2>{esc(b.get('text', ''))}</h2>" if b["t"] == "h2" else f"<p>{esc(b.get('text', ''))}</p>" for b in heads)
+        gal = "".join(_img(im, prefix, "") for im in imgs)
+        gcls = "gallery-grid awards" if "awards" in cls else "gallery-grid"
+        return f'<section class="doc-section"><div class="container"><div class="center">{head_html}</div><div class="{gcls}">{gal}</div></div></section>'
+    if "split" in cls or "standout" in cls:
+        media = [b for b in blocks if b["t"] == "img"]
+        text = [b for b in blocks if b["t"] != "img"]
+        media_html = f'<div class="split-media{" media-grid" if len(media) > 1 else ""}">' + "".join(_img(m, prefix, "") for m in media) + "</div>"
+        text_html = f'<div class="split-text">{_blocks_html(text, prefix, form_spec=form_spec, form_id=form_id)}</div>'
+        order = media_html + text_html if blocks and blocks[0]["t"] == "img" else text_html + media_html
+        return f'<section class="doc-section"><div class="container"><div class="split-section">{order}</div></div></section>'
+    if "usps" in cls or "mvv" in cls or "panels" in cls or "services" in cls or "__blocks" in cls:
+        title, cards = _cards_from_blocks(blocks)
+        title_html = "".join(f"<h2>{esc(b.get('text', ''))}</h2>" for b in title)
+        cards_html = []
+        for c in cards:
+            imgs = "".join(_img(im, prefix, "") for im in c["imgs"])
+            texts = "".join(f"<p>{esc(x.get('text', ''))}</p>" for x in c["texts"])
+            htxt = f"<h3>{esc(c['heading'])}</h3>" if c["heading"] else ""
+            cards_html.append(f'<div class="fcard">{imgs}{htxt}{texts}</div>')
+        return f'<section class="doc-section"><div class="container">{title_html}<div class="feature-cards">{"".join(cards_html)}</div></div></section>'
+    if "intro" in cls:
+        inner = _blocks_html(blocks, prefix, form_spec=form_spec, form_id=form_id)
+        return f'<section class="doc-section" style="padding-top:28px"><div class="container"><div class="center article">{inner}</div></div></section>'
+    if "info-strip" in cls:
+        texts = "".join(f"<p>{esc(b.get('text', ''))}</p>" for b in blocks if b["t"] == "p")
+        imgs = "".join(_img(b, prefix, "") for b in blocks if b["t"] == "img")
+        return f'<section class="doc-section" style="padding-top:0"><div class="container"><div class="center">{texts}<div class="icon-row">{imgs}</div></div></div></section>'
+    if "form" in cls.lower():
+        inner = _blocks_html(blocks, prefix, skip_h1=False, form_spec=form_spec, form_id=form_id)
+        return f'<section class="doc-section"><div class="container"><div class="form-section-wrap"><div class="article">{inner}</div></div></div></section>'
+    if not blocks:
+        return ""
+    inner = _blocks_html(blocks, prefix, form_spec=form_spec, form_id=form_id)
+    return f'<section class="doc-section"><div class="container"><div class="article">{inner}</div></div></section>'
+
+def build_static(page, enquiry_form_spec=None):
     path, prefix = page["path"], prefix_for(page["path"])
-    inner = blocks_html(page["blocks"], prefix)
-    form = ""
-    if path.startswith("enquiry/") or path == "contact":
-        svc = {"enquiry/flooring": "Flooring", "enquiry/curtains": "Curtains",
-               "enquiry/wallpapers": "Wallpaper & Wall Paneling", "enquiry/wall-art": "Wall Art"}.get(path, "")
-        form = f'\n        <h2 style="margin-top:40px">Send an enquiry</h2>\n        {form_html(prefix, svc)}'
-    main = f"""    <section class="page-head"><div class="container">
+    form_spec = page.get("form") or enquiry_form_spec
+    form_id = "contact-form" if path in ("contact", "shipping") else "enquiry-form"
+    hero = page.get("hero") or {}
+    if hero.get("local"):
+        head = f"""    <section class="cat-hero">
+      <img src="{prefix}{esc(hero["local"])}" alt="{esc(hero.get("alt", ""))}" width="1600" height="600" fetchpriority="high">
+      <div class="cat-hero-text"><div class="container" style="padding:0">
+          {breadcrumb_html([(page["name"], None)], prefix)}
+          <h1>{esc(page["name"])}</h1>
+      </div></div>
+    </section>"""
+    else:
+        head = f"""    <section class="page-head"><div class="container">
         {breadcrumb_html([(page["name"], None)], prefix)}
-        <h1>{esc(page['name'])}</h1>
+        <h1>{esc(page["name"])}</h1>
         {f'<p class="lede">{esc(page["meta_description"])}</p>' if page.get("meta_description") else ""}
-      </div></section>
-    <section class="page-main"><div class="container">
-      <div class="article">
-{inner}{form}
-      </div>
-    </div></section>"""
+      </div></section>"""
+    parts = []
+    for sec in page.get("sections", []):
+        parts.append(_render_section(sec, page, prefix, form_spec, form_id))
+    if path.startswith("enquiry/") and form_spec:
+        parts.append(f'<section class="doc-section"><div class="container"><div class="form-section-wrap"><h2>Enquire Now</h2>{_form_html_v2(form_spec, "enquiry-form")}</div></div></section>')
+    if not parts:
+        parts.append(f'<section class="page-main"><div class="container"><div class="article">{_blocks_html(page.get("blocks", []), prefix, form_spec=form_spec, form_id=form_id)}</div></div></section>')
+    main = head + "\n" + "\n".join(p for p in parts if p)
     return page_shell(page["title"] or page["name"], page["meta_description"], path, prefix, main)
 
 def build_utility(path, label, text):
@@ -820,8 +985,9 @@ def main():
         write_page(cat["path"], build_category(cat, prod_by_path, cat_by_path, page_paths)); count += 1
     for p in products:
         write_page(p["path"], build_product(p, prod_by_path, cat_by_path, page_paths, products)); count += 1
+    enquiry_form_spec = next((p.get("form") for p in pages if p["path"] == "contact"), None)
     for pg in pages:
-        write_page(pg["path"], build_static(pg)); count += 1
+        write_page(pg["path"], build_static(pg, enquiry_form_spec)); count += 1
     for post in blog["posts"]:
         write_page(post["path"], build_blog_post(post, blog["posts"])); count += 1
     write_page("blog", build_blog_index(blog)); count += 1
