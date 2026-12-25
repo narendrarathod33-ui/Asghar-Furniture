@@ -433,3 +433,50 @@
   slider.addEventListener("focusout", play);
   show(0); play();
 })();
+
+/* ---------- Deals explorer: filters + search + sort (/asghar-deal/) ---------- */
+(function () {
+  "use strict";
+  var grid = document.getElementById("dealGrid");
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".deal-card"));
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".deal-filter"));
+  var sortSel = document.getElementById("dealSort");
+  var search = document.getElementById("dealSearch");
+  var empty = document.getElementById("dealEmpty");
+  if (!cards.length) return;
+  var state = { f: "all", q: "", sort: "discount" };
+  function num(c, attr) { var v = parseFloat(c.getAttribute(attr)); return isNaN(v) ? 0 : v; }
+  function apply() {
+    var visible = cards.filter(function (c) {
+      var tags = (c.getAttribute("data-tags") || "").split(" ");
+      var okF = state.f === "all" || tags.indexOf(state.f) !== -1;
+      var okQ = !state.q || (c.getAttribute("data-name") || "").toLowerCase().indexOf(state.q) !== -1;
+      return okF && okQ;
+    });
+    var ordered = cards.slice();
+    if (state.sort === "price-asc") ordered.sort(function (a, b) { return num(a, "data-price") - num(b, "data-price"); });
+    else if (state.sort === "price-desc") ordered.sort(function (a, b) { return num(b, "data-price") - num(a, "data-price"); });
+    else if (state.sort === "save") ordered.sort(function (a, b) { return num(b, "data-save") - num(a, "data-save") || num(b, "data-pct") - num(a, "data-pct"); });
+    else if (state.sort === "name") ordered.sort(function (a, b) { return (a.getAttribute("data-name") || "").localeCompare(b.getAttribute("data-name") || ""); });
+    else ordered.sort(function (a, b) { return num(b, "data-pct") - num(a, "data-pct") || num(b, "data-save") - num(a, "data-save"); });
+    ordered.forEach(function (c) { grid.appendChild(c); });
+    cards.forEach(function (c) { c.style.display = "none"; });
+    visible.forEach(function (c) { c.style.display = ""; });
+    if (empty) empty.hidden = visible.length > 0;
+  }
+  function setFilter(f) {
+    state.f = f;
+    btns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-filter") === f); });
+    apply();
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { setFilter(b.getAttribute("data-filter")); });
+  });
+  document.querySelectorAll("[data-goto-filter]").forEach(function (el) {
+    el.addEventListener("click", function () { setFilter(el.getAttribute("data-goto-filter")); });
+  });
+  if (sortSel) sortSel.addEventListener("change", function () { state.sort = sortSel.value; apply(); });
+  if (search) search.addEventListener("input", function () { state.q = search.value.trim().toLowerCase(); apply(); });
+  apply();
+})();

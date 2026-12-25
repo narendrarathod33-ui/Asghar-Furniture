@@ -580,7 +580,312 @@ def form_html(prefix, service=""):
         <p class="form-success" id="formSuccess">Thank you! Your enquiry has been noted locally in this static copy — connect a backend or CRM to receive it by email.</p>"""
 
 # ---------------------------------------------------------------- page builders
+
+def _fmt_int(v):
+    try:
+        return f"{float(v):,.0f}"
+    except Exception:
+        return str(v)
+
+def build_deals(cat, prod_by_path, cat_by_path, page_paths):
+    """Creative sale landing for /asghar-deal/ built from the real
+    discount data (data/discounts.json, sourced from the official API)."""
+    path, prefix = cat["path"], prefix_for(cat["path"])
+    by_slug = {}
+    for p in prod_by_path.values():
+        by_slug.setdefault(p.get("slug") or p["path"].rsplit("/", 1)[-1], p)
+
+    seating = {"sofas", "sectional-sofas", "loveseats", "chaise-lounges",
+               "accent-arm-chairs", "armchair-deals", "ottomans"}
+    bed_segs = {"beds", "beds-in-999", "bed-with-free-mattress", "beds-combo-deals",
+                "beds-combo-deal", "bedroom-sets", "kids-bed", "bunk-beds",
+                "daybeds", "wall-panel-beds"}
+    rows = []
+    for slug, d in DISCOUNTS.items():
+        p = by_slug.get(slug)
+        pct = discount_pct(slug)
+        if not p or not pct:
+            continue
+        try:
+            price = float(p.get("price")); compare = float(d["compare"])
+        except Exception:
+            continue
+        segs = p["path"].split("/")
+        tags = []
+        if pct >= 50:
+            tags.append("mega")
+        if price <= 999:
+            tags.append("under999")
+        if any(s in seating for s in segs):
+            tags.append("sofas")
+        if any(s in bed_segs for s in segs) or "bed" in slug:
+            tags.append("beds")
+        if segs[0] == "living-room":
+            tags.append("living")
+        if any("dining" in s for s in segs):
+            tags.append("dining")
+        if segs[0] == "bed-room":
+            tags.append("bedroom")
+        if segs[0] == "kids-furniture":
+            tags.append("kids")
+        rows.append({"p": p, "slug": slug, "pct": pct, "price": price,
+                     "compare": compare, "save": compare - price, "tags": tags})
+    rows.sort(key=lambda r: (-r["pct"], -r["save"], r["price"]))
+    max_pct = rows[0]["pct"] if rows else 0
+    top_save_row = max(rows, key=lambda r: r["save"]) if rows else None
+
+    def deal_card(r, rank=0):
+        p, pct = r["p"], r["pct"]
+        rank_html = f'<span class="deal-rank">#{rank}</span>' if rank else ""
+        badge = f'<span class="card-discount">-{pct}%</span>'
+        return (f'<article class="card deal-card" data-name="{esc(p["name"])}" '
+                f'data-price="{r["price"]:g}" data-pct="{pct}" data-save="{r["save"]:g}" '
+                f'data-tags="{esc(" ".join(r["tags"]))}">'
+                f'<a href="{prefix}{p["path"]}/"><img src="{prefix}{esc(p.get("image", ""))}" '
+                f'alt="{esc(p["name"])}" width="600" height="450" loading="lazy" decoding="async">'
+                f'{badge}{rank_html}</a>'
+                f'<h3><a href="{prefix}{p["path"]}/">{esc(p["name"])}</a></h3>'
+                f'<p class="deal-was"><s>AED {fmt_price(r["compare"])}</s>'
+                f'<span class="deal-savepill">Save AED {_fmt_int(r["save"])}</span></p>'
+                f'<p class="price">{price_html(p.get("price", ""), p.get("price_high", ""))}</p>'
+                f'<a class="deal-shop" href="{prefix}{p["path"]}/">Shop this deal →</a>'
+                f'</article>')
+
+    # Hero collage: one striking product per department, biggest % first.
+    collage, used = [], set()
+    collage_preds = [
+        lambda r: "beds" in r["tags"],
+        lambda r: "sofas" in r["tags"],
+        lambda r: "dining" in r["tags"] or "mirror" in r["p"]["path"],
+        lambda r: "living" in r["tags"] and "sofas" not in r["tags"],
+    ]
+    for pred in collage_preds:
+        for r in rows:
+            if r["slug"] not in used and pred(r):
+                collage.append(r); used.add(r["slug"]); break
+    for r in rows:
+        if len(collage) >= 4:
+            break
+        if r["slug"] not in used:
+            collage.append(r); used.add(r["slug"])
+    photos = []
+    for i, r in enumerate(collage[:4]):
+        p = r["p"]
+        pri = ' fetchpriority="high"' if i == 0 else ""
+        photos.append(
+            f'<a class="deal-photo dp{i+1}" href="{prefix}{p["path"]}/">'
+            f'<img src="{prefix}{esc(p.get("image", ""))}" alt="{esc(p["name"])}" width="600" height="450"{pri}>'
+            f'<span class="deal-photo-pct">-{r["pct"]}%</span></a>')
+    sparks = "".join(
+        f'<span class="deals-spark" style="left:{x}%;top:{y}%;animation-delay:{d}s" aria-hidden="true">✦</span>'
+        for x, y, d in [(4, 12, 0), (48, 6, 0.7), (92, 18, 1.3), (30, 88, 0.4), (76, 82, 1.0)])
+    ticker_items = [f"UP TO {max_pct}% OFF SELECTED FURNITURE", "BEDS IN 999", "SOFAS IN 1999",
+                    "FREE MATTRESS COMBOS"]
+    if top_save_row:
+        ticker_items.append(f"SAVE AED {_fmt_int(top_save_row['save'])} ON {top_save_row['p']['name'].upper()}")
+    ticker_items += ["MADE TO ORDER IN THE UAE", "CUSTOM COLOURS & SIZES", "12 INTEREST-FREE PAYMENTS*"]
+    ticker_one = "".join(f"<span>{esc(t)} <i>✦</i></span>" for t in ticker_items)
+    ticker = f'<div class="deals-ticker-track">{ticker_one}{ticker_one}</div>'
+
+    def img_for(pred, fallback_slug=""):
+        cands = sorted((p for p in prod_by_path.values() if pred(p)), key=lambda p: p["path"])
+        if cands:
+            return cands[0].get("image", "")
+        p = by_slug.get(fallback_slug)
+        return p.get("image", "") if p else ""
+
+    def min_price(pred, default=""):
+        vals = []
+        for p in prod_by_path.values():
+            if pred(p):
+                try:
+                    vals.append(float(p.get("price")))
+                except Exception:
+                    pass
+        return _fmt_int(min(vals)) if vals else default
+
+    def max_pct_for(pred, default=""):
+        vals = [r["pct"] for r in rows if pred(r["p"])]
+        return str(max(vals)) if vals else default
+
+    tiles = [
+        ("beds-in-999/", "Beds in 999",
+         "Designer beds that start at just AED 999",
+         "FROM AED " + min_price(lambda p: "beds-in-999" in p["path"], "999"),
+         img_for(lambda p: p.get("slug") == "knox-velvet-bed", "knox-velvet-bed"), ""),
+        ("sofa-in-1999/", "Sofas in 1999",
+         "Big comfort, friendly prices — from AED 1,999",
+         "FROM AED " + min_price(lambda p: "sofa-in-1999" in p["path"], "1,999"),
+         img_for(lambda p: "sofa-in-1999" in p["path"]), ""),
+        ("bed-with-free-mattress/", "Free Mattress Beds",
+         "10 designer beds with a free mattress",
+         "FREE MATTRESS",
+         img_for(lambda p: p.get("slug") == "adler-curved-designer-bed-with-free-mattress",
+                 "adler-curved-designer-bed-with-free-mattress"), ""),
+        ("beds-combo-deals/", "Bed Combo Deals",
+         "Complete bed combos, ready to move in",
+         "FROM AED " + min_price(lambda p: "beds-combo-deals" in p["path"], "2,299"),
+         img_for(lambda p: p.get("slug") == "amul-tufted-bed-combo-deal", "amul-tufted-bed-combo-deal"), ""),
+        ("tv-cabinets-deal/", "TV Cabinets Deal",
+         "Media walls & consoles on sale now",
+         ("UP TO " + max_pct_for(lambda p: "tv-cabinets" in p["path"]) + "% OFF") if max_pct_for(lambda p: "tv-cabinets" in p["path"]) else "ON SALE",
+         img_for(lambda p: "tv-cabinets-deal" in p["path"]), ""),
+        ("#all-deals", "Under AED 999",
+         "Great style, even better value",
+         "STEALS",
+         img_for(lambda p: p.get("slug") == "demps-upholstered-bench", "demps-upholstered-bench"),
+         ' data-goto-filter="under999"'),
+    ]
+    tiles_html = ""
+    for href, title, sub, sticker, img, extra in tiles:
+        if not img:
+            continue
+        tile_href = href if href.startswith("#") else prefix + href
+        tiles_html += (f'<a class="deal-tile" href="{tile_href}"{extra}>'
+                       f'<img src="{prefix}{esc(img)}" alt="{esc(title)}" loading="lazy" decoding="async">'
+                       f'<span class="deal-tile-sticker">{esc(sticker)}</span>'
+                       f'<span class="deal-tile-text"><strong>{esc(title)}</strong>'
+                       f'<small>{esc(sub)}</small><em>Shop now →</em></span></a>')
+
+    drops_html = "\n".join(deal_card(r, i + 1) for i, r in enumerate(rows[:8]))
+    grid_html = "\n".join(deal_card(r) for r in rows)
+
+    filters = [("all", "All deals"), ("mega", "50%+ off"), ("under999", "Under AED 999"),
+               ("beds", "Beds"), ("sofas", "Sofas & seating"), ("living", "Living room"),
+               ("dining", "Dining"), ("bedroom", "Bedroom"), ("kids", "Kids")]
+    filter_btns = "".join(
+        f'<button type="button" class="deal-filter{" active" if k == "all" else ""}" data-filter="{k}">{esc(label)}</button>'
+        for k, label in filters)
+
+    wall_links = {
+        "christmas-sale.webp": "sale-50-off/", "up-to-70.webp": "sale-upto-70-off/",
+        "deals-under-999.webp": "beds-in-999/", "free-mattress.webp": "bed-with-free-mattress/",
+        "in-store-exclusives.webp": "in-store-exclusives/", "sofa-deals.webp": "sofa-deals/",
+        "bed-combo.webp": "beds-combo-deals/", "premium-sofa.webp": "premium-sofa-deals/",
+        "999-beds.webp": "beds-in-999/", "kids-furniture.webp": "kids-furniture/",
+        "arabic-majlis.webp": "arabic-majlis-collection/", "loyalty-programme.webp": "asghar-rewards/",
+    }
+    wall_html = ""
+    for b in cat.get("blocks", []):
+        if b.get("t") != "img" or not b.get("local"):
+            continue
+        _pos = ' style="object-position:left center"' if b["local"].rsplit("/", 1)[-1] == "christmas-sale.webp" else ""
+        img = (f'<img src="{prefix}{esc(b["local"])}" alt="{esc(b.get("alt", ""))}" '
+               f'loading="lazy" decoding="async"{_pos}>')
+        href = wall_links.get(b["local"].rsplit("/", 1)[-1])
+        if href:
+            wall_html += f'<a class="deal-wall-item" href="{prefix}{href}">{img}</a>'
+        else:
+            wall_html += f'<figure class="deal-wall-item">{img}</figure>'
+
+    main = f"""    <section class="deals-hero">
+      {sparks}
+      <div class="container deals-hero-inner">
+        <div class="deals-hero-copy">
+          {breadcrumb_html([(cat["name"], None)], prefix)}
+          <p class="deals-eyebrow">✦ The big furniture sale ✦</p>
+          <h1>Furniture Deals <span class="deals-h1-accent">Dubai</span></h1>
+          <p class="deals-hero-sub">{esc(cat.get("meta_description") or "")}</p>
+          <div class="deals-hero-chips">
+            <span class="deal-chip">⚡ Up to {max_pct}% off</span>
+            <span class="deal-chip">🛏 Beds from AED 999</span>
+            <span class="deal-chip">🎁 Free-mattress combos</span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-deal" href="#all-deals">Shop all deals ↓</a>
+            <a class="btn btn-ghost" href="{prefix}beds-in-999/">Beds in 999</a>
+          </div>
+          <p class="deals-hero-trust">✓ Made to order in the UAE &nbsp;·&nbsp; ✓ Your colour &amp; size &nbsp;·&nbsp; ✓ 12 interest-free payments on AED 600+</p>
+        </div>
+        <div class="deals-collage">
+          {''.join(photos)}
+          <div class="deals-burst" aria-hidden="true"><span class="burst-star"></span><span class="burst-text">UP TO<small>{max_pct}%</small>OFF</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="deals-ticker" aria-hidden="true">{ticker}</div>
+    <section class="section deals-tiles-sec">
+      <div class="container">
+        <div class="section-head" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <p class="deals-kicker">Start with a steal</p>
+          <h2>Shop the sale by promise</h2>
+          <p class="section-sub">Famous Asghar offers, all in one place.</p>
+        </div>
+        <div class="deals-tiles">{tiles_html}</div>
+      </div>
+    </section>
+    <section class="section deals-dark">
+      <div class="container">
+        <div class="section-head" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <p class="deals-kicker">⚡ Leaderboard</p>
+          <h2>Biggest drops right now</h2>
+          <p class="section-sub">The steepest markdowns across the catalog, ranked by % off.</p>
+        </div>
+        <div class="rail-wrap">
+          <button type="button" class="rail-btn prev" aria-label="Scroll deals left">‹</button>
+          <div class="rail">{drops_html}</div>
+          <button type="button" class="rail-btn next" aria-label="Scroll deals right">›</button>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="all-deals">
+      <div class="container">
+        <div class="section-head" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <p class="deals-kicker">The playground</p>
+          <h2>All the deals</h2>
+          <p class="section-sub">Filter by discount, budget or room — every price is the live sale price.</p>
+        </div>
+        <div class="deal-tools">
+          <input type="search" id="dealSearch" placeholder="Search deals… e.g. sectional, mirror, bed" aria-label="Search deals by name">
+          <div class="deal-filters" role="group" aria-label="Filter deals">
+            {filter_btns}
+          </div>
+          <label class="deal-sort">Sort by
+            <select id="dealSort" aria-label="Sort deals">
+              <option value="discount">Biggest discount</option>
+              <option value="save">Biggest saving (AED)</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="product-grid" id="dealGrid">
+{grid_html}
+        </div>
+        <p class="deal-empty" id="dealEmpty" hidden>No deals match that filter — try another mood, budget or room.</p>
+        <p class="deals-fineprint">* 12 interest-free payments available on orders of AED 600 or more. Prices shown are “From” prices where options apply; every piece is made to order to your chosen size and colour.</p>
+      </div>
+    </section>
+    <section class="deals-perks">
+      <div class="container deals-perks-grid">
+        <div class="deal-perk"><span class="deal-perk-icon">🛠️</span><div><strong>Made to order</strong><small>Crafted in the UAE since 1977 — your size, fabric &amp; colour.</small></div></div>
+        <div class="deal-perk"><span class="deal-perk-icon">💳</span><div><strong>Pay in interest-free instalments</strong><small>12 payments on orders over AED 600.</small></div></div>
+        <div class="deal-perk"><span class="deal-perk-icon">💬</span><div><strong>Order on WhatsApp</strong><small>Confirm size, colour &amp; delivery with our team in minutes.</small></div></div>
+        <div class="deal-perk"><span class="deal-perk-icon">🚚</span><div><strong>Delivered across the UAE</strong><small>Showroom support in Dubai, Abu Dhabi, Sharjah &amp; Ajman.</small></div></div>
+      </div>
+    </section>
+    <section class="section deals-wall-sec">
+      <div class="container">
+        <div class="section-head" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <p class="deals-kicker">Keep exploring</p>
+          <h2>More ways to save</h2>
+        </div>
+        <div class="deals-wall">{wall_html}</div>
+      </div>
+    </section>"""
+
+    ld_items = [{"@type": "ListItem", "position": i + 1, "name": r["p"]["name"],
+                 "url": f"{BASE}/{r['p']['path']}/"} for i, r in enumerate(rows)]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": cat["name"],
+           "url": f"{BASE}/{path}/",
+           "mainEntity": {"@type": "ItemList", "numberOfItems": len(rows), "itemListElement": ld_items}}]
+    return page_shell(cat["title"] or cat["name"], cat["meta_description"], path, prefix, main, ld=ld,
+                      og_image=f"{BASE}/{cat['banner']}" if cat.get("banner") else "")
+
 def build_category(cat, prod_by_path, cat_by_path, page_paths):
+    if cat["path"] == "asghar-deal":
+        return build_deals(cat, prod_by_path, cat_by_path, page_paths)
     path, prefix = cat["path"], None
     prefix = prefix_for(path)
     segs = path.split("/")
