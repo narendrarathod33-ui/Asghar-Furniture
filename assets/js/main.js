@@ -85,12 +85,20 @@
     if (!cards.length) return;
     cards.forEach(function (c, i) { c.dataset.idx = i; });
     var countEl = container.querySelector(".count-label");
-    var state = { sub: "all", sort: "popular", q: "" };
+    var navType = "";
+    try { var _nt = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; navType = _nt ? _nt.type : ""; } catch (e) {}
+    var lsKey = "af_listing_" + window.location.pathname;
+    var savedState = {};
+    if (navType === "back_forward" || navType === "reload") {
+      try { savedState = JSON.parse(sessionStorage.getItem(lsKey)) || {}; } catch (e) {}
+    }
+    var state = { sub: savedState.sub || "all", sort: savedState.sort || "popular", q: savedState.q || "" };
     function priceOf(c) {
       var v = parseFloat(c.getAttribute("data-price"));
       return isNaN(v) ? 0 : v;
     }
     function apply() {
+      try { sessionStorage.setItem(lsKey, JSON.stringify(state)); } catch (e) {}
       var visible = cards.filter(function (c) {
         var okSub = state.sub === "all" || c.getAttribute("data-sub") === state.sub;
         var name = (c.getAttribute("data-name") || "").toLowerCase();
@@ -133,6 +141,8 @@
       if (params.get("q")) {
         searchInput.value = params.get("q");
         state.q = params.get("q").trim().toLowerCase();
+      } else if (state.q) {
+        searchInput.value = state.q;
       }
       searchInput.addEventListener("input", function () {
         state.q = searchInput.value.trim().toLowerCase();
@@ -140,6 +150,9 @@
       });
       if (state.q) apply();
     }
+    chips.forEach(function (c) { c.classList.toggle("active", c.getAttribute("data-sub") === state.sub); });
+    if (sortSel && state.sort) sortSel.value = state.sort;
+    if (savedState.sub || savedState.sort || savedState.q) apply();
   });
 
   /* Enquiry/contact form: static-site placeholder submit */
@@ -445,9 +458,17 @@
   var search = document.getElementById("dealSearch");
   var empty = document.getElementById("dealEmpty");
   if (!cards.length) return;
-  var state = { f: "all", q: "", sort: "discount" };
+  var navType = "";
+  try { var _nt2 = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; navType = _nt2 ? _nt2.type : ""; } catch (e) {}
+  var lsKey = "af_deals_" + window.location.pathname;
+  var savedState = {};
+  if (navType === "back_forward" || navType === "reload") {
+    try { savedState = JSON.parse(sessionStorage.getItem(lsKey)) || {}; } catch (e) {}
+  }
+  var state = { f: savedState.f || "all", q: savedState.q || "", sort: savedState.sort || "discount" };
   function num(c, attr) { var v = parseFloat(c.getAttribute(attr)); return isNaN(v) ? 0 : v; }
   function apply() {
+    try { sessionStorage.setItem(lsKey, JSON.stringify(state)); } catch (e) {}
     var visible = cards.filter(function (c) {
       var tags = (c.getAttribute("data-tags") || "").split(" ");
       var okF = state.f === "all" || tags.indexOf(state.f) !== -1;
@@ -478,5 +499,46 @@
   });
   if (sortSel) sortSel.addEventListener("change", function () { state.sort = sortSel.value; apply(); });
   if (search) search.addEventListener("input", function () { state.q = search.value.trim().toLowerCase(); apply(); });
+  btns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-filter") === state.f); });
+  if (sortSel) sortSel.value = state.sort;
+  if (search) search.value = state.q;
   apply();
+})();
+
+/* ---------- Back buttons + scroll restoration: return to the same place ---------- */
+(function () {
+  "use strict";
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-back]") : null;
+    if (!b) return;
+    e.preventDefault();
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = b.getAttribute("data-fallback") || "/";
+  });
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  var KEY = "af_scroll_" + window.location.pathname;
+  var navType = "";
+  try { var nt = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; navType = nt ? nt.type : ""; } catch (e) {}
+  function savedY() {
+    try { return parseInt(sessionStorage.getItem(KEY) || "0", 10) || 0; } catch (e) { return 0; }
+  }
+  var timer = null, userScrolled = false;
+  function saveY() { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} }
+  window.addEventListener("scroll", function () {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; saveY(); }, 120);
+  }, { passive: true });
+  window.addEventListener("wheel", function () { userScrolled = true; }, { passive: true });
+  window.addEventListener("touchmove", function () { userScrolled = true; }, { passive: true });
+  window.addEventListener("pagehide", saveY);
+  function restore(ev) {
+    if (window.location.hash) return;
+    var fromBfcache = ev && ev.persisted;
+    if (!fromBfcache && navType !== "back_forward" && navType !== "reload") return;
+    if (userScrolled && !(ev && ev.type === "pageshow")) return;
+    var y = savedY();
+    if (y > 0) window.scrollTo(0, y);
+  }
+  window.addEventListener("pageshow", restore);
+  window.addEventListener("load", restore);
 })();

@@ -476,6 +476,7 @@ def footer_html(prefix):
       </div>
     </div>
   </footer>
+  <button class="back-fab" data-back data-fallback="{prefix}" aria-label="Go back to previous page">← Back</button>
   <button class="to-top" id="toTop" aria-label="Back to top">↑</button>"""
 
 def page_shell(title, meta_desc, path, prefix, main_html, ld=None, og_image=""):
@@ -503,7 +504,9 @@ def breadcrumb_html(trail, prefix):
             parts.append(f'<span aria-current="page">{esc(label)}</span>')
         else:
             parts.append(f'<a href="{prefix}{p}/">{esc(label)}</a>')
-    return '<nav class="breadcrumb" aria-label="Breadcrumb">' + "".join(parts) + "</nav>"
+    return ('<nav class="breadcrumb" aria-label="Breadcrumb">'
+            '<button type="button" class="back-btn" data-back data-fallback="' + esc(prefix) + '" aria-label="Go back to previous page">\u2190 Back</button>'
+            + "".join(parts) + "</nav>")
 
 def blocks_html(blocks, prefix, skip_first_h1=True, skip_first_img=False):
     out, li_buf = [], []

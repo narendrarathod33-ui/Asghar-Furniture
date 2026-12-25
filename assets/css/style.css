@@ -812,3 +812,26 @@ a.deal-wall-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-l
 .pd-wooden { margin-top: 10px; }
 .pd-wooden a { display: inline-block; padding: 7px 15px; border: 1.5px solid var(--gold-dark); border-radius: 999px; color: var(--gold-dark); font-weight: 600; font-size: .9rem; transition: .2s; }
 .pd-wooden a:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+/* ---------- Back button + return-to-same-place ---------- */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+  padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--gold-dark);
+  background: var(--surface); color: var(--gold-dark);
+  font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer; transition: .2s;
+}
+.back-btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.back-fab {
+  position: fixed; left: 18px; bottom: 18px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 11px 18px; border-radius: 999px; border: 0;
+  background: var(--ink); color: #f5ead2;
+  font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer;
+  box-shadow: 0 12px 28px rgba(28,26,23,.35); transition: .2s;
+}
+.back-fab:hover { background: var(--gold-dark); color: #fff; transform: translateY(-2px); }
+body:has(.pd-bar) .back-fab { bottom: 92px; }
+@media (max-width: 560px) {
+  .back-fab { left: 12px; bottom: 12px; padding: 10px 15px; }
+  body:has(.pd-bar) .back-fab { bottom: 86px; }
+}

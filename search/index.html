@@ -54,7 +54,7 @@
   </header>
   <main id="main">
     <section class="section"><div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">›</span><span aria-current="page">Search</span></nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><button type="button" class="back-btn" data-back data-fallback="../" aria-label="Go back to previous page">← Back</button><a href="../">Home</a><span class="sep">›</span><span aria-current="page">Search</span></nav>
       <div class="placeholder-card"><h1>Search</h1><form class="enquiry-form" method="get" action="../shop-catalog/" style="margin-top:0">
           <label>Search products <input type="search" name="q" placeholder="e.g. dining set, majlis, bed…"></label>
           <button class="btn btn-gold" type="submit">Search</button></form></div>
@@ -105,6 +105,7 @@
       </div>
     </div>
   </footer>
+  <button class="back-fab" data-back data-fallback="../" aria-label="Go back to previous page">← Back</button>
   <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
   <script src="../assets/js/main.js" defer></script>
 </body>
