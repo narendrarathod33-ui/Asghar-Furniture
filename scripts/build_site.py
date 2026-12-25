@@ -23,6 +23,18 @@ _gm_path = os.path.join(DATA_DIR, "gallery_map.json")
 if os.path.exists(_gm_path):
     GALLERY_MAP = json.load(open(_gm_path, encoding="utf-8"))
 
+NAV_SUBS = {}
+PKG_SUBS = [("furniture-packages/signature", "Signature Packages"), ("furniture-packages/luxury", "Luxury Packages"),
+            ("furniture-packages/premium", "Premium Packages"), ("furniture-packages/majlis", "Majlis Packages")]
+
+def _compute_nav_subs(categories):
+    subs = {"furniture-packages": PKG_SUBS}
+    for c in categories:
+        p = c["path"]
+        if p.count("/") == 1:
+            subs.setdefault(p.split("/")[0], []).append((p, c["name"]))
+    return subs
+
 STATIC_PATHS = {
     "about", "contact", "cookie-policy", "frequently-asked-questions",
     "privacy-policy", "shipping", "terms-and-conditions", "work-with-us",
@@ -338,6 +350,7 @@ def prepare_data():
 def load_data():
     products = json.load(open(os.path.join(DATA_DIR, "products.json"), encoding="utf-8"))
     categories = json.load(open(os.path.join(DATA_DIR, "categories.json"), encoding="utf-8"))
+    NAV_SUBS.update(_compute_nav_subs(categories))
     pages = json.load(open(os.path.join(DATA_DIR, "pages.json"), encoding="utf-8"))
     blog = json.load(open(os.path.join(DATA_DIR, "blog.json"), encoding="utf-8"))
     return products, categories, pages, blog
@@ -381,8 +394,14 @@ def header_html(prefix):
     nav = [("living-room", "Living Room"), ("bed-room", "Bedroom"), ("dining-sets", "Dining Sets"),
            ("arabic-majlis-collection", "Majlis"), ("kids-furniture", "Kids Furniture"),
            ("furniture-packages", "Furniture Packages"), ("new-arrival", "New Arrivals"), ("asghar-deal", "Deals")]
-    links = "\n        ".join(
-        f'<a href="{prefix}{p}/"{" class=\"nav-deal\"" if p == "asghar-deal" else ""}>{esc(t)}</a>' for p, t in nav)
+    def _nav_item(p, t):
+        deal = ' class="nav-deal"' if p == "asghar-deal" else ""
+        subs = NAV_SUBS.get(p) or []
+        if subs:
+            items = "".join(f'<a href="{prefix}{sp}/">{esc(sn)}</a>' for sp, sn in subs)
+            return f'<span class="nav-item"><a href="{prefix}{p}/"{deal}>{esc(t)}</a><span class="nav-sub">{items}</span></span>'
+        return f'<a href="{prefix}{p}/"{deal}>{esc(t)}</a>'
+    links = "\n        ".join(_nav_item(p, t) for p, t in nav)
     return f"""<a class="skip-link" href="#main">Skip to main content</a>
   <div class="announce" role="region" aria-label="Promotion">
     <a href="{prefix}asghar-deal/">🎄 Christmas Sale — up to 50% off selected furniture</a>
@@ -592,7 +611,7 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
           </select>
         </label>
       </div>
-      <p class="count-label" id="listingCount">{len(members)} products</p>"""
+      """
     grid_id = ' id="productGrid"' 
     main = f"""    <section class="cat-hero">
       <img src="{esc(banner)}" alt="{esc(cat['name'])}" width="1600" height="600" fetchpriority="high">
