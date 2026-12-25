@@ -415,3 +415,8 @@ p { margin: 0; }
   .specs dd { padding-top: 2px; }
 }
 @media (max-width: 560px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+/* Original brand logos (header SVG + footer PNG from the live site) */
+.site-logo { height: 46px; width: auto; display: block; }
+.footer-logo { height: 76px; width: auto; max-width: 240px; display: block; }
+@media (max-width: 560px) { .site-logo { height: 36px; } }

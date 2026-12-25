@@ -371,8 +371,7 @@ def header_html(prefix):
         <span></span><span></span><span></span>
       </button>
       <a class="logo" href="{prefix}" aria-label="Asghar Furniture — home">
-        <span class="logo-mark">A</span>
-        <span class="logo-text">ASGHAR<small>FURNITURE</small></span>
+        <img class="site-logo" src="{prefix}assets/img/logo.svg" alt="Asghar Furniture" width="132" height="62">
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Primary">
         {links}
@@ -402,8 +401,7 @@ def footer_html(prefix):
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="logo light" href="{prefix}" aria-label="Asghar Furniture — home">
-          <span class="logo-mark">A</span>
-          <span class="logo-text">ASGHAR<small>FURNITURE</small></span>
+          <img class="footer-logo" src="{prefix}assets/img/footer-logo.png" alt="Asghar Furniture" width="300" height="141">
         </a>
         <p>Custom furniture crafted in the UAE since 1977. Choose fabric, color, style and dimensions — furniture that’s truly yours.</p>
       </div>
