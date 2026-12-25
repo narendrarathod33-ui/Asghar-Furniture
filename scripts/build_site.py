@@ -23,6 +23,21 @@ _gm_path = os.path.join(DATA_DIR, "gallery_map.json")
 if os.path.exists(_gm_path):
     GALLERY_MAP = json.load(open(_gm_path, encoding="utf-8"))
 
+DISCOUNTS = {}
+_dm_path = os.path.join(DATA_DIR, "discounts.json")
+if os.path.exists(_dm_path):
+    DISCOUNTS = json.load(open(_dm_path, encoding="utf-8"))
+
+def discount_pct(slug):
+    d = DISCOUNTS.get(slug)
+    if not d:
+        return 0
+    try:
+        p = float(d["price"]); c = float(d["compare"])
+        return round((1 - p / c) * 100) if c > p > 0 else 0
+    except Exception:
+        return 0
+
 NAV_SUBS = {}
 PKG_SUBS = [("furniture-packages/signature", "Signature Packages"), ("furniture-packages/luxury", "Luxury Packages"),
             ("furniture-packages/premium", "Premium Packages"), ("furniture-packages/majlis", "Majlis Packages")]
@@ -105,7 +120,7 @@ def fmt_price(v):
 
 def price_html(low, high):
     if high and str(high) != str(low):
-        return f'<span class="aed">AED</span> {fmt_price(low)} – {fmt_price(high)}'
+        return f'<span class="from">From</span> <span class="aed">AED</span> {fmt_price(low)}'
     return f'<span class="aed">AED</span> {fmt_price(low)}'
 
 def parse_description(desc):
@@ -535,8 +550,10 @@ def card_html(p, prefix, catalog=False, subpath=None):
     attrs = f' data-name="{esc(p["name"])}" data-price="{price_num}"'
     if subpath:
         attrs += f' data-sub="{esc(subpath)}"'
+    _pct = discount_pct(p["path"].rsplit("/", 1)[-1])
+    _badge = f'<span class="card-discount">-{_pct}%</span>' if _pct else ""
     return f"""<article class="card"{attrs}>
-              <a href="{prefix}{p['path']}/"><img src="{prefix}{esc(p.get('image',''))}" alt="{esc(p['name'])}" width="600" height="450" loading="lazy" decoding="async"></a>
+              <a href="{prefix}{p['path']}/"><img src="{prefix}{esc(p.get('image',''))}" alt="{esc(p['name'])}" width="600" height="450" loading="lazy" decoding="async">{_badge}</a>
               <h3><a href="{prefix}{p['path']}/">{esc(p['name'])}</a></h3>
               <p class="price">{price_html(p.get('price',''), p.get('price_high',''))}</p>
             </article>"""
@@ -683,11 +700,10 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
     except Exception:
         high_num = price_num
     is_range = high_num > price_num
-    if is_range:
-        price_block = f'<p class="pd-price"><span class="from">From</span> <span class="aed">AED</span> {fmt_price(price_num)}</p>'
-    else:
-        price_block = f'<p class="pd-price">{price_html(p.get("price", ""), p.get("price_high", ""))}</p>'
+    price_block = f'<p class="pd-price">{price_html(p.get("price", ""), p.get("price_high", ""))}</p>'
     install_html = ""
+    _pct = discount_pct(p["slug"])
+    discount_html = f'<p class="pd-discount"><s>AED {fmt_price(DISCOUNTS[p["slug"]]["compare"])}</s><span class="pd-save">Save {_pct}%</span></p>' if _pct else ""
     if price_num >= 600:
         install_html = f'<p class="pd-install">or 12 interest-free payments of <strong>AED {fmt_price(round(price_num / 12))}</strong> — Shop now, pay later</p>'
     price_note = ""
@@ -705,16 +721,44 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
         if str(k).strip().lower().startswith(("color", "colour")):
             colors = [c.strip() for c in str(v).split(",") if c.strip()][:14]
             break
+    BED_SIZE_ORDER = ["Twin", "Single", "Small Double", "Double", "Queen", "King", "Super King"]
+    def _parse_sizes(val):
+        found = []
+        low = str(val).lower()
+        for i, nm in enumerate(BED_SIZE_ORDER):
+            if re.search(r'\b' + re.escape(nm.lower()) + r'\b', low):
+                found.append((i, nm))
+        if len(found) >= 2:
+            return [n for _, n in sorted(found)]
+        dims = re.findall(r'(\d{2,3}(?:\.\d+)?)\s*cm\s*(?:\(w\))?\s*(?:x|\u00d7)\s*(\d{2,3}(?:\.\d+)?)\s*cm', str(val), re.I)
+        parts = [s.strip() for s in re.split(r'[,/]', str(val)) if 'cm' in s.lower()]
+        if len(parts) >= 2 and len(dims) >= 2:
+            return [t for _, t in sorted(zip([float(d[0]) for d in dims], parts))]
+        return []
+    sizes = []
+    for k, v in specs:
+        if "size" in str(k).lower():
+            sizes = _parse_sizes(v)
+            if len(sizes) >= 2:
+                break
+    if len(sizes) < 2:
+        for m in re.finditer(r'(?:bed\s*sizes?|sizes?|bed\s*size)\s*:\s*([^\n.;]+)', str(p.get("description") or ""), re.I):
+            sizes = _parse_sizes(m.group(1))
+            if len(sizes) >= 2:
+                break
     option_html = ""
+    if sizes:
+        opts = "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in sizes)
+        option_html += f'<div class="pd-option-wrap"><label>Size <select id="pdSize" data-opt>{opts}</select></label></div>'
     if colors:
         opts = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in colors)
-        option_html = f'<div class="pd-option-wrap"><label>Color / Finish <select id="pdOption">{opts}</select></label></div>'
-    elif p.get("offer_count") and int(p["offer_count"]) > 1:
-        option_html = ('<div class="pd-option-wrap"><label>Size / Option <select id="pdOption">'
-                       '<option>Standard — as shown</option>'
-                       '<option>Custom size (made to order)</option>'
-                       '<option>Custom color or fabric (made to order)</option>'
-                       '</select></label></div>')
+        option_html += f'<div class="pd-option-wrap"><label>Color / Finish <select id="pdOption" data-opt>{opts}</select></label></div>'
+    elif not sizes and p.get("offer_count") and int(p["offer_count"]) > 1:
+        option_html += ('<div class="pd-option-wrap"><label>Size / Option <select id="pdOption" data-opt>'
+                        '<option>Standard \u2014 as shown</option>'
+                        '<option>Custom size (made to order)</option>'
+                        '<option>Custom color or fabric (made to order)</option>'
+                        '</select></label></div>')
     arrows = ""
     if multi:
         arrows = ('<button type="button" class="pd-nav pd-prev" aria-label="Previous photo">&#8249;</button>'
@@ -790,7 +834,7 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
         <a class="btn btn-dark" href="{prefix}contact/">Enquire</a>
       </div>
     </div>"""
-    main = f"""    <section class="section pd-page" style="padding-top:36px" data-slug="{esc(p['slug'])}" data-path="{path}" data-name="{esc(p['name'])}" data-image="{esc(main_local)}" data-price="{price_num:g}">
+    main = f"""    <section class="section pd-page" style="padding-top:36px" data-slug="{esc(p['slug'])}" data-path="{path}" data-name="{esc(p['name'])}" data-image="{esc(main_local)}" data-price="{price_num:g}" data-price-high="{high_num:g}">
       <div class="container">
         {breadcrumb_html(trail, prefix)}
         <div class="product-layout">
@@ -802,6 +846,7 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
             <div class="pd-buybox" id="pdBuyBox">
               {price_block}
               {install_html}
+              {discount_html}
               {price_note}
               <ul class="pd-points">
                 <li>Made to order in the UAE — customized to your size, color and fabric</li>

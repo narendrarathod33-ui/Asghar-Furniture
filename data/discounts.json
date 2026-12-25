@@ -1,0 +1,1566 @@
+{
+ "kanso-dining-chair": {
+  "price": 699.0,
+  "compare": 1553.0
+ },
+ "linden-dining-chair": {
+  "price": 699.0,
+  "compare": 1553.0
+ },
+ "embrace-dining-chair": {
+  "price": 699.0,
+  "compare": 1553.0
+ },
+ "curveedge-minimal-floating-tv-unit": {
+  "price": 1599.0,
+  "compare": 2285.0
+ },
+ "nook-sofa-bed": {
+  "price": 1399.0,
+  "compare": 1982.0
+ },
+ "luxora-dining-set": {
+  "price": 4999.0,
+  "compare": 6249.0
+ },
+ "zorano-dining-set": {
+  "price": 3799.0,
+  "compare": 4949.0
+ },
+ "colson-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "eterna-glow-mirror": {
+  "price": 699.0,
+  "compare": 1166.0
+ },
+ "paramount-luxe-mirror": {
+  "price": 999.0,
+  "compare": 1390.0
+ },
+ "estelle-arch-mirror": {
+  "price": 999.0,
+  "compare": 1990.0
+ },
+ "crownline-arch-mirror": {
+  "price": 1299.0,
+  "compare": 1671.0
+ },
+ "regal-arch-mirror": {
+  "price": 899.0,
+  "compare": 1399.0
+ },
+ "sovereign-arch-mirror": {
+  "price": 899.0,
+  "compare": 1799.0
+ },
+ "grandis-sofa-bed": {
+  "price": 2199.0,
+  "compare": 3299.0
+ },
+ "calyxluxe-bed": {
+  "price": 2499.0,
+  "compare": 5553.0
+ },
+ "kavryn-storage-sectional-sofa": {
+  "price": 1999.0,
+  "compare": 2799.0
+ },
+ "elynor-sectional-sofa": {
+  "price": 2999.0,
+  "compare": 6664.0
+ },
+ "zivon-night-stand": {
+  "price": 499.0,
+  "compare": 649.0
+ },
+ "modenza-dining-set": {
+  "price": 3999.0,
+  "compare": 5199.0
+ },
+ "zelena-3-seater-sofa-bed": {
+  "price": 1799.0,
+  "compare": 2699.0
+ },
+ "alya-majlis": {
+  "price": 8999.0,
+  "compare": 11249.0
+ },
+ "layal-majlis": {
+  "price": 6499.0,
+  "compare": 7999.0
+ },
+ "samaa-majlis": {
+  "price": 5499.0,
+  "compare": 6899.0
+ },
+ "razana-majlis": {
+  "price": 9499.0,
+  "compare": 12349.0
+ },
+ "manara-majlis": {
+  "price": 9999.0,
+  "compare": 12721.0
+ },
+ "raseen-majlis": {
+  "price": 8999.0,
+  "compare": 10999.0
+ },
+ "wifaq-majlis": {
+  "price": 9999.0,
+  "compare": 12499.0
+ },
+ "marqura-dining-set": {
+  "price": 2299.0,
+  "compare": 2999.0
+ },
+ "scandioak-dining-set": {
+  "price": 1999.0,
+  "compare": 2499.0
+ },
+ "sova-dining-set": {
+  "price": 1899.0,
+  "compare": 2402.0
+ },
+ "axiswood-dining-set": {
+  "price": 1899.0,
+  "compare": 2402.0
+ },
+ "sunnyoak-dining-set": {
+  "price": 1499.0,
+  "compare": 1937.0
+ },
+ "urbanshelf-bistro-set": {
+  "price": 1899.0,
+  "compare": 2324.0
+ },
+ "ventro-bar-bistro-set": {
+  "price": 1899.0,
+  "compare": 2374.0
+ },
+ "astracurve-bed": {
+  "price": 2199.0,
+  "compare": 4886.0
+ },
+ "veloracurve-accent-chair": {
+  "price": 1599.0,
+  "compare": 2399.0
+ },
+ "velincurve-accent-chair": {
+  "price": 1699.0,
+  "compare": 2499.0
+ },
+ "urbanslide-vanity": {
+  "price": 1999.0,
+  "compare": 3332.0
+ },
+ "studioarc-vanity": {
+  "price": 2199.0,
+  "compare": 3499.0
+ },
+ "sphereluxe-vanity": {
+  "price": 1999.0,
+  "compare": 3099.0
+ },
+ "slatfusion-tv-unit": {
+  "price": 2499.0,
+  "compare": 3149.0
+ },
+ "shadowgrid-coffee-table": {
+  "price": 1599.0,
+  "compare": 1999.0
+ },
+ "rusticedge-coffee-table": {
+  "price": 1199.0,
+  "compare": 1499.0
+ },
+ "retronest-armchair": {
+  "price": 1399.0,
+  "compare": 1799.0
+ },
+ "reflektwood-wardrobe": {
+  "price": 2899.0,
+  "compare": 3993.0
+ },
+ "radiantglow-wall-unit": {
+  "price": 3499.0,
+  "compare": 4491.0
+ },
+ "pureelegance-wardrobe": {
+  "price": 2799.0,
+  "compare": 3919.0
+ },
+ "orbellecurve-sofa": {
+  "price": 2499.0,
+  "compare": 3635.0
+ },
+ "oakcladding-tv-stand": {
+  "price": 2999.0,
+  "compare": 3910.0
+ },
+ "naturique-loft-vanity": {
+  "price": 1999.0,
+  "compare": 2499.0
+ },
+ "monoflute-wall-console": {
+  "price": 2499.0,
+  "compare": 3149.0
+ },
+ "modislat-media-console": {
+  "price": 2899.0,
+  "compare": 3949.0
+ },
+ "glossierarc-vanity": {
+  "price": 2799.0,
+  "compare": 3639.0
+ },
+ "glamaura-dressing-table": {
+  "price": 2299.0,
+  "compare": 3449.0
+ },
+ "floatingedge-vanity": {
+  "price": 3499.0,
+  "compare": 4999.0
+ },
+ "curvialuxe-sofa": {
+  "price": 3199.0,
+  "compare": 4199.0
+ },
+ "curveaura-vanity": {
+  "price": 2499.0,
+  "compare": 4021.0
+ },
+ "coreedge-wardrobe": {
+  "price": 4299.0,
+  "compare": 5883.0
+ },
+ "charltontuft-lounge-chair": {
+  "price": 1299.0,
+  "compare": 1799.0
+ },
+ "casatier-vanity": {
+  "price": 1999.0,
+  "compare": 3199.0
+ },
+ "calisse-coffee-table": {
+  "price": 1199.0,
+  "compare": 1549.0
+ },
+ "brentwood-coffee-table": {
+  "price": 1299.0,
+  "compare": 1649.0
+ },
+ "bouclenest-accent-chair": {
+  "price": 1799.0,
+  "compare": 2549.0
+ },
+ "bellatoria-arc-sofa": {
+  "price": 3199.0,
+  "compare": 4199.0
+ },
+ "aurelialume-console": {
+  "price": 2799.0,
+  "compare": 4479.0
+ },
+ "arcusglow-media-console": {
+  "price": 3599.0,
+  "compare": 6499.0
+ },
+ "arcflare-vanity": {
+  "price": 2999.0,
+  "compare": 4285.0
+ },
+ "cozycottage-kids-bed": {
+  "price": 3499.0,
+  "compare": 7776.0
+ },
+ "kidsloft-study-bed": {
+  "price": 3999.0,
+  "compare": 8887.0
+ },
+ "learnnest-kids-study-desk": {
+  "price": 1599.0,
+  "compare": 3553.0
+ },
+ "snugglesphere-sofa-set": {
+  "price": 3799.0,
+  "compare": 4939.0
+ },
+ "modicurve-sofa-set": {
+  "price": 5499.0,
+  "compare": 7699.0
+ },
+ "altabar-bistro-set": {
+  "price": 1699.0,
+  "compare": 2152.0
+ },
+ "seraphina-modern-dining-chair": {
+  "price": 699.0,
+  "compare": 1553.0
+ },
+ "kavira-luxe-dining-chair": {
+  "price": 699.0,
+  "compare": 1553.0
+ },
+ "aeris-luxe-dining-chair": {
+  "price": 699.0,
+  "compare": 1553.0
+ },
+ "modriss-dining-set": {
+  "price": 2499.0,
+  "compare": 3249.0
+ },
+ "cubonest-dining-set": {
+  "price": 1799.0,
+  "compare": 2249.0
+ },
+ "shadowframe-dining-set": {
+  "price": 1999.0,
+  "compare": 2499.0
+ },
+ "solaria-dining-set": {
+  "price": 2899.0,
+  "compare": 3653.0
+ },
+ "everden-dining-set": {
+  "price": 1999.0,
+  "compare": 2549.0
+ },
+ "loftin-dining-set": {
+  "price": 1699.0,
+  "compare": 2152.0
+ },
+ "globis-coffee-table": {
+  "price": 1999.0,
+  "compare": 2499.0
+ },
+ "rustico-bench-dining-set": {
+  "price": 2499.0,
+  "compare": 2999.0
+ },
+ "valencia-classic-dining-set": {
+  "price": 2999.0,
+  "compare": 3749.0
+ },
+ "stellaro-dining-set": {
+  "price": 2699.0,
+  "compare": 3199.0
+ },
+ "ovia-upholstered-bed": {
+  "price": 999.0,
+  "compare": 2220.0
+ },
+ "dulab-mirror-wardrobe": {
+  "price": 2299.0,
+  "compare": 3449.0
+ },
+ "elan-verde-bed": {
+  "price": 3599.0,
+  "compare": 7997.0
+ },
+ "nighto-medical-euro-pt-21cm-mattress": {
+  "price": 449.0,
+  "compare": 599.0
+ },
+ "channel-upholstered-bed": {
+  "price": 999.0,
+  "compare": 2220.0
+ },
+ "soothe-bt-21cm-mattress": {
+  "price": 399.0,
+  "compare": 549.0
+ },
+ "relaxura-bonnell-spring-23cm-mattress": {
+  "price": 449.0,
+  "compare": 549.0
+ },
+ "queenlee-bonnell-spring-25cm-mattress": {
+  "price": 449.0,
+  "compare": 599.0
+ },
+ "sleepo-euro-pt-25cm-mattress": {
+  "price": 499.0,
+  "compare": 649.0
+ },
+ "wingback-velvet-bed": {
+  "price": 999.0,
+  "compare": 1799.0
+ },
+ "khizanah-6-door-wardrobe": {
+  "price": 3499.0,
+  "compare": 4666.0
+ },
+ "iceberg-6-door-wardrobe": {
+  "price": 3799.0,
+  "compare": 4885.0
+ },
+ "synergie-sectional-sofa-set-with-tables": {
+  "price": 3499.0,
+  "compare": 6664.0
+ },
+ "hampton-sectional-sofa": {
+  "price": 1799.0,
+  "compare": 2434.0
+ },
+ "marlon-knight-bed": {
+  "price": 1199.0,
+  "compare": 2399.0
+ },
+ "malaz-5-piece-bedroom-set": {
+  "price": 4199.0,
+  "compare": 6410.0
+ },
+ "nestella-pillow-top-mattress": {
+  "price": 799.0,
+  "compare": 1049.0
+ },
+ "relaxia-5-piece-bedroom-set": {
+  "price": 4499.0,
+  "compare": 5962.0
+ },
+ "coolista-pillow-top-mattress": {
+  "price": 649.0,
+  "compare": 899.0
+ },
+ "cozy-daybed": {
+  "price": 1399.0,
+  "compare": 1699.0
+ },
+ "alba-low-platform-bed": {
+  "price": 1999.0,
+  "compare": 4442.0
+ },
+ "shelter-5-piece-bedroom-set": {
+  "price": 5399.0,
+  "compare": 7699.0
+ },
+ "comfo-bt-26cm-mattress": {
+  "price": 549.0,
+  "compare": 749.0
+ },
+ "jupiter-5-piece-bedroom-set": {
+  "price": 2999.0,
+  "compare": 6664.0
+ },
+ "muserest-one": {
+  "price": 1149.0,
+  "compare": 1499.0
+ },
+ "maxfirm-t-top-mattress": {
+  "price": 799.0,
+  "compare": 1099.0
+ },
+ "avelora-curve-bed": {
+  "price": 1299.0,
+  "compare": 2199.0
+ },
+ "aquacool-euro-top": {
+  "price": 1349.0,
+  "compare": 1799.0
+ },
+ "luna-5-piece-bedroom-set": {
+  "price": 4899.0,
+  "compare": 6968.0
+ },
+ "serenno-low-platform-bed": {
+  "price": 2199.0,
+  "compare": 4886.0
+ },
+ "arden-panel-bed": {
+  "price": 1599.0,
+  "compare": 3553.0
+ },
+ "dualuxe-tight-top-mattress": {
+  "price": 299.0,
+  "compare": 399.0
+ },
+ "antarctica-5-piece-bedroom-set": {
+  "price": 5399.0,
+  "compare": 7667.0
+ },
+ "pearlo-5-piece-bedroom-set": {
+  "price": 3499.0,
+  "compare": 7776.0
+ },
+ "gentlerest-26": {
+  "price": 799.0,
+  "compare": 1099.0
+ },
+ "royal-den-bt-34cm-mattress": {
+  "price": 1349.0,
+  "compare": 1799.0
+ },
+ "resilux-visco-topper-5cm-mattress": {
+  "price": 449.0,
+  "compare": 599.0
+ },
+ "ergo-bonnell-spring-23cm-mattress": {
+  "price": 599.0,
+  "compare": 799.0
+ },
+ "curveedge-minimal-tv-unit": {
+  "price": 1099.0,
+  "compare": 1649.0
+ },
+ "cozee-tight-top-mattress": {
+  "price": 599.0,
+  "compare": 799.0
+ },
+ "lagoon-5-piece-bedroom-set": {
+  "price": 5399.0,
+  "compare": 7699.0
+ },
+ "softastic-bt-20cm-mattress": {
+  "price": 699.0,
+  "compare": 949.0
+ },
+ "splendo-cooler-system-mattress": {
+  "price": 899.0,
+  "compare": 1199.0
+ },
+ "serena-pillow-top-mattress": {
+  "price": 949.0,
+  "compare": 1249.0
+ },
+ "organica-pocket-spring-mattress": {
+  "price": 899.0,
+  "compare": 1199.0
+ },
+ "sanctu-pillow-top-mattress": {
+  "price": 549.0,
+  "compare": 699.0
+ },
+ "medica-gel-foam-20cm-mattress": {
+  "price": 599.0,
+  "compare": 799.0
+ },
+ "corefirm-luxe-mattress": {
+  "price": 1149.0,
+  "compare": 1499.0
+ },
+ "napcoast-bonnell-spring-26cm-mattress": {
+  "price": 649.0,
+  "compare": 849.0
+ },
+ "phenomena-pillow-top-mattress": {
+  "price": 449.0,
+  "compare": 599.0
+ },
+ "stella-5-piece-bedroom-set": {
+  "price": 4899.0,
+  "compare": 7621.0
+ },
+ "dreamer-topper-7cm-mattress": {
+  "price": 249.0,
+  "compare": 299.0
+ },
+ "opulenza-euro-top-mattress": {
+  "price": 499.0,
+  "compare": 699.0
+ },
+ "ivory-5-piece-bedroom-set": {
+  "price": 4399.0,
+  "compare": 5829.0
+ },
+ "archoden-5-piece-bedroom-set": {
+  "price": 4499.0,
+  "compare": 5962.0
+ },
+ "preemo-pillow-top-mattress": {
+  "price": 699.0,
+  "compare": 949.0
+ },
+ "aveline-luxe-bed": {
+  "price": 999.0,
+  "compare": 1599.0
+ },
+ "mini-delsea-modular-sofa": {
+  "price": 1299.0,
+  "compare": 1999.0
+ },
+ "coalnest-soft-profile-30cm-mattress": {
+  "price": 1199.0,
+  "compare": 1549.0
+ },
+ "koa-imperial-tufted-sofa": {
+  "price": 3999.0,
+  "compare": 8887.0
+ },
+ "mckenna-platform-bed": {
+  "price": 1299.0,
+  "compare": 2886.0
+ },
+ "stella-prime-modular-sofa": {
+  "price": 2699.0,
+  "compare": 3699.0
+ },
+ "nebulous-leather-bed": {
+  "price": 1499.0,
+  "compare": 3331.0
+ },
+ "urban-modular-sofa": {
+  "price": 2499.0,
+  "compare": 4799.0
+ },
+ "blues-tufted-u-shape-sofa": {
+  "price": 2499.0,
+  "compare": 5216.0
+ },
+ "pawnee-3-piece-ottoman-sectional": {
+  "price": 1999.0,
+  "compare": 3666.0
+ },
+ "elementary-upholstered-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "alpha-imperial-club-sofa": {
+  "price": 1999.0,
+  "compare": 3499.0
+ },
+ "bosnia-platform-bed": {
+  "price": 999.0,
+  "compare": 1299.0
+ },
+ "adriana-l-shape-sectional": {
+  "price": 2199.0,
+  "compare": 4839.0
+ },
+ "neats-upholstered-bed": {
+  "price": 999.0,
+  "compare": 1799.0
+ },
+ "polly-modular-sofa": {
+  "price": 2499.0,
+  "compare": 5299.0
+ },
+ "bareback-l-shape-sofa-set": {
+  "price": 1999.0,
+  "compare": 3888.0
+ },
+ "majestic-full-length-mirror": {
+  "price": 999.0,
+  "compare": 2854.0
+ },
+ "lycus-imperial-bed": {
+  "price": 999.0,
+  "compare": 1199.0
+ },
+ "veles-prime-tufted-bed": {
+  "price": 1299.0,
+  "compare": 3711.0
+ },
+ "croft-tufted-bed": {
+  "price": 1199.0,
+  "compare": 1599.0
+ },
+ "eos-supreme-sectional-sofa": {
+  "price": 5499.0,
+  "compare": 6499.0
+ },
+ "triumph-sectional-sofa": {
+  "price": 1999.0,
+  "compare": 3499.0
+ },
+ "naila-modern-sofa": {
+  "price": 2199.0,
+  "compare": 4887.0
+ },
+ "anko-sectional-sofa": {
+  "price": 1599.0,
+  "compare": 3428.0
+ },
+ "kivik-chaise-sofa": {
+  "price": 1599.0,
+  "compare": 3428.0
+ },
+ "syla-wingback-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "castle-channel-tufted-bed": {
+  "price": 1299.0,
+  "compare": 2599.0
+ },
+ "puff-upholstered-tufted-bed": {
+  "price": 1199.0,
+  "compare": 2399.0
+ },
+ "dominique-panel-bed": {
+  "price": 1199.0,
+  "compare": 2664.0
+ },
+ "chelsea-reversible-sofa": {
+  "price": 1499.0,
+  "compare": 2999.0
+ },
+ "tommy-l-shape-modular-sofa": {
+  "price": 1999.0,
+  "compare": 3888.0
+ },
+ "monza-l-shape-sofa": {
+  "price": 1599.0,
+  "compare": 3428.0
+ },
+ "posh-4-seater-modular-sofa": {
+  "price": 1999.0,
+  "compare": 3666.0
+ },
+ "lucia-modern-sofa": {
+  "price": 1999.0,
+  "compare": 3499.0
+ },
+ "arwa-4-seater-modular-sofa": {
+  "price": 1999.0,
+  "compare": 2777.0
+ },
+ "tufted-nailhead-chesterfield-daybed-with-trundle": {
+  "price": 2299.0,
+  "compare": 5109.0
+ },
+ "elissa-sectional-sofa": {
+  "price": 1999.0,
+  "compare": 2699.0
+ },
+ "ansel-regal-tufted-sofa": {
+  "price": 1999.0,
+  "compare": 3499.0
+ },
+ "modway-l-shape-chaise-sofa": {
+  "price": 1999.0,
+  "compare": 3666.0
+ },
+ "cozy-sectional-sofa": {
+  "price": 1999.0,
+  "compare": 2555.0
+ },
+ "aura-minimalist-upholstered-bed": {
+  "price": 1199.0,
+  "compare": 2399.0
+ },
+ "ingles-reversible-sofa": {
+  "price": 2299.0,
+  "compare": 4024.0
+ },
+ "harmony-sofa": {
+  "price": 1599.0,
+  "compare": 3428.0
+ },
+ "wayfair-chaise-sofa": {
+  "price": 1499.0,
+  "compare": 3461.0
+ },
+ "farren-imperial-linen-sofa": {
+  "price": 1699.0,
+  "compare": 2699.0
+ },
+ "rhosyn-monarch-tufted-sofa": {
+  "price": 1699.0,
+  "compare": 2699.0
+ },
+ "haven-corner-sofa": {
+  "price": 1999.0,
+  "compare": 4442.0
+ },
+ "atlas-premier-dice-ottoman": {
+  "price": 699.0,
+  "compare": 1199.0
+ },
+ "minimalist-l-shape-sofa-set": {
+  "price": 1999.0,
+  "compare": 3332.0
+ },
+ "apollo-sectional-sofa": {
+  "price": 2499.0,
+  "compare": 4799.0
+ },
+ "crux-premium-dressing-table": {
+  "price": 999.0,
+  "compare": 1411.0
+ },
+ "sapphire-l-shape-sofa-set": {
+  "price": 1599.0,
+  "compare": 3428.0
+ },
+ "opal-l-shape-sofa-set": {
+  "price": 1999.0,
+  "compare": 3666.0
+ },
+ "russell-sectional-sofa": {
+  "price": 2799.0,
+  "compare": 6220.0
+ },
+ "amul-tufted-bed": {
+  "price": 1199.0,
+  "compare": 2399.0
+ },
+ "oxford-upholstered-bed": {
+  "price": 1199.0,
+  "compare": 2399.0
+ },
+ "gowans-sectional-sofa": {
+  "price": 4999.0,
+  "compare": 11109.0
+ },
+ "hera-premium-drawer-chest": {
+  "price": 999.0,
+  "compare": 2220.0
+ },
+ "bolivian-channel-tufted-bed": {
+  "price": 1999.0,
+  "compare": 4442.0
+ },
+ "allerik-superior-storage-bed": {
+  "price": 1299.0,
+  "compare": 2886.0
+ },
+ "mcqueary-sectional-sofa": {
+  "price": 2499.0,
+  "compare": 5454.0
+ },
+ "cobalt-velvet-chaise": {
+  "price": 1399.0,
+  "compare": 3999.0
+ },
+ "venuti-sectional-sofa": {
+  "price": 2499.0,
+  "compare": 5299.0
+ },
+ "jill-tufted-ottoman": {
+  "price": 1199.0,
+  "compare": 2664.0
+ },
+ "6-pcs-modular-sectional": {
+  "price": 1999.0,
+  "compare": 3666.0
+ },
+ "hardin-sectional-sofa": {
+  "price": 2499.0,
+  "compare": 3853.0
+ },
+ "mauzy-chesterfield-sofa": {
+  "price": 2999.0,
+  "compare": 5999.0
+ },
+ "pelzer-sectional-sofa": {
+  "price": 2399.0,
+  "compare": 3699.0
+ },
+ "demps-upholstered-bench": {
+  "price": 999.0,
+  "compare": 3330.0
+ },
+ "flinn-sectional-sofa": {
+  "price": 2499.0,
+  "compare": 5216.0
+ },
+ "alvis-flared-arm-sofa": {
+  "price": 1299.0,
+  "compare": 2599.0
+ },
+ "moniz-tufted-bed": {
+  "price": 999.0,
+  "compare": 1699.0
+ },
+ "yateley-modular-sofa": {
+  "price": 3799.0,
+  "compare": 7599.0
+ },
+ "laron-upholstered-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "diwan-tufted-sofa": {
+  "price": 6499.0,
+  "compare": 12999.0
+ },
+ "sanders-sectional-sofa": {
+  "price": 2199.0,
+  "compare": 3679.0
+ },
+ "tycoon-entertainment-center": {
+  "price": 2299.0,
+  "compare": 2822.0
+ },
+ "mauk-entertainment-center": {
+  "price": 1699.0,
+  "compare": 2499.0
+ },
+ "hanley-upholstered-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "kory-contemporary-storage-bed": {
+  "price": 1499.0,
+  "compare": 2999.0
+ },
+ "faye-superior-upholstered-bed": {
+  "price": 1499.0,
+  "compare": 2999.0
+ },
+ "aragon-premium-tufted-bed": {
+  "price": 1299.0,
+  "compare": 4330.0
+ },
+ "graff-luxury-upholstered-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "leander-solid-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "stark-elegant-accent-table": {
+  "price": 249.0,
+  "compare": 441.0
+ },
+ "rowena-prime-dresser-pouffe": {
+  "price": 999.0,
+  "compare": 1499.0
+ },
+ "iya-designer-dressing-table": {
+  "price": 949.0,
+  "compare": 1519.0
+ },
+ "lilith-minimalist-dresser-table": {
+  "price": 849.0,
+  "compare": 1456.0
+ },
+ "celestis-luxury-designer-bed": {
+  "price": 1299.0,
+  "compare": 2599.0
+ },
+ "zenner-deluxe-premium-bed": {
+  "price": 699.0,
+  "compare": 1299.0
+ },
+ "bellona-mirror-dressing-table": {
+  "price": 999.0,
+  "compare": 1624.0
+ },
+ "oriana-vanity-dressing-table": {
+  "price": 999.0,
+  "compare": 1555.0
+ },
+ "asena-prime-minimalist-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "avery-compact-dressing-table": {
+  "price": 899.0,
+  "compare": 2997.0
+ },
+ "opera-superior-platform-bed": {
+  "price": 1199.0,
+  "compare": 2669.0
+ },
+ "elpis-prime-linen-bed": {
+  "price": 999.0,
+  "compare": 1199.0
+ },
+ "rivik-luxury-designer-bed": {
+  "price": 1299.0,
+  "compare": 2499.0
+ },
+ "embre-wingback-tufted-bed": {
+  "price": 999.0,
+  "compare": 1799.0
+ },
+ "skyler-luxury-modular-chaise": {
+  "price": 1199.0,
+  "compare": 3431.0
+ },
+ "estella-premium-tufted-bed": {
+  "price": 1499.0,
+  "compare": 2899.0
+ },
+ "kushion-deluxe-modem-bed": {
+  "price": 1299.0,
+  "compare": 4330.0
+ },
+ "alva-coffee-table": {
+  "price": 899.0,
+  "compare": 1400.0
+ },
+ "rhea-upholstered-loveseat": {
+  "price": 1399.0,
+  "compare": 2798.0
+ },
+ "hillsby-coffee-table": {
+  "price": 999.0,
+  "compare": 2498.0
+ },
+ "camila-coffee-table": {
+  "price": 1499.0,
+  "compare": 1999.0
+ },
+ "luna-chaise-lounge": {
+  "price": 1799.0,
+  "compare": 2449.0
+ },
+ "enzo-coffee-table": {
+  "price": 999.0,
+  "compare": 1299.0
+ },
+ "margo-tv-stand": {
+  "price": 1099.0,
+  "compare": 2315.0
+ },
+ "sierra-coffee-table": {
+  "price": 1199.0,
+  "compare": 1799.0
+ },
+ "marilla-coffee-table": {
+  "price": 999.0,
+  "compare": 1499.0
+ },
+ "nonie-center-table": {
+  "price": 1199.0,
+  "compare": 2398.0
+ },
+ "funon-coffee-table": {
+  "price": 1199.0,
+  "compare": 2664.0
+ },
+ "angle-coffee-table": {
+  "price": 1199.0,
+  "compare": 1599.0
+ },
+ "euro-coffee-table": {
+  "price": 999.0,
+  "compare": 1599.0
+ },
+ "hove-linen-daybed": {
+  "price": 1399.0,
+  "compare": 2332.0
+ },
+ "hobbs-tv-stand": {
+  "price": 999.0,
+  "compare": 1367.0
+ },
+ "origa-tv-stand": {
+  "price": 899.0,
+  "compare": 1998.0
+ },
+ "trend-tv-stand": {
+  "price": 1299.0,
+  "compare": 2599.0
+ },
+ "levi-velvet-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "liberty-entertainment-center": {
+  "price": 1699.0,
+  "compare": 3776.0
+ },
+ "vamos-tv-wall-unit": {
+  "price": 1499.0,
+  "compare": 3331.0
+ },
+ "quel-contemporary-daybed": {
+  "price": 1899.0,
+  "compare": 4220.0
+ },
+ "nikko-study-table": {
+  "price": 999.0,
+  "compare": 2220.0
+ },
+ "small-student-desk": {
+  "price": 999.0,
+  "compare": 2220.0
+ },
+ "alamo-computer-table": {
+  "price": 699.0,
+  "compare": 1166.0
+ },
+ "pirage-upholstered-bed": {
+  "price": 799.0,
+  "compare": 1499.0
+ },
+ "stylo-shoe-cabinet": {
+  "price": 799.0,
+  "compare": 1499.0
+ },
+ "caleb-five-seater-sofa-set": {
+  "price": 2899.0,
+  "compare": 3758.0
+ },
+ "bustillo-tv-stand": {
+  "price": 1099.0,
+  "compare": 2442.0
+ },
+ "markus-2-drawer-coffee-table": {
+  "price": 1199.0,
+  "compare": 2398.0
+ },
+ "aurora-modern-6-drawer-dresser": {
+  "price": 1399.0,
+  "compare": 2099.0
+ },
+ "riley-6-drawer-double-dresser": {
+  "price": 1199.0,
+  "compare": 1679.0
+ },
+ "pritts-entertainment-center": {
+  "price": 1699.0,
+  "compare": 3776.0
+ },
+ "miami-entertainment-center": {
+  "price": 1499.0,
+  "compare": 2399.0
+ },
+ "vince-recessed-arm-sofa": {
+  "price": 1699.0,
+  "compare": 3499.0
+ },
+ "keelin-tv-stand": {
+  "price": 1099.0,
+  "compare": 1504.0
+ },
+ "emery-linen-curved-bed": {
+  "price": 699.0,
+  "compare": 1299.0
+ },
+ "button-tufted-bed": {
+  "price": 1199.0,
+  "compare": 2399.0
+ },
+ "vita-modern-accent-chair": {
+  "price": 899.0,
+  "compare": 1319.0
+ },
+ "kent-cabinet-tv-stand": {
+  "price": 1099.0,
+  "compare": 2748.0
+ },
+ "cyra-platform-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "contemporary-6-drawer-dresser": {
+  "price": 1399.0,
+  "compare": 1908.0
+ },
+ "dusi-platform-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "nolan-brown-coffee-table": {
+  "price": 999.0,
+  "compare": 1998.0
+ },
+ "delsea-modular-sofa": {
+  "price": 1999.0,
+  "compare": 3666.0
+ },
+ "aston-3-seater-sofa": {
+  "price": 1999.0,
+  "compare": 3499.0
+ },
+ "breeze-shoe-cabinet": {
+  "price": 899.0,
+  "compare": 1798.0
+ },
+ "oria-shoe-cabinet": {
+  "price": 799.0,
+  "compare": 1499.0
+ },
+ "simple-mid-century-sideboard": {
+  "price": 1499.0,
+  "compare": 3331.0
+ },
+ "mortina-bed": {
+  "price": 999.0,
+  "compare": 2220.0
+ },
+ "aford-chesterfield-bed": {
+  "price": 1199.0,
+  "compare": 2399.0
+ },
+ "helena-storage-ottoman": {
+  "price": 999.0,
+  "compare": 1998.0
+ },
+ "alley-modern-center-table": {
+  "price": 999.0,
+  "compare": 2498.0
+ },
+ "u-shape-11-seater-sofa": {
+  "price": 3999.0,
+  "compare": 8887.0
+ },
+ "nova-modern-2-drawer-dresser": {
+  "price": 899.0,
+  "compare": 1299.0
+ },
+ "new-bella-6-drawer-double-dresser": {
+  "price": 1199.0,
+  "compare": 1679.0
+ },
+ "evan-l-shape-sectional-sofa": {
+  "price": 1599.0,
+  "compare": 2399.0
+ },
+ "wide-contemporary-6-drawer-dresser": {
+  "price": 1099.0,
+  "compare": 1599.0
+ },
+ "jose-l-shape-sectional-sofa": {
+  "price": 2499.0,
+  "compare": 3853.0
+ },
+ "grey-oak-coffee-table-set": {
+  "price": 1199.0,
+  "compare": 1599.0
+ },
+ "evelyn-dressing-table": {
+  "price": 1299.0,
+  "compare": 1772.0
+ },
+ "ruby-6-drawer-dresser": {
+  "price": 999.0,
+  "compare": 1443.0
+ },
+ "willow-6-drawer-dresser": {
+  "price": 1299.0,
+  "compare": 2887.0
+ },
+ "mid-century-modern-6-drawer-dresser": {
+  "price": 1199.0,
+  "compare": 1679.0
+ },
+ "libra-5-drawer-chest-of-drawer": {
+  "price": 1199.0,
+  "compare": 2398.0
+ },
+ "zoe-6-drawer-dresser": {
+  "price": 1299.0,
+  "compare": 1772.0
+ },
+ "anna-8-drawer-dresser": {
+  "price": 1899.0,
+  "compare": 4220.0
+ },
+ "luxeo-one-drawer-nightstand": {
+  "price": 449.0,
+  "compare": 599.0
+ },
+ "cordova-contemporary-bed": {
+  "price": 699.0,
+  "compare": 1299.0
+ },
+ "rio-curved-bed": {
+  "price": 899.0,
+  "compare": 1699.0
+ },
+ "arabelle-wingback-bed": {
+  "price": 999.0,
+  "compare": 2399.0
+ },
+ "brooks-velvet-bed": {
+  "price": 1199.0,
+  "compare": 2399.0
+ },
+ "knox-velvet-bed": {
+  "price": 999.0,
+  "compare": 2499.0
+ },
+ "streep-wingback-bed": {
+  "price": 999.0,
+  "compare": 1999.0
+ },
+ "teagen-channel-bed": {
+  "price": 1299.0,
+  "compare": 1599.0
+ },
+ "pepper-velvet-bed": {
+  "price": 899.0,
+  "compare": 1699.0
+ },
+ "noirnest": {
+  "price": 499.0,
+  "compare": 649.0
+ },
+ "upholstered-dressing-table": {
+  "price": 1499.0,
+  "compare": 1999.0
+ },
+ "mini-galaxy-2-door-wardrobe": {
+  "price": 1199.0,
+  "compare": 1559.0
+ },
+ "sapphire-3-door-wardrobe": {
+  "price": 1699.0,
+  "compare": 2266.0
+ },
+ "mini-sapphire-wardrobe": {
+  "price": 1199.0,
+  "compare": 1439.0
+ },
+ "galaxy-3-door-wardrobe": {
+  "price": 1699.0,
+  "compare": 2266.0
+ },
+ "gem-5-door-wardrobe": {
+  "price": 2999.0,
+  "compare": 3499.0
+ },
+ "pebble-mirror-wardrobe": {
+  "price": 2899.0,
+  "compare": 4228.0
+ },
+ "cosmos-2-door-wardrobe": {
+  "price": 1199.0,
+  "compare": 1799.0
+ },
+ "rubik-s-6-door-wardrobe": {
+  "price": 3499.0,
+  "compare": 4082.0
+ },
+ "pumpkin-2-door-armoire": {
+  "price": 1099.0,
+  "compare": 1374.0
+ },
+ "modren-minimal-armoire": {
+  "price": 1299.0,
+  "compare": 1689.0
+ },
+ "jade-mirror-wardrobe": {
+  "price": 3499.0,
+  "compare": 4316.0
+ },
+ "nia-six-seater-sofa-set": {
+  "price": 2999.0,
+  "compare": 7498.0
+ },
+ "floating-wall-media-console": {
+  "price": 699.0,
+  "compare": 1399.0
+ },
+ "sparkes-entertainment-center": {
+  "price": 1499.0,
+  "compare": 2399.0
+ },
+ "flat-tv-unit": {
+  "price": 999.0,
+  "compare": 1443.0
+ },
+ "white-6-shelf-tv-stand": {
+  "price": 849.0,
+  "compare": 1698.0
+ },
+ "small-space-tv-stand": {
+  "price": 799.0,
+  "compare": 1599.0
+ },
+ "3-pcs-entertainment-center": {
+  "price": 1999.0,
+  "compare": 4442.0
+ },
+ "1-2-floating-wall-theater": {
+  "price": 1499.0,
+  "compare": 2399.0
+ },
+ "esbo-70-inch-tv-console": {
+  "price": 899.0,
+  "compare": 1299.0
+ },
+ "wall-mounted-media-console": {
+  "price": 799.0,
+  "compare": 1599.0
+ },
+ "prato-upholstered-l-shape-sectional": {
+  "price": 2499.0,
+  "compare": 5216.0
+ },
+ "modern-modular-sectional-sofa": {
+  "price": 2499.0,
+  "compare": 5434.0
+ },
+ "aron-mid-century-sectional-sofa": {
+  "price": 2299.0,
+  "compare": 2999.0
+ },
+ "coby-sofa-and-ottoman": {
+  "price": 1799.0,
+  "compare": 2362.0
+ },
+ "timber-sectional-sofa": {
+  "price": 1499.0,
+  "compare": 3461.0
+ },
+ "melvin-sofa-and-loveseat": {
+  "price": 2999.0,
+  "compare": 5998.0
+ },
+ "stella-loveseat-with-ottoman": {
+  "price": 1299.0,
+  "compare": 1819.0
+ },
+ "jesper-sectional-sofa": {
+  "price": 1899.0,
+  "compare": 3687.0
+ },
+ "ashlyn-tufted-sectional-sofa": {
+  "price": 3499.0,
+  "compare": 7776.0
+ },
+ "7-piece-fabric-sectional-sofa": {
+  "price": 2999.0,
+  "compare": 6664.0
+ },
+ "aiden-modular-sectional-sofa": {
+  "price": 2199.0,
+  "compare": 4399.0
+ },
+ "ignite-led-console": {
+  "price": 2999.0,
+  "compare": 6664.0
+ },
+ "strive-wall-unit": {
+  "price": 1799.0,
+  "compare": 2570.0
+ },
+ "rux-wall-system": {
+  "price": 3149.0,
+  "compare": 4649.0
+ },
+ "moro-wall-console": {
+  "price": 3499.0,
+  "compare": 5413.0
+ },
+ "velar-media-wall": {
+  "price": 2299.0,
+  "compare": 4051.0
+ },
+ "styx-panel-console": {
+  "price": 2499.0,
+  "compare": 5553.0
+ },
+ "elvo-frame-tv-stand": {
+  "price": 999.0,
+  "compare": 2199.0
+ },
+ "cerno-light-wall-unit": {
+  "price": 2999.0,
+  "compare": 6664.0
+ },
+ "zeno-wall-system": {
+  "price": 5499.0,
+  "compare": 6981.0
+ },
+ "strato-floating-tv-console": {
+  "price": 5699.0,
+  "compare": 8280.0
+ },
+ "altura-wall-display": {
+  "price": 5999.0,
+  "compare": 7265.0
+ },
+ "echelon-tv-wall-panel": {
+  "price": 5499.0,
+  "compare": 7710.0
+ },
+ "lynk-media-wall": {
+  "price": 3999.0,
+  "compare": 7514.0
+ },
+ "vanta-luxe-unit": {
+  "price": 5499.0,
+  "compare": 9777.0
+ },
+ "elandro-coffee-table": {
+  "price": 2199.0,
+  "compare": 2849.0
+ },
+ "prestige-grand-chesterfield": {
+  "price": 3499.0,
+  "compare": 7776.0
+ },
+ "verno-coffee-table": {
+  "price": 1499.0,
+  "compare": 1949.0
+ },
+ "tessaro-comfort-lounge": {
+  "price": 2999.0,
+  "compare": 6664.0
+ },
+ "livo-modular-sofa": {
+  "price": 1999.0,
+  "compare": 2799.0
+ },
+ "noir-timber": {
+  "price": 999.0,
+  "compare": 1249.0
+ },
+ "elego-curved-fabric-sofa": {
+  "price": 2199.0,
+  "compare": 4887.0
+ },
+ "ivory-luxe-sectional": {
+  "price": 1999.0,
+  "compare": 2899.0
+ },
+ "areeka-sectional-sofa": {
+  "price": 3299.0,
+  "compare": 4124.0
+ },
+ "petal-double-sided-sofa": {
+  "price": 2299.0,
+  "compare": 5109.0
+ },
+ "jazeera-l-shape-sectional-sofa": {
+  "price": 2999.0,
+  "compare": 6664.0
+ },
+ "edel-2-seater-sofa": {
+  "price": 2799.0,
+  "compare": 6220.0
+ },
+ "bali-double-sided-sofa": {
+  "price": 2999.0,
+  "compare": 6664.0
+ },
+ "contour-luxe-sofa-set": {
+  "price": 3999.0,
+  "compare": 8887.0
+ },
+ "dune-l-shape-sectional-sofa": {
+  "price": 3499.0,
+  "compare": 4499.0
+ },
+ "modunest": {
+  "price": 1699.0,
+  "compare": 2149.0
+ },
+ "booknot-modern-accent-chair": {
+  "price": 1099.0,
+  "compare": 1499.0
+ },
+ "alfa-prime-armchair": {
+  "price": 1099.0,
+  "compare": 1499.0
+ },
+ "solacia-premium-accent-chair": {
+  "price": 1099.0,
+  "compare": 1499.0
+ },
+ "arica-luxe-accent-chair": {
+  "price": 1099.0,
+  "compare": 1499.0
+ },
+ "spheria-prime-accent-chair": {
+  "price": 1099.0,
+  "compare": 1499.0
+ },
+ "eddy-3-piece-reversible-sofa": {
+  "price": 1299.0,
+  "compare": 2599.0
+ },
+ "areeka-3-seater-sofa": {
+  "price": 2199.0,
+  "compare": 3189.0
+ }
+}

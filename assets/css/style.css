@@ -637,3 +637,8 @@ p { margin: 0; }
 .rail-banner-text strong { font-size: clamp(1.4rem, 3.4vw, 2.2rem); letter-spacing: .04em; }
 .rail-banner-text small { letter-spacing: .18em; font-weight: 600; margin-top: 4px; }
 @media (max-width: 640px) { .rail-banner img { height: 170px; } }
+.card .price .from { color: var(--muted); font-size: .82rem; font-weight: 600; margin-right: 3px; }
+.card > a { position: relative; display: block; }
+.card-discount { position: absolute; top: 10px; left: 10px; background: #b3261e; color: #fff; font-weight: 700; font-size: .82rem; padding: 4px 9px; border-radius: 999px; z-index: 2; }
+.pd-discount { color: var(--muted); font-size: .95rem; margin: 2px 0 0; }
+.pd-save { background: #b3261e; color: #fff; font-weight: 700; border-radius: 999px; padding: 2px 11px; font-size: .82rem; margin-left: 8px; }

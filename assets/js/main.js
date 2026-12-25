@@ -187,13 +187,14 @@
     e.preventDefault();
     var scope = closestEl(btn, ".pd-page") || document;
     var qtyEl = scope.querySelector("#pdQty");
-    var optEl = scope.querySelector("#pdOption");
+    var optParts = [];
+    scope.querySelectorAll("select[data-opt]").forEach(function (s) { if (s.value) optParts.push(s.value); });
     var qty = qtyEl ? Math.max(1, Math.min(10, parseInt(qtyEl.value || "1", 10) || 1)) : 1;
     addToCart({
       slug: btn.getAttribute("data-slug"), name: btn.getAttribute("data-name"),
       price: parseFloat(btn.getAttribute("data-price")) || 0,
       image: btn.getAttribute("data-image"), qty: qty,
-      option: optEl ? optEl.value : ""
+      option: optParts.join("; ")
     });
     var old = btn.textContent;
     btn.textContent = "Added to Cart ✓"; btn.classList.add("added");
@@ -334,12 +335,14 @@
   /* ----- Quantity + WhatsApp message ----- */
   var qInput = document.getElementById("pdQty");
   var qMinus = document.getElementById("pdQtyMinus"), qPlus = document.getElementById("pdQtyPlus");
-  var optSel = document.getElementById("pdOption");
+  var optSels = document.querySelectorAll("select[data-opt]");
   var waBtn = document.querySelector("[data-wa]");
   function waUpdate() {
     if (!waBtn) return;
     var msg = waBtn.getAttribute("data-wa-base") || "";
-    if (optSel && optSel.value) msg += " Option: " + optSel.value + ".";
+    var oval = [];
+    optSels.forEach(function (s) { if (s.value) oval.push(s.value); });
+    if (oval.length) msg += " Options: " + oval.join("; ") + ".";
     if (qInput) msg += " Quantity: " + (qInput.value || "1") + ".";
     waBtn.href = "https://wa.me/971800274427?text=" + encodeURIComponent(msg);
   }
@@ -352,7 +355,7 @@
       qInput.value = v; waUpdate();
     });
   }
-  if (optSel) optSel.addEventListener("change", waUpdate);
+  optSels.forEach(function (s) { s.addEventListener("change", waUpdate); });
   waUpdate();
 
   /* ----- Copy link ----- */
@@ -388,7 +391,8 @@
     var curItem = {
       slug: pageSec.getAttribute("data-slug"), path: pageSec.getAttribute("data-path"),
       name: pageSec.getAttribute("data-name"), image: pageSec.getAttribute("data-image"),
-      price: pageSec.getAttribute("data-price")
+      price: pageSec.getAttribute("data-price"),
+      priceHigh: pageSec.getAttribute("data-price-high")
     };
     var previous = loadR().filter(function (x) { return x.slug !== curItem.slug; });
     var grid = document.getElementById("recentGrid"), sec = document.getElementById("recentSection");
@@ -397,7 +401,7 @@
       grid.innerHTML = previous.slice(0, 4).map(function (x) {
         return '<article class="card"><a href="' + pre + escHtml(x.path) + '/"><img src="' + pre + escHtml(x.image) + '" alt="' + escHtml(x.name) + '" width="600" height="450" loading="lazy" decoding="async"></a>'
           + '<h3><a href="' + pre + escHtml(x.path) + '/">' + escHtml(x.name) + "</a></h3>"
-          + '<p class="price"><span class="aed">AED</span> ' + fmtMoney(parseFloat(x.price) || 0) + "</p></article>";
+          + '<p class="price">' + ((parseFloat(x.priceHigh) || 0) > (parseFloat(x.price) || 0) ? '<span class="from">From</span> ' : '') + '<span class="aed">AED</span> ' + fmtMoney(parseFloat(x.price) || 0) + "</p></article>";
       }).join("");
       sec.hidden = false;
     }
