@@ -83,3 +83,5 @@ Plain static files — deploy anywhere:
 No frameworks/jQuery/webfonts, system font stacks, lazy-loaded below-fold images with explicit dimensions, preloaded hero images, local WebP images instead of hotlinking, semantic HTML with SEO meta + JSON-LD (Product/CollectionPage/BreadcrumbList), accessible carousels and forms, fully responsive.
 
 Category and catalog pages include subcategory filter chips (derived from each product's subcategory path) plus sorting — Popular (original order), Price: Low to High, Price: High to Low — handled in `assets/js/main.js` via per-card `data-sub` / `data-price` attributes. All internal links mirror the live site's URL paths (verified against asgharfurniture.ae).
+
+Every image on the site is self-hosted, including all 3,552 product gallery photos (560px WebP under `assets/img/gallery/`, mapped in `data/gallery_map.json`) — no hotlinks to asgharfurniture.ae remain. When re-encoding images, preserve alpha channels: originals with transparency (e.g. enquiry-page icons) must be saved as RGBA or they render as black squares.

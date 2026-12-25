@@ -18,6 +18,11 @@ ROOT = "/home/user/asghar-furniture"
 BASE = "https://www.asgharfurniture.ae"
 DATA_DIR = os.path.join(ROOT, "data")
 
+GALLERY_MAP = {}
+_gm_path = os.path.join(DATA_DIR, "gallery_map.json")
+if os.path.exists(_gm_path):
+    GALLERY_MAP = json.load(open(_gm_path, encoding="utf-8"))
+
 STATIC_PATHS = {
     "about", "contact", "cookie-policy", "frequently-asked-questions",
     "privacy-policy", "shipping", "terms-and-conditions", "work-with-us",
@@ -624,11 +629,15 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
     gallery = p.get("gallery_images_original") or []
     thumbs = ""
     if len(gallery) > 1:
-        th = "\n".join(
-            f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="View photo {i+2} on asgharfurniture.ae">'
-            f'<img src="{esc(u)}" alt="{esc(p["name"])} — photo {i+2}" loading="lazy" decoding="async" width="168" height="128"></a>'
-            for i, u in enumerate(gallery[1:]))
-        thumbs = f'<div class="pd-thumbs">{th}</div>\n          <p class="thumb-note">Additional photos open full-size on asgharfurniture.ae ({len(gallery)} photos in total).</p>'
+        def _thumb(i, u):
+            local = GALLERY_MAP.get(u)
+            if not local and u == p.get("main_image_original"):
+                local = p.get("image", "")
+            src = f"{prefix}{local}" if local else u
+            return (f'<a href="{esc(src)}" target="_blank" rel="noopener" aria-label="View photo {i+2} enlarged">'
+                    f'<img src="{esc(src)}" alt="{esc(p["name"])} — photo {i+2}" loading="lazy" decoding="async" width="168" height="128"></a>')
+        th = "\n".join(_thumb(i, u) for i, u in enumerate(gallery[1:]))
+        thumbs = f'<div class="pd-thumbs">{th}</div>\n          <p class="thumb-note">{len(gallery)} photos available — click any photo to view it larger.</p>'
     price_note = ""
     if p.get("offer_count") and int(p["offer_count"]) > 1:
         price_note = f'<p class="pd-price-note">{p["offer_count"]} size / option combinations — final price depends on the size you choose.</p>'
