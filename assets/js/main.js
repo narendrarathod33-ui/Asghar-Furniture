@@ -405,3 +405,27 @@
     try { localStorage.setItem(RKEY, JSON.stringify(nextList)); } catch (e) {}
   }
 })();
+
+/* Homepage hero slider (official 3-second rotation) */
+(function () {
+  var slider = document.querySelector(".home-slider");
+  if (!slider) return;
+  var slides = Array.prototype.slice.call(slider.querySelectorAll(".hs-slide"));
+  var dots = Array.prototype.slice.call(slider.querySelectorAll(".hs-dot"));
+  if (slides.length < 2) return;
+  var cur = 0, timer = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i) {
+    cur = ((i % slides.length) + slides.length) % slides.length;
+    slides.forEach(function (s, j) { s.classList.toggle("is-active", j === cur); });
+    dots.forEach(function (d, j) { d.classList.toggle("is-active", j === cur); });
+  }
+  function play() { if (reduce || timer) return; timer = setInterval(function () { show(cur + 1); }, 3000); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  dots.forEach(function (d, j) { d.addEventListener("click", function () { show(j); stop(); play(); }); });
+  slider.addEventListener("mouseenter", stop);
+  slider.addEventListener("mouseleave", play);
+  slider.addEventListener("focusin", stop);
+  slider.addEventListener("focusout", play);
+  show(0); play();
+})();
