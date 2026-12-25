@@ -27,6 +27,9 @@ STATIC_PATHS = {
     "about", "contact", "cookie-policy", "frequently-asked-questions",
     "privacy-policy", "shipping", "terms-and-conditions", "work-with-us",
     "enquiry/curtains", "enquiry/flooring", "enquiry/wall-art", "enquiry/wallpapers",
+    "furniture-packages", "furniture-packages/signature", "furniture-packages/luxury",
+    "furniture-packages/premium", "asghar-rewards", "awards", "b2b-services",
+    "custom-furniture", "free-interior-services",
 }
 PROMO_NO_EXPAND = {
     "asghar-deal", "bed-deals", "sofa-deals", "armchair-deals", "sale-50-off",
@@ -377,12 +380,13 @@ def head_html(title, meta_desc, path, prefix, og_image="", ld=None):
 def header_html(prefix):
     nav = [("living-room", "Living Room"), ("bed-room", "Bedroom"), ("dining-sets", "Dining Sets"),
            ("arabic-majlis-collection", "Majlis"), ("kids-furniture", "Kids Furniture"),
-           ("new-arrival", "New Arrivals"), ("asghar-deal", "Deals")]
+           ("furniture-packages", "Furniture Packages"), ("new-arrival", "New Arrivals"), ("asghar-deal", "Deals")]
     links = "\n        ".join(
         f'<a href="{prefix}{p}/"{" class=\"nav-deal\"" if p == "asghar-deal" else ""}>{esc(t)}</a>' for p, t in nav)
     return f"""<a class="skip-link" href="#main">Skip to main content</a>
   <div class="announce" role="region" aria-label="Promotion">
     <a href="{prefix}asghar-deal/">🎄 Christmas Sale — up to 50% off selected furniture</a>
+    <span class="announce-links"><a href="{prefix}custom-furniture/">Custom Furniture</a><a href="{prefix}free-interior-services/">Free Interior Services</a><a href="{prefix}b2b-services/">B2B Services</a></span>
   </div>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -411,8 +415,11 @@ def footer_html(prefix):
             ("arabic-majlis-collection", "Majlis Collection"), ("tv-cabinets", "TV Cabinets"), ("sectional-sofas", "Sectional Sofas")]
     svc = [("enquiry/flooring", "Flooring"), ("enquiry/curtains", "Curtains"),
            ("enquiry/wallpapers", "Wallpaper & Wall Paneling"), ("enquiry/wall-art", "Wall Art"),
-           ("kids-furniture", "Kids Furniture")]
-    comp = [("blog", "News & Blogs"), ("new-arrival", "New Arrivals"), ("asghar-deal", "Deals"), ("shop-catalog", "Shop All")]
+           ("kids-furniture", "Kids Furniture"), ("furniture-packages", "Furniture Packages"),
+           ("custom-furniture", "Custom Furniture"), ("free-interior-services", "Free Interior Services"),
+           ("b2b-services", "B2B Services")]
+    comp = [("blog", "News & Blogs"), ("new-arrival", "New Arrivals"), ("asghar-deal", "Deals"), ("shop-catalog", "Shop All"),
+            ("asghar-rewards", "Asghar Rewards"), ("awards", "Awards & Certifications")]
     def col(title, items):
         ls = "\n        ".join(f'<a href="{prefix}{p}/">{esc(t)}</a>' for p, t in items)
         return f'<nav aria-label="{esc(title)}">\n        <h3>{esc(title)}</h3>\n        {ls}\n      </nav>'
@@ -980,6 +987,30 @@ def _render_section(sec, page, prefix, form_spec, form_id):
         if thumbs:
             rest = [b for b in rest if b["t"] != "cta"]
         return f'<section class="doc-section"><div class="container">{thumbs}<div class="article">{_blocks_html(rest, prefix, form_spec=form_spec, form_id=form_id)}</div></div></section>'
+    if "packages" in cls or "rooms" in cls:
+        cards = []
+        cur = None
+        for b in blocks:
+            if b["t"] == "img":
+                cur = {"imgs": [b], "heading": "", "texts": [], "ctas": []}
+                cards.append(cur)
+                continue
+            if cur is None:
+                continue
+            if b["t"] in ("h3", "h4") and not cur["heading"]:
+                cur["heading"] = b.get("text", "")
+            elif b["t"] == "p":
+                cur["texts"].append(b)
+            elif b["t"] == "cta":
+                cur["ctas"].append(b)
+        cards_html = []
+        for c in cards:
+            imgs = "".join(_img(im, prefix, "") for im in c["imgs"])
+            htxt = f"<h3>{esc(c['heading'])}</h3>" if c["heading"] else ""
+            texts = "".join(f"<p>{esc(x.get('text', ''))}</p>" for x in c["texts"])
+            ctas = "".join(_cta_html(x, prefix) for x in c["ctas"])
+            cards_html.append(f'<article class="pkg-card">{imgs}{htxt}{texts}{f"<p class=\"cta-row\">{ctas}</p>" if ctas else ""}</article>')
+        return f'<section class="doc-section"><div class="container"><div class="pkg-grid">{"".join(cards_html)}</div></div></section>'
     if "portfolio" in cls or "awards" in cls:
         heads = [b for b in blocks if b["t"] in ("h2", "p")]
         imgs = [b for b in blocks if b["t"] == "img"]

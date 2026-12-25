@@ -5123,5 +5123,1714 @@
    }
   ],
   "banner": ""
+ },
+ {
+  "path": "furniture-packages",
+  "name": "Furniture Packages",
+  "title": "Furniture Packages Dubai & UAE | Apartment Furniture Sets",
+  "meta_description": "Shop furniture packages for studios, 1-bedroom & family homes in Dubai & UAE. Complete home furniture sets with delivery & installation.",
+  "hero": {
+   "local": "",
+   "alt": "",
+   "w": 0,
+   "h": 0
+  },
+  "sections": [
+   {
+    "cls": "intro",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "Furniture Packages"
+     },
+     {
+      "t": "h2",
+      "text": "Choose Package Type"
+     }
+    ]
+   },
+   {
+    "cls": "packages",
+    "blocks": [
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/studio/The-Streamline-Studio-Package/The-Streamline-Studio-Package-Main02.webp",
+      "alt": "Signature Packages",
+      "local": "assets/img/pages2/furniture-packages-The-Streamline-Studio-Package-Main02.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Signature Packages"
+     },
+     {
+      "t": "p",
+      "text": "Signature furnishing package in Dubai, Abu Dhabi & UAE offering stylish, customizable interiors and complete move-in solutions for modern living."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%20Signature%20Packages."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "/furniture-packages/signature/"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/Luxury-package.webp",
+      "alt": "Luxury Packages",
+      "local": "assets/img/pages2/furniture-packages-Luxury-package.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Luxury Packages"
+     },
+     {
+      "t": "p",
+      "text": "Luxury furnishing package in Dubai and Abu Dhabi with premium furniture, elegant interiors, and fully customizable home furnishing solutions in the UAE."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%20Luxury%20Packages."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "/furniture-packages/luxury/"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/Premium-Package.webp",
+      "alt": "Premium Packages",
+      "local": "assets/img/pages2/furniture-packages-Premium-Package.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Premium Packages"
+     },
+     {
+      "t": "p",
+      "text": "Premium home furnishing package in Dubai, Abu Dhabi & UAE featuring high-end interiors, tailored designs, custom furniture, and hassle-free setup."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%20Premium%20Packages."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "/furniture-packages/premium/"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/product-images/Manara-Majlis/Manara-Majlis-1.webp",
+      "alt": "Majlis Packages",
+      "local": "assets/img/pages2/furniture-packages-Manara-Majlis-1.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Majlis Packages"
+     },
+     {
+      "t": "p",
+      "text": "Majlis furnishing packages in Dubai & UAE with elegant Arabic seating layouts, premium finishes, and customizable configurations for modern homes."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%20Majlis%20Packages."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "/furniture-packages/majlis/"
+     }
+    ]
+   },
+   {
+    "cls": "steps",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "HOW THE SERVICE WORKS"
+     },
+     {
+      "t": "h2",
+      "text": "From Selection To Setup"
+     },
+     {
+      "t": "p",
+      "text": "01"
+     },
+     {
+      "t": "h3",
+      "text": "SELECT PACKAGE TYPE"
+     },
+     {
+      "t": "p",
+      "text": "signature, luxury, premium, or majlis"
+     },
+     {
+      "t": "p",
+      "text": "02"
+     },
+     {
+      "t": "h3",
+      "text": "CHOOSE PROPERTY SIZE"
+     },
+     {
+      "t": "p",
+      "text": "studio, 1 bedroom, or 2 bedroom"
+     },
+     {
+      "t": "p",
+      "text": "03"
+     },
+     {
+      "t": "h3",
+      "text": "PICK YOUR STYLE"
+     },
+     {
+      "t": "p",
+      "text": "curated looks to match your space"
+     },
+     {
+      "t": "p",
+      "text": "04"
+     },
+     {
+      "t": "h3",
+      "text": "CONFIRM DELIVERY"
+     },
+     {
+      "t": "p",
+      "text": "preferred schedule and location details"
+     },
+     {
+      "t": "p",
+      "text": "05"
+     },
+     {
+      "t": "h3",
+      "text": "INSTALLATION & SETUP"
+     },
+     {
+      "t": "p",
+      "text": "assembly and placement by our team"
+     },
+     {
+      "t": "p",
+      "text": "06"
+     },
+     {
+      "t": "h3",
+      "text": "MOVE IN WITH EASE"
+     },
+     {
+      "t": "p",
+      "text": "ready-to-live setup, stress-free finish"
+     }
+    ]
+   },
+   {
+    "cls": "form",
+    "blocks": [
+     {
+      "t": "h3",
+      "text": "Need assistance choosing the right furniture package?"
+     },
+     {
+      "t": "p",
+      "text": "Submit your details and requirements, and our team will assist you in selecting the most suitable furniture package based on your layout, preferences, and budget."
+     },
+     {
+      "t": "form",
+      "fields": [
+       {
+        "tag": "input",
+        "type": "text",
+        "name": "",
+        "placeholder": "Name"
+       },
+       {
+        "tag": "input",
+        "type": "tel",
+        "name": "",
+        "placeholder": "+971 50 123 4567"
+       },
+       {
+        "tag": "textarea",
+        "type": "text",
+        "name": "",
+        "placeholder": "Apartment size, package type, style preference, delivery location, budget, etc."
+       }
+      ],
+      "submit": "Submit"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/product-images/ZenWood-Glow-Bed/ZenWood-Glow-Bed-1.webp",
+      "alt": "",
+      "local": "assets/img/pages2/furniture-packages-ZenWood-Glow-Bed-1.webp",
+      "w": 900,
+      "h": 900
+     }
+    ]
+   }
+  ],
+  "form": {
+   "fields": [
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "",
+     "placeholder": "Name"
+    },
+    {
+     "tag": "input",
+     "type": "tel",
+     "name": "",
+     "placeholder": "+971 50 123 4567"
+    },
+    {
+     "tag": "textarea",
+     "type": "text",
+     "name": "",
+     "placeholder": "Apartment size, package type, style preference, delivery location, budget, etc."
+    }
+   ],
+   "submit": "Submit"
+  },
+  "blocks": [],
+  "banner": ""
+ },
+ {
+  "path": "furniture-packages/signature",
+  "name": "Signature Packages",
+  "title": "Buy Signature Furniture Packages in UAE | Asghar Furniture",
+  "meta_description": "Shop Signature furniture packages in UAE for studio, 1 bedroom and 2 bedroom homes. Custom designs, fast delivery, and free installation.",
+  "hero": {
+   "local": "",
+   "alt": "",
+   "w": 0,
+   "h": 0
+  },
+  "sections": [
+   {
+    "cls": "rooms",
+    "blocks": [
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/studio/The-Luxe-Studio-Package/The-Luxe-Studio-Package-Main01.webp",
+      "alt": "Studio Packages",
+      "local": "assets/img/pages2/signature-The-Luxe-Studio-Package-Main01.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Studio Packages"
+     },
+     {
+      "t": "p",
+      "text": "Custom studio furnishing packages in Dubai, Abu Dhabi & UAE. Stylish, space-smart interiors with flexible customization and complete move-in solutions."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%20Studio%20Packages%20(Signature%20Packages)."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "https://www.asgharfurniture.ae/furniture-packages/room/studio/?tier=signature"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/1-bedroom/The-Sanctuary-1-Bedroom-Package/The-Sanctuary-1-Bedroom-Package-Main02.webp",
+      "alt": "1 Bedroom Packages",
+      "local": "assets/img/pages2/signature-The-Sanctuary-1-Bedroom-Package-Main02.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "1 Bedroom Packages"
+     },
+     {
+      "t": "p",
+      "text": "Explore customizable 1 bedroom furnishing packages in Dubai, Abu Dhabi & UAE. Smart interior solutions designed for comfort, style & modern homes."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%201%20Bedroom%20Packages%20(Signature%20Packages)."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "https://www.asgharfurniture.ae/furniture-packages/room/1-bedroom/?tier=signature"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/2-bedroom/The-Heritage-2-Bedroom-Package/The-Heritage-2-Bedroom-Package-Room01-Main03.webp",
+      "alt": "2 Bedroom Packages",
+      "local": "assets/img/pages2/signature-The-Heritage-2-Bedroom-Package-Room01-Main03.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "2 Bedroom Packages"
+     },
+     {
+      "t": "p",
+      "text": "Premium and customizable 2 bedroom furnishing packages in Dubai, Abu Dhabi & across the UAE. Stylish, tailored interiors with expert hassle-free setup."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%202%20Bedroom%20Packages%20(Signature%20Packages)."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "https://www.asgharfurniture.ae/furniture-packages/room/2-bedroom/?tier=signature"
+     }
+    ]
+   }
+  ],
+  "form": null,
+  "blocks": [],
+  "banner": ""
+ },
+ {
+  "path": "furniture-packages/luxury",
+  "name": "Luxury Packages",
+  "title": "Luxury Furniture Packages UAE | Studio, 1 & 2 Bedroom",
+  "meta_description": "Designed for refined living, these luxury furniture packages suit studio, 1 bedroom, and 2 bedroom homes in Dubai with premium materials and elegant detailing.",
+  "hero": {
+   "local": "",
+   "alt": "",
+   "w": 0,
+   "h": 0
+  },
+  "sections": [
+   {
+    "cls": "rooms",
+    "blocks": [
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/studio/The-Aura-Studio-Package/The-Aura–Studio-Package-Main-n.webp",
+      "alt": "Studio Packages",
+      "local": "assets/img/pages2/luxury-The-Aura-Studio-Package-Main-n.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Studio Packages"
+     },
+     {
+      "t": "p",
+      "text": "Luxury studio furnishing packages with elevated finishes, better comfort, and premium styling—crafted for modern UAE living."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%20Studio%20Packages%20(Luxury%20Packages)."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "https://www.asgharfurniture.ae/furniture-packages/room/studio/?tier=luxury"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/1-bedroom/Supreme-Luxe-1-Bedroom-Package/Supreme-Luxe-1-Bedroom-Package-main-2.webp",
+      "alt": "1 Bedroom Packages",
+      "local": "assets/img/pages2/luxury-Supreme-Luxe-1-Bedroom-Package-main-2.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "1 Bedroom Packages"
+     },
+     {
+      "t": "p",
+      "text": "Luxury 1 bedroom furnishing packages with upgraded furniture, refined details, and a complete move-in ready setup across the UAE."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%201%20Bedroom%20Packages%20(Luxury%20Packages)."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "https://www.asgharfurniture.ae/furniture-packages/room/1-bedroom/?tier=luxury"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/packages/2-bedroom/The-Luxe-Dominion–2-Bedroom-Package/The-Luxe-Dominion–2-Bedroom-Package-room1-living.webp",
+      "alt": "2 Bedroom Packages",
+      "local": "assets/img/pages2/luxury-The-Luxe-Dominion-2-Bedroom-Package-room1-living.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "2 Bedroom Packages"
+     },
+     {
+      "t": "p",
+      "text": "Luxury 2 bedroom furnishing packages with elevated finishes, spacious comfort, and premium styling—crafted for modern UAE living."
+     },
+     {
+      "t": "cta",
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%E2%80%99m%20interested%20in%202%20Bedroom%20Packages%20(Luxury%20Packages)."
+     },
+     {
+      "t": "cta",
+      "text": "Explore",
+      "href": "https://www.asgharfurniture.ae/furniture-packages/room/2-bedroom/?tier=luxury"
+     }
+    ]
+   }
+  ],
+  "form": null,
+  "blocks": [],
+  "banner": ""
+ },
+ {
+  "path": "furniture-packages/premium",
+  "name": "Premium Packages",
+  "title": "Buy Premium Furniture Packages Online UAE | Asghar Furniture",
+  "meta_description": "Buy premium furniture packages in UAE for studio, 1 bedroom, and 2 bedroom homes, featuring upgraded materials, comfort-focused designs, and reliable quality.",
+  "hero": {
+   "local": "",
+   "alt": "",
+   "w": 0,
+   "h": 0
+  },
+  "sections": [
+   {
+    "cls": "intro",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "This collection is currently under design and will be launched soon."
+     },
+     {
+      "t": "cta",
+      "text": "Back",
+      "href": "/furniture-packages/"
+     }
+    ]
+   }
+  ],
+  "form": null,
+  "blocks": [],
+  "banner": ""
+ },
+ {
+  "path": "asghar-rewards",
+  "name": "Asghar Rewards",
+  "title": "Asghar Rewards | Earn Points on Every Purchase | Asghar Furniture",
+  "meta_description": "Join Asghar Rewards and get 1,000 welcome points. Earn 1 point per AED 1 spent and redeemed across online and in-store purchases in the UAE.",
+  "hero": {
+   "local": "",
+   "alt": "",
+   "w": 0,
+   "h": 0
+  },
+  "sections": [
+   {
+    "cls": "intro",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Welcome to Asghar Furniture Rewards."
+     },
+     {
+      "t": "h2",
+      "text": "Join, Earn & Redeem"
+     },
+     {
+      "t": "p",
+      "text": "Enjoy 1,000 welcome points when you join, then earn 1 point for every AED 1 you spend across online and in-store purchases."
+     },
+     {
+      "t": "p",
+      "text": "Redeem your points seamlessly, wherever you shop."
+     }
+    ]
+   },
+   {
+    "cls": "services",
+    "blocks": [
+     {
+      "t": "h3",
+      "text": "Earn everywhere"
+     },
+     {
+      "t": "p",
+      "text": "Earn on online & in-store orders One wallet across both channels"
+     },
+     {
+      "t": "h3",
+      "text": "Redeem anywhere"
+     },
+     {
+      "t": "p",
+      "text": "Use points online & in-store Flexible across both channels"
+     },
+     {
+      "t": "h3",
+      "text": "Verified wallet"
+     },
+     {
+      "t": "p",
+      "text": "Secured with email & phone verification Keeps points safe"
+     }
+    ]
+   }
+  ],
+  "form": null,
+  "blocks": [],
+  "banner": ""
+ },
+ {
+  "path": "awards",
+  "name": "Asghar Furniture Awards & Certifications",
+  "title": "Awards and Certifications - Asghar Furniture",
+  "meta_description": "View the recognitions and certifications that highlight Asghar Furniture’s trusted reputation for delivering high-quality furniture in the UAE.",
+  "hero": {
+   "local": "assets/img/pages2/awards-awards-banner-d.webp",
+   "alt": "Awards & Certifications banner",
+   "w": 1200,
+   "h": 311
+  },
+  "sections": [
+   {
+    "cls": "intro",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "Our Milestones"
+     },
+     {
+      "t": "p",
+      "text": "Our journey has been marked by dedication, innovation, and excellence. Over the years, we have been honored with numerous awards and recognitions that reflect our commitment to quality and our passion for delivering outstanding results."
+     }
+    ]
+   },
+   {
+    "cls": "awards-list",
+    "blocks": [
+     {
+      "t": "h3",
+      "text": "Arabian Best Of Best Awards"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/awards/award-2022.webp",
+      "alt": "Best Home Furniture Retailer 2022 certificate",
+      "local": "assets/img/pages2/awards-award-2022.webp",
+      "w": 621,
+      "h": 512
+     },
+     {
+      "t": "p",
+      "text": "Awarded “Best Home Furniture Retailer 2022” by UAE Business Awards for excellence and commitment to quality."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/awards/cert1.webp",
+      "alt": "Best Furniture Manufacturer 2024 certificate",
+      "local": "assets/img/pages2/awards-cert1.webp",
+      "w": 621,
+      "h": 512
+     },
+     {
+      "t": "p",
+      "text": "Awarded “Best Furniture Manufacturer 2024” by Arabian Best of Best Awards for excellence and commitment to quality."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/awards/certbadge.webp",
+      "alt": "Winner badge 2024",
+      "local": "assets/img/pages2/awards-certbadge.webp",
+      "w": 621,
+      "h": 512
+     },
+     {
+      "t": "p",
+      "text": "Recognized for outstanding performance and customer satisfaction across the UAE market."
+     }
+    ]
+   },
+   {
+    "cls": "awards-list",
+    "blocks": [
+     {
+      "t": "h3",
+      "text": "Certificates"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/awards/iso_qms.webp",
+      "alt": "ISO 9001:2015",
+      "local": "assets/img/pages2/awards-iso_qms.webp",
+      "w": 399,
+      "h": 512
+     },
+     {
+      "t": "p",
+      "text": "Our ISO 9001:2015 certification guarantees our dedication to exceptional products and services."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/awards/iso-ems.webp",
+      "alt": "ISO 14001:2015",
+      "local": "assets/img/pages2/awards-iso-ems.webp",
+      "w": 399,
+      "h": 512
+     },
+     {
+      "t": "p",
+      "text": "Demonstrates our commitment to sustainable practices and environmental stewardship."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/awards/iso-ohsms.webp",
+      "alt": "ISO 45001:2018",
+      "local": "assets/img/pages2/awards-iso-ohsms.webp",
+      "w": 399,
+      "h": 512
+     },
+     {
+      "t": "p",
+      "text": "Ensures safe, healthy workplaces for our team and partners across all operations."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/awards/isogmp.webp",
+      "alt": "GMP",
+      "local": "assets/img/pages2/awards-isogmp.webp",
+      "w": 399,
+      "h": 512
+     },
+     {
+      "t": "p",
+      "text": "Confirms strict adherence to process controls and quality assurance standards."
+     }
+    ]
+   }
+  ],
+  "form": null,
+  "blocks": [],
+  "banner": ""
+ },
+ {
+  "path": "b2b-services",
+  "name": "Bespoke Furniture Manufacturing & B2B Solutions",
+  "title": "B2B Furniture Manufacturing & Fit-Out | Asghar Furniture",
+  "meta_description": "Asghar Furniture provides end-to-end B2B furniture manufacturing and fit-out services for commercial and hospitality projects across the UAE.",
+  "hero": {
+   "local": "assets/img/pages2/b2b-banner.webp",
+   "alt": "B2B Banner",
+   "w": 1200,
+   "h": 311
+  },
+  "sections": [
+   {
+    "cls": "intro",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "The Atelier for Industry"
+     },
+     {
+      "t": "h1",
+      "text": "Bespoke Furniture Manufacturing & B2B Solutions"
+     }
+    ]
+   },
+   {
+    "cls": "services",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "What we offer"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/A.webp",
+      "alt": "Residential",
+      "local": "assets/img/pages2/b2b-A.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/Residential.svg",
+      "alt": "",
+      "local": "assets/img/pages2/b2b-Residential.svg",
+      "w": 96,
+      "h": 96
+     },
+     {
+      "t": "h3",
+      "text": "Residential"
+     },
+     {
+      "t": "p",
+      "text": "Apartments, Villas & Developments"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/B.webp",
+      "alt": "Hospitality",
+      "local": "assets/img/pages2/b2b-B.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/Hospitality.svg",
+      "alt": "",
+      "local": "assets/img/pages2/b2b-Hospitality.svg",
+      "w": 96,
+      "h": 96
+     },
+     {
+      "t": "h3",
+      "text": "Hospitality"
+     },
+     {
+      "t": "p",
+      "text": "Hotels, Resorts & Serviced Stays"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/C.webp",
+      "alt": "Commercial",
+      "local": "assets/img/pages2/b2b-C.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/Commercial.svg",
+      "alt": "",
+      "local": "assets/img/pages2/b2b-Commercial.svg",
+      "w": 96,
+      "h": 96
+     },
+     {
+      "t": "h3",
+      "text": "Commercial"
+     },
+     {
+      "t": "p",
+      "text": "Public Sector & Institutional Offices"
+     }
+    ]
+   },
+   {
+    "cls": "video-sec",
+    "blocks": [
+     {
+      "t": "video",
+      "src": "https://www.youtube-nocookie.com/embed/k8_oE3xZ1to"
+     }
+    ]
+   },
+   {
+    "cls": "matter",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "Our Manufacturing Advantage"
+     },
+     {
+      "t": "li",
+      "text": "01 Maker's Accountability We manufacture furniture in-house, giving full control over quality, timelines, and performance for each project."
+     },
+     {
+      "t": "li",
+      "text": "02 The Bespoke Advantage With our own factory, we customize dimensions, materials, fabrics, and finishes to match your project needs."
+     },
+     {
+      "t": "li",
+      "text": "03 Enduring Quality Our senior craftsmen use proven techniques to ensure strength, consistency, and long-lasting durability."
+     },
+     {
+      "t": "li",
+      "text": "04 Spaces with Meaning From single pieces to large projects, we follow the same standards set in 1977 for precise joints and finishes."
+     },
+     {
+      "t": "li",
+      "text": "05 Installation & Setup Our team manages on site assembly and placement, reducing delays and keeping projects running efficiently up."
+     },
+     {
+      "t": "li",
+      "text": "06 Move In With Ease Factory-direct delivery and quality checks ensure furniture arrives ready, speeding handovers cleaner sites."
+     }
+    ]
+   },
+   {
+    "cls": "services",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "Trusted Across Projects"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/D.webp",
+      "alt": "The Heritage Header",
+      "local": "assets/img/pages2/b2b-D.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "The Heritage Header"
+     },
+     {
+      "t": "p",
+      "text": "Since 1977, we’ve delivered contract furniture for residential, hospitality, and commercial interiors across the UAE, backed by local showrooms and fully integrated manufacturing."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/E.webp",
+      "alt": "The Maker's Edge",
+      "local": "assets/img/pages2/b2b-E.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "The Maker's Edge"
+     },
+     {
+      "t": "p",
+      "text": "From framework to final finish, we control full production cycles to ensure stable costs, reliable timelines, scalable capacity, and consistent quality at every stage verified"
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/F.webp",
+      "alt": "The Tiered Product Philosophy",
+      "local": "assets/img/pages2/b2b-F.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "The Tiered Product Philosophy"
+     },
+     {
+      "t": "p",
+      "text": "Choose from signature, luxury, or premium furniture tiers, each built for performance, visual consistency, and large-scale supply without compromising design or material quality."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/b2b/G.webp",
+      "alt": "From Workshop to Showroom",
+      "local": "assets/img/pages2/b2b-G.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "From Workshop to Showroom"
+     },
+     {
+      "t": "p",
+      "text": "Review designs and materials in our showrooms, approve finishes, then receive factory-direct delivery with professional assembly, inspection, and smooth on-site installation."
+     }
+    ]
+   }
+  ],
+  "form": null,
+  "blocks": [],
+  "banner": ""
+ },
+ {
+  "path": "custom-furniture",
+  "name": "Create Custom Furniture Made For Your Space",
+  "title": "Custom Furniture UAE | Asghar Furniture",
+  "meta_description": "Request custom furniture in UAE with Asghar Furniture. Customize size, design, material, fabric, finish, dimensions and more.",
+  "hero": {
+   "local": "assets/img/pages2/custom-banner-main.webp",
+   "alt": "Custom Furniture UAE",
+   "w": 1200,
+   "h": 505
+  },
+  "sections": [
+   {
+    "cls": "intro",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Custom furniture estimate"
+     },
+     {
+      "t": "h1",
+      "text": "Create Custom Furniture Made For Your Space"
+     },
+     {
+      "t": "p",
+      "text": "Tell us what you want to customize and our team will help you with size, design, material, fabric, finish, layout and dimensions."
+     },
+     {
+      "t": "p",
+      "text": "Custom size, fabric, finish and layout options Suitable for apartments, villas, offices and majlis spaces Designed around your space, comfort and budget"
+     },
+     {
+      "t": "p",
+      "text": "AF Asghar Furniture Custom Team Design & customization support"
+     },
+     {
+      "t": "p",
+      "text": "“Share your idea, reference image or room requirement. Our team will guide you with the right customization options.”"
+     }
+    ]
+   },
+   {
+    "cls": "form",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "Request Your Custom Furniture Consultation"
+     },
+     {
+      "t": "p",
+      "text": "Start with your basic details so our team can contact you."
+     },
+     {
+      "t": "form",
+      "fields": [
+       {
+        "tag": "input",
+        "type": "text",
+        "name": "",
+        "placeholder": "Enter your full name"
+       },
+       {
+        "tag": "input",
+        "type": "text",
+        "name": "",
+        "placeholder": "+971..."
+       },
+       {
+        "tag": "input",
+        "type": "email",
+        "name": "",
+        "placeholder": "you@email.com"
+       },
+       {
+        "tag": "select",
+        "type": "text",
+        "name": "",
+        "placeholder": "Select location"
+       }
+      ],
+      "submit": "Submit"
+     },
+     {
+      "t": "p",
+      "text": "No obligation • Our team will contact you shortly"
+     }
+    ]
+   },
+   {
+    "cls": "services",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "Everything you need to customize"
+     },
+     {
+      "t": "p",
+      "text": "From dimensions to finishing details, choose the exact elements that make your furniture fit your space, comfort and style."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/custom-furniture/s&d.webp",
+      "alt": "Size & Dimensions",
+      "local": "assets/img/pages2/custom-s-d.webp",
+      "w": 900,
+      "h": 720
+     },
+     {
+      "t": "h3",
+      "text": "Size & Dimensions"
+     },
+     {
+      "t": "p",
+      "text": "Adjust width, depth, height and proportions to fit your space."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/custom-furniture/Fabric.webp",
+      "alt": "Fabric & Upholstery",
+      "local": "assets/img/pages2/custom-Fabric.webp",
+      "w": 900,
+      "h": 720
+     },
+     {
+      "t": "h3",
+      "text": "Fabric & Upholstery"
+     },
+     {
+      "t": "p",
+      "text": "Choose fabrics, leather textures and upholstery options."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/custom-furniture/colors.webp",
+      "alt": "Colors & Finishes",
+      "local": "assets/img/pages2/custom-colors.webp",
+      "w": 900,
+      "h": 720
+     },
+     {
+      "t": "h3",
+      "text": "Colors & Finishes"
+     },
+     {
+      "t": "p",
+      "text": "Select wood tones, polish, paint, fabric colors and finishes."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/custom-furniture/Conigurations.webp",
+      "alt": "Layout & Configuration",
+      "local": "assets/img/pages2/custom-Conigurations.webp",
+      "w": 900,
+      "h": 720
+     },
+     {
+      "t": "h3",
+      "text": "Layout & Configuration"
+     },
+     {
+      "t": "p",
+      "text": "Customize L-shape, U-shape, modules, storage and layouts."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/custom-furniture/Detailing.webp",
+      "alt": "Design Details",
+      "local": "assets/img/pages2/custom-Detailing.webp",
+      "w": 900,
+      "h": 720
+     },
+     {
+      "t": "h3",
+      "text": "Design Details"
+     },
+     {
+      "t": "p",
+      "text": "Add tufting, stitching, piping, trims, legs and premium touches."
+     }
+    ]
+   },
+   {
+    "cls": "video-sec",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "See How Customization Brings Furniture To Life"
+     },
+     {
+      "t": "p",
+      "text": "Explore how custom furniture can be shaped around your space, style, fabric choice and design preference."
+     },
+     {
+      "t": "video",
+      "src": "https://www.youtube-nocookie.com/embed/mM1GHwJehM4"
+     }
+    ]
+   },
+   {
+    "cls": "split",
+    "blocks": [
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/INTERIOR-SERVICE.webp",
+      "alt": "Custom furniture consultation",
+      "local": "assets/img/pages2/custom-INTERIOR-SERVICE.webp",
+      "w": 900,
+      "h": 600
+     },
+     {
+      "t": "p",
+      "text": "Custom furniture support"
+     },
+     {
+      "t": "h2",
+      "text": "Built around your space, not standard sizes"
+     },
+     {
+      "t": "p",
+      "text": "Standard furniture does not always fit your room, lifestyle or design preference. With custom furniture, you can adjust the size, layout, comfort, fabric and finish to match your exact requirement."
+     },
+     {
+      "t": "p",
+      "text": "100+ Fabric & finish options UAE Delivery support Made For your space Custom Size & layout"
+     }
+    ]
+   },
+   {
+    "cls": "intro",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Simple 4-step process"
+     },
+     {
+      "t": "h2",
+      "text": "From idea to furniture in a clear process"
+     },
+     {
+      "t": "p",
+      "text": "No confusion. No unnecessary steps. Just a clear customization path."
+     },
+     {
+      "t": "p",
+      "text": "01"
+     }
+    ]
+   },
+   {
+    "cls": "services",
+    "blocks": [
+     {
+      "t": "h3",
+      "text": "Submit Your Request"
+     },
+     {
+      "t": "p",
+      "text": "01 Fill the form with your furniture idea, location and budget."
+     },
+     {
+      "t": "h3",
+      "text": "Design Discussion"
+     },
+     {
+      "t": "p",
+      "text": "02 Our team reviews your requirement and guides you on materials, dimensions and finish."
+     },
+     {
+      "t": "h3",
+      "text": "Customization Plan"
+     },
+     {
+      "t": "p",
+      "text": "03 We align the design, size, fabric, layout and estimated pricing before production."
+     },
+     {
+      "t": "h3",
+      "text": "Production & Delivery"
+     },
+     {
+      "t": "p",
+      "text": "04 Once confirmed, your custom furniture is prepared and delivered with setup support."
+     }
+    ]
+   },
+   {
+    "cls": "support",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "We provide end-to-end customization support"
+     },
+     {
+      "t": "p",
+      "text": "Choose what you need and our team will guide you with the right options."
+     },
+     {
+      "t": "li",
+      "text": "Custom sofas and sectional sofas"
+     },
+     {
+      "t": "li",
+      "text": "Custom beds and headboards"
+     },
+     {
+      "t": "li",
+      "text": "Wardrobes and storage furniture"
+     },
+     {
+      "t": "li",
+      "text": "Dining tables and chairs"
+     },
+     {
+      "t": "li",
+      "text": "TV units and wall panels"
+     },
+     {
+      "t": "li",
+      "text": "Majlis and lounge seating"
+     },
+     {
+      "t": "li",
+      "text": "Office and commercial furniture"
+     },
+     {
+      "t": "li",
+      "text": "Villa and apartment furnishing"
+     }
+    ]
+   },
+   {
+    "cls": "cta-sec",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "Ready to customize furniture for your home?"
+     },
+     {
+      "t": "cta",
+      "text": "Fill The Customization Form",
+      "href": "#enquiry-form"
+     }
+    ]
+   },
+   {
+    "cls": "faq",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "FAQ"
+     },
+     {
+      "t": "h2",
+      "text": "Frequently Asked Questions"
+     },
+     {
+      "t": "details",
+      "q": "Can I customize furniture size?",
+      "a": "Yes. You can customize width, depth, height, layout and overall dimensions based on your space."
+     },
+     {
+      "t": "cta",
+      "text": "Can I choose fabric, leather and color? +",
+      "href": ""
+     },
+     {
+      "t": "cta",
+      "text": "Can you make furniture from a reference image? +",
+      "href": ""
+     },
+     {
+      "t": "cta",
+      "text": "Do you deliver and install across UAE? +",
+      "href": ""
+     }
+    ]
+   }
+  ],
+  "form": {
+   "fields": [
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "",
+     "placeholder": "Enter your full name"
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "",
+     "placeholder": "+971..."
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "",
+     "placeholder": "you@email.com"
+    },
+    {
+     "tag": "select",
+     "type": "text",
+     "name": "",
+     "placeholder": "Select location"
+    }
+   ],
+   "submit": "Submit"
+  },
+  "blocks": [],
+  "banner": ""
+ },
+ {
+  "path": "free-interior-services",
+  "name": "Interior Design Consultation Services",
+  "title": "Free Interior Design Consultation UAE | Asghar Furniture",
+  "meta_description": "Book a free interior design consultation with Asghar Furniture for expert guidance on furniture, layouts, and finishes across Dubai and the UAE.",
+  "hero": {
+   "local": "assets/img/pages2/custom-banner-main.webp",
+   "alt": "Free Interior Design Services",
+   "w": 1200,
+   "h": 505
+  },
+  "sections": [
+   {
+    "cls": "intro",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Expert Design Guidance"
+     },
+     {
+      "t": "h1",
+      "text": "Interior Design Consultation Services"
+     },
+     {
+      "t": "p",
+      "text": "Get expert interior design guidance to help you plan furniture, layout, and styling; available in Dubai, Abu Dhabi, and across the UAE."
+     },
+     {
+      "t": "p",
+      "text": "Dedicated one-on-one consultation with an interior design specialist Space-aware planning tailored to your room size, layout, and lifestyle Furniture, layout, and styling recommendations aligned with your budget Optional support for delivery, placement, and final setup"
+     },
+     {
+      "t": "p",
+      "text": "Available across all Emirates • Trusted furniture & interior experts"
+     }
+    ]
+   },
+   {
+    "cls": "form",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "BOOK A FREE APPOINTMENT We’ll contact you shortly."
+     },
+     {
+      "t": "form",
+      "fields": [
+       {
+        "tag": "input",
+        "type": "text",
+        "name": "",
+        "placeholder": "Your full name"
+       },
+       {
+        "tag": "input",
+        "type": "text",
+        "name": "",
+        "placeholder": "+971..."
+       },
+       {
+        "tag": "input",
+        "type": "email",
+        "name": "",
+        "placeholder": "you@email.com"
+       },
+       {
+        "tag": "select",
+        "type": "text",
+        "name": "",
+        "placeholder": "Select Emirate"
+       },
+       {
+        "tag": "textarea",
+        "type": "text",
+        "name": "",
+        "placeholder": "Tell us about your space and what you need..."
+       }
+      ],
+      "submit": "Submit"
+     }
+    ]
+   },
+   {
+    "cls": "services",
+    "blocks": [
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/icon1.svg",
+      "alt": "Free Design Consultation",
+      "local": "assets/img/pages2/free-interior-icon1.svg",
+      "w": 96,
+      "h": 96
+     },
+     {
+      "t": "h3",
+      "text": "Free Design Consultation"
+     },
+     {
+      "t": "p",
+      "text": "Get professional interior advice tailored to your space and lifestyle, and furnishing needs."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/icon4.svg",
+      "alt": "UAE-Wide Coverage",
+      "local": "assets/img/pages2/free-interior-icon4.svg",
+      "w": 96,
+      "h": 96
+     },
+     {
+      "t": "h3",
+      "text": "UAE-Wide Coverage"
+     },
+     {
+      "t": "p",
+      "text": "Interior design consultation available in Dubai, Abu Dhabi & across all Emirates."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/support.svg",
+      "alt": "End-to-End Support",
+      "local": "assets/img/pages2/free-interior-support.svg",
+      "w": 96,
+      "h": 96
+     },
+     {
+      "t": "h3",
+      "text": "End-to-End Support"
+     },
+     {
+      "t": "p",
+      "text": "From initial planning to final placement, we support you at every stage - only if you need it."
+     }
+    ]
+   },
+   {
+    "cls": "split",
+    "blocks": [
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/INTERIOR-SERVICE.webp",
+      "alt": "Design planning",
+      "local": "assets/img/pages2/custom-INTERIOR-SERVICE.webp",
+      "w": 900,
+      "h": 600
+     },
+     {
+      "t": "h2",
+      "text": "Your Interior Plan, Simplified"
+     },
+     {
+      "t": "p",
+      "text": "Instead of endless browsing and guesswork, receive focused interior recommendations that suit your space, taste, and everyday living requirements."
+     },
+     {
+      "t": "p",
+      "text": "Practical layout ideas to improve flow and functionality Furniture suggestions selected for scale, comfort, and style Guidance on finishes, colors, and materials that work together Optional assistance to execute the plan with professional setup"
+     }
+    ]
+   },
+   {
+    "cls": "services",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "Interior styles made easy"
+     },
+     {
+      "t": "p",
+      "text": "Explore design directions that match your layout, style, and daily needs."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/style-modern.webp",
+      "alt": "Modern Minimal",
+      "local": "assets/img/pages2/free-interior-style-modern.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Modern Minimal"
+     },
+     {
+      "t": "p",
+      "text": "Clean forms, open layouts, and efficient use of space."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/style-warm.webp",
+      "alt": "Warm Contemporary",
+      "local": "assets/img/pages2/free-interior-style-warm.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Soft Modern"
+     },
+     {
+      "t": "p",
+      "text": "Soft tones, layered textures, and welcoming interiors."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/style-luxury.webp",
+      "alt": "Luxury Neutral",
+      "local": "assets/img/pages2/free-interior-style-luxury.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Luxury Neutral"
+     },
+     {
+      "t": "p",
+      "text": "Refined finishes with a calm, upscale aesthetic."
+     },
+     {
+      "t": "img",
+      "src": "https://www.asgharfurniture.ae/media/interior/style-majlis.webp",
+      "alt": "Majlis Styling",
+      "local": "assets/img/pages2/free-interior-style-majlis.webp",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "t": "h3",
+      "text": "Majlis Styling"
+     },
+     {
+      "t": "p",
+      "text": "Carefully designed seating layouts suited to contemporary interiors."
+     }
+    ]
+   },
+   {
+    "cls": "approach",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "Our design approach"
+     },
+     {
+      "t": "p",
+      "text": "A streamlined process designed for clarity, efficiency, and convenience."
+     },
+     {
+      "t": "li",
+      "text": "01 Consultation Discuss your space needs preferences and goals"
+     },
+     {
+      "t": "li",
+      "text": "02 Space Planning Define layout ideas and overall interior direction."
+     },
+     {
+      "t": "li",
+      "text": "03 Furniture Selection Define layout ideas and overall interior direction."
+     },
+     {
+      "t": "li",
+      "text": "04 Delivery & Placement Optional support for delivery and on-site setup."
+     }
+    ]
+   },
+   {
+    "cls": "faq",
+    "blocks": [
+     {
+      "t": "h2",
+      "text": "FAQs"
+     },
+     {
+      "t": "p",
+      "text": "Helpful information before getting started."
+     },
+     {
+      "t": "details",
+      "q": "Is there any cost for the design consultation?",
+      "a": "No. The consultation is provided free to help you plan your interior confidently."
+     },
+     {
+      "t": "cta",
+      "text": "Is the service available across the UAE? +",
+      "href": ""
+     },
+     {
+      "t": "cta",
+      "text": "When will your team contact me? +",
+      "href": ""
+     },
+     {
+      "t": "cta",
+      "text": "Do you offer full furnishing services? +",
+      "href": ""
+     }
+    ]
+   },
+   {
+    "cls": "cta-sec",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Start planning your interior Share your details and our team will guide you further."
+     },
+     {
+      "t": "cta",
+      "text": "Book Free Appointment",
+      "href": ""
+     }
+    ]
+   }
+  ],
+  "form": {
+   "fields": [
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "",
+     "placeholder": "Your full name"
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "",
+     "placeholder": "+971..."
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "",
+     "placeholder": "you@email.com"
+    },
+    {
+     "tag": "select",
+     "type": "text",
+     "name": "",
+     "placeholder": "Select Emirate"
+    },
+    {
+     "tag": "textarea",
+     "type": "text",
+     "name": "",
+     "placeholder": "Tell us about your space and what you need..."
+    }
+   ],
+   "submit": "Submit"
+  },
+  "blocks": [],
+  "banner": ""
  }
 ]
