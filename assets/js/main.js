@@ -152,3 +152,256 @@
     });
   });
 })();
+
+/* ---------- Product pages: gallery, tabs, cart, sticky bar, recently viewed ---------- */
+(function () {
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtMoney(n) {
+    return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function closestEl(el, sel) { return el && el.closest ? el.closest(sel) : null; }
+
+  /* ----- Cart (localStorage) ----- */
+  var CART_KEY = "af_cart_v1";
+  function loadCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
+  function saveCart(c) { try { localStorage.setItem(CART_KEY, JSON.stringify(c)); } catch (e) {} }
+  function updateBadge() {
+    var b = document.getElementById("cartCount"); if (!b) return;
+    var n = loadCart().reduce(function (s, i) { return s + (+i.qty || 0); }, 0);
+    b.textContent = n; b.hidden = n === 0;
+  }
+  function addToCart(item) {
+    var cart = loadCart(), found = null;
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].slug === item.slug && cart[i].option === item.option) { found = cart[i]; break; }
+    }
+    if (found) found.qty = Math.min(99, found.qty + item.qty); else cart.push(item);
+    saveCart(cart); updateBadge();
+  }
+  document.addEventListener("click", function (e) {
+    var btn = closestEl(e.target, "[data-add-to-cart]"); if (!btn) return;
+    e.preventDefault();
+    var scope = closestEl(btn, ".pd-page") || document;
+    var qtyEl = scope.querySelector("#pdQty");
+    var optEl = scope.querySelector("#pdOption");
+    var qty = qtyEl ? Math.max(1, Math.min(10, parseInt(qtyEl.value || "1", 10) || 1)) : 1;
+    addToCart({
+      slug: btn.getAttribute("data-slug"), name: btn.getAttribute("data-name"),
+      price: parseFloat(btn.getAttribute("data-price")) || 0,
+      image: btn.getAttribute("data-image"), qty: qty,
+      option: optEl ? optEl.value : ""
+    });
+    var old = btn.textContent;
+    btn.textContent = "Added to Cart ✓"; btn.classList.add("added");
+    setTimeout(function () { btn.textContent = old; btn.classList.remove("added"); }, 1600);
+  });
+  updateBadge();
+
+  /* ----- Cart page ----- */
+  function renderCart() {
+    var wrap = document.getElementById("cartItems"); if (!wrap) return;
+    var cart = loadCart();
+    var empty = document.getElementById("cartEmpty"), summary = document.getElementById("cartSummary");
+    if (!cart.length) { wrap.innerHTML = ""; if (empty) empty.hidden = false; if (summary) summary.hidden = true; return; }
+    if (empty) empty.hidden = true; if (summary) summary.hidden = false;
+    var html = "", total = 0;
+    cart.forEach(function (it, idx) {
+      total += it.price * it.qty;
+      html += '<div class="cart-row" data-idx="' + idx + '">'
+        + '<img src="../' + escHtml(it.image) + '" alt="" width="72" height="72">'
+        + '<div class="cart-row-info"><strong>' + escHtml(it.name) + '</strong>'
+        + (it.option ? '<span>' + escHtml(it.option) + '</span>' : '')
+        + '<span class="cart-row-price">AED ' + fmtMoney(it.price) + "</span></div>"
+        + '<div class="cart-qty"><button type="button" data-cartdec aria-label="Decrease quantity">−</button><span>' + it.qty + '</span><button type="button" data-cartinc aria-label="Increase quantity">+</button></div>'
+        + '<div class="cart-row-total">AED ' + fmtMoney(it.price * it.qty) + '</div>'
+        + '<button type="button" class="cart-remove" data-cartremove>Remove</button></div>';
+    });
+    wrap.innerHTML = html;
+    var sub = document.getElementById("cartSubtotal");
+    if (sub) sub.textContent = "AED " + fmtMoney(total);
+    var wa = document.getElementById("cartWhatsApp");
+    if (wa) {
+      var lines = cart.map(function (it) {
+        return "• " + it.name + (it.option ? " (" + it.option + ")" : "") + " × " + it.qty + " — AED " + fmtMoney(it.price * it.qty);
+      });
+      wa.href = "https://wa.me/971800274427?text=" + encodeURIComponent("Hi Asghar Furniture, I would like to order:\n" + lines.join("\n") + "\nTotal: AED " + fmtMoney(total));
+    }
+  }
+  if (document.getElementById("cartItems")) renderCart();
+  document.addEventListener("click", function (e) {
+    var inc = closestEl(e.target, "[data-cartinc]"), dec = closestEl(e.target, "[data-cartdec]"), rem = closestEl(e.target, "[data-cartremove]");
+    if (!inc && !dec && !rem) return;
+    var row = closestEl(e.target, ".cart-row"); if (!row) return;
+    var idx = +row.getAttribute("data-idx"), cart = loadCart();
+    if (!cart[idx]) return;
+    if (inc) cart[idx].qty = Math.min(99, cart[idx].qty + 1);
+    if (dec) cart[idx].qty -= 1;
+    if (rem || cart[idx].qty <= 0) cart.splice(idx, 1);
+    saveCart(cart); updateBadge(); renderCart();
+  });
+  var clearBtn = document.getElementById("cartClear");
+  if (clearBtn) clearBtn.addEventListener("click", function () { saveCart([]); updateBadge(); renderCart(); });
+
+  /* ----- Product gallery + lightbox ----- */
+  var stage = document.getElementById("pdStage");
+  if (stage) {
+    var mainImg = document.getElementById("pdMainImg");
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll(".pd-thumb"));
+    var lb = document.getElementById("pdLightbox");
+    var lbImg = lb ? lb.querySelector("img") : null;
+    var lbCount = lb ? lb.querySelector(".pd-lb-count") : null;
+    var slides = thumbs.length ? thumbs.map(function (t) { return t.getAttribute("data-full"); }) : [mainImg.getAttribute("src")];
+    var cur = 0;
+    function show(i) {
+      cur = ((i % slides.length) + slides.length) % slides.length;
+      var src = slides[cur];
+      if (lbImg) lbImg.src = src;
+      if (mainImg.getAttribute("src") !== src) mainImg.src = src;
+      thumbs.forEach(function (t, j) {
+        t.classList.toggle("active", j === cur);
+        if (j === cur) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+      });
+      if (lbCount) lbCount.textContent = (cur + 1) + " / " + slides.length;
+    }
+    thumbs.forEach(function (t, j) { t.addEventListener("click", function () { show(j); }); });
+    var prevB = stage.querySelector(".pd-prev"), nextB = stage.querySelector(".pd-next");
+    if (prevB) prevB.addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
+    if (nextB) nextB.addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
+    stage.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(cur - 1);
+      if (e.key === "ArrowRight") show(cur + 1);
+      if (e.key === "Enter" && e.target === stage) openLb();
+    });
+    function openLb() {
+      if (!lb) return;
+      lb.hidden = false; document.body.style.overflow = "hidden"; show(cur);
+      var c = lb.querySelector(".pd-lb-close"); if (c) c.focus();
+    }
+    function closeLb() {
+      if (!lb) return;
+      lb.hidden = true; document.body.style.overflow = ""; stage.focus();
+    }
+    if (mainImg) mainImg.addEventListener("click", openLb);
+    var exp = stage.querySelector(".pd-expand");
+    if (exp) exp.addEventListener("click", function (e) { e.stopPropagation(); openLb(); });
+    if (lb) {
+      lb.querySelector(".pd-lb-close").addEventListener("click", closeLb);
+      lb.querySelector(".pd-lb-prev").addEventListener("click", function () { show(cur - 1); });
+      lb.querySelector(".pd-lb-next").addEventListener("click", function () { show(cur + 1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", function (e) {
+        if (lb.hidden) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft") show(cur - 1);
+        if (e.key === "ArrowRight") show(cur + 1);
+      });
+    }
+    slides.forEach(function (s) { var im = new Image(); im.src = s; });
+    show(0);
+  }
+
+  /* ----- Tabs ----- */
+  var tabs = document.getElementById("pdTabs");
+  if (tabs) {
+    tabs.classList.add("pd-js");
+    var tabBtns = Array.prototype.slice.call(tabs.querySelectorAll('[role="tab"]'));
+    function activate(btn) {
+      tabBtns.forEach(function (b) {
+        var sel = b === btn;
+        b.classList.toggle("active", sel);
+        b.setAttribute("aria-selected", sel ? "true" : "false");
+        b.tabIndex = sel ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) { panel.classList.toggle("active", sel); panel.hidden = !sel; }
+      });
+    }
+    tabBtns.forEach(function (b, i) {
+      b.addEventListener("click", function () { activate(b); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          var n = tabBtns[(i + (e.key === "ArrowRight" ? 1 : -1) + tabBtns.length) % tabBtns.length];
+          activate(n); n.focus();
+        }
+      });
+    });
+    if (tabBtns.length) activate(tabBtns[0]);
+  }
+
+  /* ----- Quantity + WhatsApp message ----- */
+  var qInput = document.getElementById("pdQty");
+  var qMinus = document.getElementById("pdQtyMinus"), qPlus = document.getElementById("pdQtyPlus");
+  var optSel = document.getElementById("pdOption");
+  var waBtn = document.querySelector("[data-wa]");
+  function waUpdate() {
+    if (!waBtn) return;
+    var msg = waBtn.getAttribute("data-wa-base") || "";
+    if (optSel && optSel.value) msg += " Option: " + optSel.value + ".";
+    if (qInput) msg += " Quantity: " + (qInput.value || "1") + ".";
+    waBtn.href = "https://wa.me/971800274427?text=" + encodeURIComponent(msg);
+  }
+  if (qInput) {
+    if (qMinus) qMinus.addEventListener("click", function () { qInput.value = Math.max(1, (parseInt(qInput.value || "1", 10) || 1) - 1); waUpdate(); });
+    if (qPlus) qPlus.addEventListener("click", function () { qInput.value = Math.min(10, (parseInt(qInput.value || "1", 10) || 1) + 1); waUpdate(); });
+    qInput.addEventListener("change", function () {
+      var v = parseInt(qInput.value || "1", 10);
+      if (isNaN(v) || v < 1) v = 1; if (v > 10) v = 10;
+      qInput.value = v; waUpdate();
+    });
+  }
+  if (optSel) optSel.addEventListener("change", waUpdate);
+  waUpdate();
+
+  /* ----- Copy link ----- */
+  var copyBtn = document.querySelector("[data-copy-link]");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var url = location.href.split("#")[0], old = copyBtn.textContent;
+    function done() { copyBtn.textContent = "Link copied ✓"; setTimeout(function () { copyBtn.textContent = old; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () {});
+    } else {
+      var ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done();
+    }
+  });
+
+  /* ----- Sticky bar (desktop) ----- */
+  var buyBox = document.getElementById("pdBuyBox"), stickyBar = document.getElementById("pdStickyBar");
+  if (buyBox && stickyBar && "IntersectionObserver" in window) {
+    var ob = new IntersectionObserver(function (entries) {
+      entries.forEach(function (x) {
+        stickyBar.classList.toggle("show", !x.isIntersecting && x.boundingClientRect.top < 0);
+      });
+    }, { threshold: 0 });
+    ob.observe(buyBox);
+  }
+
+  /* ----- Recently viewed ----- */
+  var pageSec = document.querySelector(".pd-page");
+  if (pageSec) {
+    var RKEY = "af_recent_v1";
+    function loadR() { try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { return []; } }
+    var curItem = {
+      slug: pageSec.getAttribute("data-slug"), path: pageSec.getAttribute("data-path"),
+      name: pageSec.getAttribute("data-name"), image: pageSec.getAttribute("data-image"),
+      price: pageSec.getAttribute("data-price")
+    };
+    var previous = loadR().filter(function (x) { return x.slug !== curItem.slug; });
+    var grid = document.getElementById("recentGrid"), sec = document.getElementById("recentSection");
+    if (grid && sec && previous.length) {
+      var pre = sec.getAttribute("data-prefix") || "";
+      grid.innerHTML = previous.slice(0, 4).map(function (x) {
+        return '<article class="card"><a href="' + pre + escHtml(x.path) + '/"><img src="' + pre + escHtml(x.image) + '" alt="' + escHtml(x.name) + '" width="600" height="450" loading="lazy" decoding="async"></a>'
+          + '<h3><a href="' + pre + escHtml(x.path) + '/">' + escHtml(x.name) + "</a></h3>"
+          + '<p class="price"><span class="aed">AED</span> ' + fmtMoney(parseFloat(x.price) || 0) + "</p></article>";
+      }).join("");
+      sec.hidden = false;
+    }
+    var nextList = [curItem].concat(previous).slice(0, 8);
+    try { localStorage.setItem(RKEY, JSON.stringify(nextList)); } catch (e) {}
+  }
+})();

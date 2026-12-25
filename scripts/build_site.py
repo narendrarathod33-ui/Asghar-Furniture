@@ -12,7 +12,7 @@ Run step 3 again any time to regenerate from data/*.json (no network needed).
 Use --refresh to rebuild data/*.json from the /tmp snapshot files.
 """
 import html as htmllib
-import json, os, re, sys
+import json, os, re, sys, urllib.parse
 
 ROOT = "/home/user/asghar-furniture"
 BASE = "https://www.asgharfurniture.ae"
@@ -400,7 +400,7 @@ def header_html(prefix):
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </a>
         <a href="{prefix}cart/" aria-label="Cart">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartCount" hidden>0</span>
         </a>
       </div>
     </div>
@@ -614,6 +614,7 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
     ]
     return page_shell(cat["title"] or cat["name"], cat["meta_description"], path, prefix, main, ld=ld, og_image=og)
 
+
 def build_product(p, prod_by_path, cat_by_path, page_paths, products):
     path, prefix = p["path"], prefix_for(p["path"])
     segs = path.split("/")
@@ -627,78 +628,191 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
     trail.append((p["name"], None))
     prose, specs, rest_note = parse_description(p["description"])
     gallery = p.get("gallery_images_original") or []
+    main_local = p.get("image", "")
+    slides = [main_local] if main_local else []
+    for u in gallery[1:]:
+        loc = GALLERY_MAP.get(u)
+        if not loc and u == p.get("main_image_original"):
+            loc = main_local
+        if loc and loc not in slides:
+            slides.append(loc)
+    if not slides:
+        slides = gallery[:1]
+    multi = len(slides) > 1
     thumbs = ""
-    if len(gallery) > 1:
-        def _thumb(i, u):
-            local = GALLERY_MAP.get(u)
-            if not local and u == p.get("main_image_original"):
-                local = p.get("image", "")
-            src = f"{prefix}{local}" if local else u
-            return (f'<a href="{esc(src)}" target="_blank" rel="noopener" aria-label="View photo {i+2} enlarged">'
-                    f'<img src="{esc(src)}" alt="{esc(p["name"])} — photo {i+2}" loading="lazy" decoding="async" width="168" height="128"></a>')
-        th = "\n".join(_thumb(i, u) for i, u in enumerate(gallery[1:]))
-        thumbs = f'<div class="pd-thumbs">{th}</div>\n          <p class="thumb-note">{len(gallery)} photos available — click any photo to view it larger.</p>'
+    if multi:
+        parts = []
+        for i, s in enumerate(slides):
+            act = " active" if i == 0 else ""
+            cur = ' aria-current="true"' if i == 0 else ""
+            parts.append(f'<button type="button" class="pd-thumb{act}" data-full="{esc(prefix + s)}" aria-label="View photo {i+1}"{cur}><img src="{esc(prefix + s)}" alt="{esc(p["name"])} — photo {i+1}" loading="lazy" decoding="async" width="168" height="128"></button>')
+        thumbs = f'<div class="pd-thumbs">{chr(10).join(parts)}</div>'
+    try:
+        price_num = float(p.get("price"))
+    except Exception:
+        price_num = 0.0
+    try:
+        high_num = float(p.get("price_high"))
+    except Exception:
+        high_num = price_num
+    is_range = high_num > price_num
+    if is_range:
+        price_block = f'<p class="pd-price"><span class="from">From</span> <span class="aed">AED</span> {fmt_price(price_num)}</p>'
+    else:
+        price_block = f'<p class="pd-price">{price_html(p.get("price", ""), p.get("price_high", ""))}</p>'
+    install_html = ""
+    if price_num >= 600:
+        install_html = f'<p class="pd-install">or 12 interest-free payments of <strong>AED {fmt_price(round(price_num / 12))}</strong> — Shop now, pay later</p>'
     price_note = ""
     if p.get("offer_count") and int(p["offer_count"]) > 1:
         price_note = f'<p class="pd-price-note">{p["offer_count"]} size / option combinations — final price depends on the size you choose.</p>'
+    add_attrs = (f'data-add-to-cart data-slug="{esc(p["slug"])}" data-name="{esc(p["name"])}" '
+                 f'data-price="{price_num:g}" data-image="{esc(main_local)}"')
+    wa_base = f"Hi Asghar Furniture, I am interested in the {p['name']}"
+    if p.get("sku"):
+        wa_base += f" (SKU {p['sku']})"
+    wa_base += ". Please share price and customization details."
+    wa_href = "https://wa.me/971800274427?text=" + urllib.parse.quote(wa_base)
+    colors = []
+    for k, v in specs:
+        if str(k).strip().lower().startswith(("color", "colour")):
+            colors = [c.strip() for c in str(v).split(",") if c.strip()][:14]
+            break
+    option_html = ""
+    if colors:
+        opts = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in colors)
+        option_html = f'<div class="pd-option-wrap"><label>Color / Finish <select id="pdOption">{opts}</select></label></div>'
+    elif p.get("offer_count") and int(p["offer_count"]) > 1:
+        option_html = ('<div class="pd-option-wrap"><label>Size / Option <select id="pdOption">'
+                       '<option>Standard — as shown</option>'
+                       '<option>Custom size (made to order)</option>'
+                       '<option>Custom color or fabric (made to order)</option>'
+                       '</select></label></div>')
+    arrows = ""
+    if multi:
+        arrows = ('<button type="button" class="pd-nav pd-prev" aria-label="Previous photo">&#8249;</button>'
+                  '<button type="button" class="pd-nav pd-next" aria-label="Next photo">&#8250;</button>')
+    gallery_html = f"""<div class="pd-gallery">
+            <div class="pd-main pd-stage" id="pdStage" tabindex="0" role="region" aria-label="Product photos">
+              <img id="pdMainImg" src="{prefix}{esc(main_local)}" alt="{esc(p['name'])}" width="1000" height="750" fetchpriority="high">
+              <span class="pd-badge">Made to Order</span>
+              {arrows}
+              <button type="button" class="pd-expand" aria-label="View photo fullscreen"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+            {thumbs}
+          </div>"""
+    trust_items = [("truck.svg", "Free Delivery", "within 5–7 working days"),
+                   ("uae.svg", "Made in the UAE", "crafted to order"),
+                   ("time.svg", "Shop Now, Pay Later", "12 interest-free installments"),
+                   ("customer.svg", "500K+", "happy customers")]
+    trust_html = '<div class="pd-trust">' + "".join(
+        f'<div><img src="{prefix}assets/img/features/{icon}" alt="" width="34" height="34" loading="lazy"><span><strong>{t}</strong>{s}</span></div>'
+        for icon, t, s in trust_items) + "</div>"
+    share_url = f"{BASE}/{path}/"
+    share_text = urllib.parse.quote(f"{p['name']} — Asghar Furniture {share_url}")
+    share_html = (f'<div class="pd-share"><span>Share:</span>'
+                  f'<a href="https://wa.me/?text={share_text}" target="_blank" rel="noopener">WhatsApp</a>'
+                  f'<button type="button" data-copy-link>Copy link</button>'
+                  f'<a href="mailto:?subject={urllib.parse.quote(p["name"] + " | Asghar Furniture")}&body={share_text}">Email</a></div>')
+    desc_paras = [t.strip() for t in re.split(r"\n\s*\n", prose or "") if t.strip()]
+    desc_html = "".join(f"<p>{esc(t)}</p>" for t in desc_paras)
     specs_html = ""
     if specs:
         rows = "\n".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in specs)
-        specs_html = f'<h2 style="margin-top:36px">Specifications</h2>\n        <dl class="specs">{rows}</dl>'
+        specs_html = f'<dl class="specs">{rows}</dl>'
         if rest_note:
-            specs_html += f'\n        <p style="margin-top:14px">{esc(rest_note)}</p>'
+            specs_html += f'\n        <p>{esc(rest_note)}</p>'
     elif rest_note:
-        specs_html = f"<p>{esc(rest_note)}</p>"
+        desc_html += f"<p>{esc(rest_note)}</p>"
+    tab_btns = '<button type="button" role="tab" id="pd-tab-desc" aria-controls="pd-panel-desc" class="active" aria-selected="true">Description</button>'
+    panels = f'<div class="pd-tab-panel active" role="tabpanel" id="pd-panel-desc" aria-labelledby="pd-tab-desc">{desc_html}</div>'
+    if specs:
+        tab_btns += '<button type="button" role="tab" id="pd-tab-specs" aria-controls="pd-panel-specs" aria-selected="false" tabindex="-1">Specifications</button>'
+        panels += f'<div class="pd-tab-panel" role="tabpanel" id="pd-panel-specs" aria-labelledby="pd-tab-specs">{specs_html}</div>'
+    tab_btns += '<button type="button" role="tab" id="pd-tab-delivery" aria-controls="pd-panel-delivery" aria-selected="false" tabindex="-1">Delivery &amp; Payment</button>'
+    panels += f"""<div class="pd-tab-panel" role="tabpanel" id="pd-panel-delivery" aria-labelledby="pd-tab-delivery">
+          <ul class="pd-delivery">
+            <li>Free home delivery anywhere in the UAE within 5–7 working days</li>
+            <li>Every piece is made to order in the UAE — choose your size, color and fabric</li>
+            <li>Shop now, pay later with up to 12 interest-free installments</li>
+            <li>Questions about size or customization? <a href="https://wa.me/971800274427" target="_blank" rel="noopener">Chat with us on WhatsApp</a> or <a href="{prefix}contact/">send an enquiry</a></li>
+          </ul>
+        </div>"""
     siblings = [q for q in products if q["parent_path"] == p["parent_path"] and q["path"] != path][:4]
     related = ""
     if siblings:
         related = ('\n    <section class="section section-alt related"><div class="container">'
                    '<div class="section-head"><h2>You May Also Like</h2></div>'
                    '<div class="product-grid">' + "\n".join(card_html(q, prefix) for q in siblings) + "</div></div></section>")
-    main = f"""    <section class="section" style="padding-top:36px">
+    recent_html = (f'<section class="section section-alt" id="recentSection" data-prefix="{prefix}" hidden><div class="container">'
+                   '<div class="section-head"><h2>Recently Viewed</h2></div>'
+                   '<div class="product-grid" id="recentGrid"></div></div></section>')
+    lightbox_html = f"""<div class="pd-lightbox" id="pdLightbox" hidden role="dialog" aria-modal="true" aria-label="Product photo viewer">
+      <button type="button" class="pd-lb-btn pd-lb-close" aria-label="Close viewer">&#215;</button>
+      <button type="button" class="pd-lb-btn pd-lb-prev" aria-label="Previous photo">&#8249;</button>
+      <img src="{prefix}{esc(main_local)}" alt="{esc(p['name'])}">
+      <button type="button" class="pd-lb-btn pd-lb-next" aria-label="Next photo">&#8250;</button>
+      <p class="pd-lb-count"></p>
+    </div>"""
+    bar_price = f"From AED {fmt_price(price_num)}" if is_range else f"AED {fmt_price(price_num)}"
+    bar_html = f"""<div class="pd-bar" id="pdStickyBar">
+      <div class="pd-bar-inner">
+        <img src="{prefix}{esc(main_local)}" alt="" width="46" height="46" loading="lazy">
+        <div class="pd-bar-info"><strong>{esc(p['name'])}</strong><span>{bar_price} · Made to order</span></div>
+        <a class="btn btn-gold" href="{prefix}cart/?add={esc(p['slug'])}" {add_attrs}>Add to Cart</a>
+        <a class="btn btn-dark" href="{prefix}contact/">Enquire</a>
+      </div>
+    </div>"""
+    main = f"""    <section class="section pd-page" style="padding-top:36px" data-slug="{esc(p['slug'])}" data-path="{path}" data-name="{esc(p['name'])}" data-image="{esc(main_local)}" data-price="{price_num:g}">
       <div class="container">
         {breadcrumb_html(trail, prefix)}
         <div class="product-layout">
-          <div class="pd-gallery">
-            <div class="pd-main"><img src="{prefix}{esc(p.get('image',''))}" alt="{esc(p['name'])}" width="1000" height="750" fetchpriority="high"></div>
-            {thumbs}
-          </div>
+          {gallery_html}
           <div class="pd-info">
             <h1>{esc(p['name'])}</h1>
             {f'<p class="pd-sku">SKU: {esc(p["sku"])}' if p.get("sku") else ""}
             {f' · <a href="{prefix}{p["parent_path"]}/">{esc(p.get("category_label") or humanize(segs[-2]))}</a></p>' if p.get("sku") else f'<p class="pd-sku"><a href="{prefix}{p["parent_path"]}/">{esc(p.get("category_label") or humanize(segs[-2]))}</a></p>'}
-            <p class="pd-price">{price_html(p.get('price',''), p.get('price_high',''))}</p>
-            {price_note}
-            {f'<p style="color:var(--ink-soft)">{esc(prose)}</p>' if prose else ""}
-            <ul class="pd-points">
-              <li>Free delivery within 5–7 working days</li>
-              <li>Customizable — any color or size can be made for you</li>
-              <li>Made in the UAE · Shop now, pay later (up to 12 interest-free installments)</li>
-              <li>In stock</li>
-            </ul>
-            <div class="pd-cta">
-              <a class="btn btn-gold" href="{prefix}cart/?add={esc(p['slug'])}">Add to Cart</a>
-              <a class="btn btn-dark" href="{prefix}contact/">Enquire Now</a>
+            <div class="pd-buybox" id="pdBuyBox">
+              {price_block}
+              {install_html}
+              {price_note}
+              <ul class="pd-points">
+                <li>Made to order in the UAE — customized to your size, color and fabric</li>
+                <li>Free delivery within 5–7 working days</li>
+                <li>Shop now, pay later (up to 12 interest-free installments)</li>
+              </ul>
+              {option_html}
+              <div class="pd-buyrow">
+                <div class="pd-qty"><button type="button" id="pdQtyMinus" aria-label="Decrease quantity">&#8722;</button><input id="pdQty" type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" id="pdQtyPlus" aria-label="Increase quantity">+</button></div>
+                <a class="btn btn-gold" href="{prefix}cart/?add={esc(p['slug'])}" {add_attrs}>Add to Cart</a>
+                <a class="btn btn-dark" href="{prefix}contact/">Enquire Now</a>
+                <a class="btn btn-whatsapp" data-wa data-wa-base="{esc(wa_base)}" href="{wa_href}" target="_blank" rel="noopener">WhatsApp Us</a>
+              </div>
             </div>
+            {trust_html}
+            {share_html}
           </div>
         </div>
-        <div class="pd-desc">
-          <h2>Product Description</h2>
-          {f'<p>{esc(prose)}</p>' if prose else ""}
-          {specs_html}
+        <div class="pd-tabs" id="pdTabs">
+          <div class="pd-tablist" role="tablist" aria-label="Product details">{tab_btns}</div>
+          {panels}
         </div>
       </div>
+      {recent_html}
+      {lightbox_html}
+      {bar_html}
     </section>{related}"""
     offers = {"@type": "Offer", "url": f"{BASE}/{path}/", "priceCurrency": "AED",
-              "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}
+              "availability": "https://schema.org/PreOrder", "itemCondition": "https://schema.org/NewCondition"}
     if str(p.get("price_high")) and str(p.get("price_high")) != str(p.get("price")):
         offers.update({"@type": "AggregateOffer", "lowPrice": str(p["price"]), "highPrice": str(p["price_high"]),
                        "offerCount": p.get("offer_count", 1)})
         offers.pop("price", None)
     else:
         offers["price"] = str(p.get("price", ""))
+    ld_images = [f"{BASE}/{s}" for s in slides if not str(s).startswith("http")] or gallery
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"],
-          "sku": p.get("sku", ""), "image": gallery,
+          "sku": p.get("sku", ""), "image": ld_images,
           "description": (p.get("description") or "")[:2000],
           "url": f"{BASE}/{path}/", "category": p.get("category_label", ""),
           "brand": {"@type": "Brand", "name": "Asghar Furniture"}, "offers": offers}
@@ -940,6 +1054,20 @@ def build_utility(path, label, text):
         body = f"""<form class="enquiry-form" method="get" action="{prefix}shop-catalog/" style="margin-top:0">
           <label>Search products <input type="search" name="q" placeholder="e.g. dining set, majlis, bed…"></label>
           <button class="btn btn-gold" type="submit">Search</button></form>"""
+    elif path == "cart":
+        body = f"""<div id="cartRoot">
+          <p id="cartEmpty">Your cart is empty. Browse the catalog and add furniture you love — every piece is made to order in the UAE.</p>
+          <div id="cartItems"></div>
+          <div id="cartSummary" hidden>
+            <p class="cart-subtotal">Subtotal: <strong id="cartSubtotal">AED 0.00</strong></p>
+            <p class="cart-note">Free delivery within 5–7 working days anywhere in the UAE. Send your order on WhatsApp and our team will confirm your size, color and delivery details.</p>
+            <div class="cart-actions">
+              <a class="btn btn-whatsapp" id="cartWhatsApp" href="https://wa.me/971800274427" target="_blank" rel="noopener">Send Order via WhatsApp</a>
+              <button type="button" class="btn btn-dark" id="cartClear">Clear Cart</button>
+              <a class="btn btn-gold" href="{prefix}shop-catalog/">Continue Shopping</a>
+            </div>
+          </div>
+        </div>"""
     else:
         body = f'<p>{esc(text)}</p><p><a class="btn btn-gold" href="{prefix}shop-catalog/">Browse the Catalog</a></p>'
     main = f"""    <section class="section"><div class="container">
