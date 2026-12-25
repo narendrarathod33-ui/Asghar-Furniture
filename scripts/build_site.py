@@ -1,0 +1,813 @@
+#!/usr/bin/env python3
+"""Build the complete static copy of asgharfurniture.ae into this repo.
+
+Pipeline:
+  1. scripts/crawl.py            -> /tmp/crawl_data.json   (live-site snapshot)
+  2. scripts/download_images.py  -> /tmp/image_map.json    (optimized local images)
+  3. scripts/build_site.py       -> data/*.json + every HTML page at the
+                                    original URL path (e.g. beds/index.html,
+                                    living-room/sofas/<slug>/index.html)
+
+Run step 3 again any time to regenerate from data/*.json (no network needed).
+Use --refresh to rebuild data/*.json from the /tmp snapshot files.
+"""
+import html as htmllib
+import json, os, re, sys
+
+ROOT = "/home/user/asghar-furniture"
+BASE = "https://www.asgharfurniture.ae"
+DATA_DIR = os.path.join(ROOT, "data")
+
+STATIC_PATHS = {
+    "about", "contact", "cookie-policy", "frequently-asked-questions",
+    "privacy-policy", "shipping", "terms-and-conditions", "work-with-us",
+    "enquiry/curtains", "enquiry/flooring", "enquiry/wall-art", "enquiry/wallpapers",
+}
+PROMO_NO_EXPAND = {
+    "asghar-deal", "bed-deals", "sofa-deals", "armchair-deals", "sale-50-off",
+    "sale-upto-70-off", "deal-of-the-week", "in-store-exclusives",
+    "sofa-price-above-2399", "new-arrival", "shop-catalog",
+}
+PROMO_RENDER_BLOCKS = {
+    "asghar-deal", "new-arrival", "in-store-exclusives", "sale-50-off",
+    "sale-upto-70-off", "bed-deals", "sofa-deals",
+}
+UTILITY_PAGES = [
+    ("cart", "Cart", "Your cart is empty. Browse the catalog and add furniture you love — online checkout is part of the live store experience."),
+    ("checkout", "Checkout", "Checkout on the live store is handled securely at asgharfurniture.ae. This static copy keeps the page structure ready for a future checkout integration."),
+    ("account", "My Account", "Account sign-in and order history are handled by the live store. This placeholder keeps the page in the copy of the site."),
+    ("login", "Login", "Sign in to the live Asghar Furniture store to manage your account, wishlist and orders."),
+    ("wishlist", "Wishlist", "Items you save to your wishlist will appear here. Browse the catalog to start collecting ideas."),
+    ("order-tracking", "Order Tracking", "Track your Asghar Furniture delivery with the order number from your confirmation. This static copy keeps the tracking page structure ready for integration."),
+    ("search", "Search", "Search the full Asghar Furniture catalog by product name."),
+]
+NAME_OVERRIDES = {
+    "bed-room": "Bedroom", "living-room": "Living Room",
+    "arabic-majlis-collection": "Arabic / Majlis Collection",
+    "kids-furniture": "Kids Furniture", "tv-cabinets": "TV Cabinets",
+    "beds": "Beds", "sofas": "Sofas", "dining-sets": "Dining Sets",
+    "sectional-sofas": "Sectional Sofas", "wall-panel-beds": "Wall Panel Beds",
+    "new-arrival": "New Arrivals", "shop-catalog": "Shop Catalog",
+    "storage-furniture": "Storage Furniture", "home-office": "Home Office",
+    "kids-bed": "Kids Beds", "bedroom-sets": "Bedroom Sets",
+}
+
+# ---------------------------------------------------------------- helpers
+def esc(s):
+    return htmllib.escape(str(s or ""), quote=True)
+
+def clean_text(s):
+    s = str(s or "")
+    s = s.replace("\\n", "\n").replace("\\t", " ").replace("\\r", "")
+    s = htmllib.unescape(s).replace("\xa0", " ")
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in s.split("\n")]
+    return "\n".join([ln for ln in lines if ln])
+
+def humanize(slug):
+    if slug in NAME_OVERRIDES:
+        return NAME_OVERRIDES[slug]
+    words = slug.replace("-", " ").split()
+    out = []
+    for w in words:
+        if w.lower() in ("tv",):
+            out.append("TV")
+        elif w.lower() == "ae":
+            out.append("AE")
+        else:
+            out.append(w[:1].upper() + w[1:])
+    return " ".join(out)
+
+def fmt_price(v):
+    try:
+        return f"{float(v):,.2f}"
+    except Exception:
+        return str(v)
+
+def price_html(low, high):
+    if high and str(high) != str(low):
+        return f'<span class="aed">AED</span> {fmt_price(low)} – {fmt_price(high)}'
+    return f'<span class="aed">AED</span> {fmt_price(low)}'
+
+def parse_description(desc):
+    """Split a product description into prose paragraphs + spec pairs."""
+    text = " ".join(clean_text(desc).split())
+    m = re.search(r"\bDescriptions?\b\s*[:\-]?\s*", text)
+    prose, rest = text, ""
+    if m and m.start() >= 40:
+        prose, rest = text[:m.start()].strip(), text[m.end():].strip()
+    # cut trailing 'Browse More ...' link lists
+    rest = re.split(r"\bBrowse More\b", rest)[0].strip()
+    prose = re.split(r"\bBrowse More\b", prose)[0].strip()
+    specs = []
+    notes = []
+    if rest:
+        known = ["Headboard Height from Floor", "Overall Dimensions", "Overall Size",
+                 "Set Includes", "Table Size", "Customization", "Customisation",
+                 "Materials", "Material", "Upholstery", "Dimensions", "Colors",
+                 "Colours", "Color", "Colour", "Sizes", "Size", "Style", "Finish",
+                 "Fabric", "Warranty", "Seat Height", "Product Type", "Type"]
+        known.sort(key=len, reverse=True)
+        pat = r"(?:(?<=\s)|^)(" + "|".join(re.escape(k) for k in known) + r"):\s*"
+        matches = list(re.finditer(pat, rest))
+        if not matches:  # generic fallback for unusual spec labels
+            matches = list(re.finditer(r"(?:^|\s)([A-Z][A-Za-z0-9 /&\-]{1,45}?):\s+", rest))
+            pairs = []
+            for i, mm in enumerate(matches):
+                key = mm.group(1).strip()
+                if len(key.split()) > 6:
+                    continue
+                end = matches[i + 1].start() if i + 1 < len(matches) else len(rest)
+                pairs.append((key, rest[mm.end():end].strip(" ;")))
+            specs = [(k, v) for k, v in pairs if v]
+        else:
+            for i, mm in enumerate(matches):
+                end = matches[i + 1].start() if i + 1 < len(matches) else len(rest)
+                val = rest[mm.end():end].strip(" ;")
+                if "Custom Sizes Available Upon Request" in val:
+                    val = val.split("Custom Sizes Available Upon Request")[0].strip(" ;")
+                    notes.append("Custom Sizes Available Upon Request")
+                if val:
+                    specs.append((mm.group(1).strip(), val))
+    note_text = "; ".join(notes)
+    if not specs:
+        return prose, specs, rest
+    return prose, specs, note_text
+
+# ---------------------------------------------------------------- data prep
+def seg_match(p_path, page_path):
+    psegs = p_path.split("/")
+    segs = page_path.split("/")
+    if len(segs) == 1:
+        return page_path in psegs
+    return p_path.startswith(page_path + "/")
+
+def fallback_members(page_path, products):
+    deal_segs = {"beds-in-999", "sofa-in-1999", "bed-with-free-mattress",
+                 "beds-combo-deals", "tv-cabinets-deal", "premium-sofa-deals"}
+    def by_seg(segset):
+        return [p["path"] for p in products if any(s in segset for s in p["path"].split("/"))]
+    if page_path == "shop-catalog":
+        return [p["path"] for p in products], "catalog-all"
+    if page_path == "bed-deals":
+        return by_seg({"beds"}), "fallback-beds"
+    if page_path == "sofa-deals":
+        return by_seg({"sofas", "sectional-sofas"}), "fallback-sofas"
+    if page_path in ("asghar-deal", "sale-50-off", "sale-upto-70-off", "in-store-exclusives"):
+        return by_seg(deal_segs), "fallback-deal-collections"
+    if page_path == "new-arrival":
+        return [p["path"] for p in products if p["path"].startswith("new-arrivals/")], "fallback-new-arrivals"
+    return [p["path"] for p in products if seg_match(p["path"], page_path)], "fallback-segment"
+
+def prepare_data():
+    crawl = json.load(open("/tmp/crawl_data.json", encoding="utf-8"))
+    imap = json.load(open("/tmp/image_map.json", encoding="utf-8"))
+    R = crawl["results"]
+    prod_img, blog_img, page_img = imap["products"], imap["blog"], imap["pages"]
+
+    products = []
+    for r in R:
+        if r["kind"] != "product":
+            continue
+        p = r["product"]
+        segs = r["path"].split("/")
+        products.append({
+            "name": clean_text(p["name"]),
+            "path": r["path"],
+            "slug": segs[-1],
+            "parent_path": "/".join(segs[:-1]),
+            "sku": p.get("sku", ""),
+            "category_label": p.get("category_label", ""),
+            "price": str(p.get("price", "")),
+            "price_high": str(p.get("price_high") or p.get("price", "")),
+            "offer_count": p.get("offer_count", 1),
+            "description": clean_text(p.get("description", "")),
+            "image": prod_img.get(r["path"], ""),
+            "main_image_original": (p.get("images") or [""])[0],
+            "gallery_images_original": p.get("images") or [],
+            "url": r["url"],
+            "title": r["title"],
+        })
+
+    def banner_local(cands):
+        default = "assets/img/banners/category-default.webp"
+        for c in cands or []:
+            if "category-default" in c:
+                return default
+            if c in page_img:
+                return page_img[c]
+            base = os.path.basename(c).rsplit(".", 1)[0]
+            for sub in ("banners", "categories"):
+                d = os.path.join(ROOT, "assets/img", sub)
+                if os.path.isdir(d):
+                    for f in os.listdir(d):
+                        if os.path.splitext(f)[0].lower() == base.lower():
+                            return f"assets/img/{sub}/{f}"
+            return default
+        return default
+
+    def blocks_with_local(blocks):
+        out = []
+        for b in blocks or []:
+            nb = dict(b)
+            if nb["t"] == "img":
+                nb["local"] = page_img.get(nb.get("src", ""), "")
+            out.append(nb)
+        return out
+
+    categories, pages = [], []
+    blog_index_rec = None
+    for r in R:
+        if r["kind"] != "page":
+            continue
+        path = r["path"]
+        if path == "blog":
+            blog_index_rec = r
+            continue
+        if path == "":
+            continue
+        if path in STATIC_PATHS:
+            h1 = next((b["text"] for b in r.get("blocks", []) if b["t"] == "h1"), "")
+            pages.append({
+                "path": path,
+                "name": h1 or humanize(path.split("/")[-1]),
+                "title": r["title"], "meta_description": r["meta_description"],
+                "banner": banner_local(r.get("banner_candidates", [])),
+                "blocks": blocks_with_local(r.get("blocks", [])),
+            })
+            continue
+        # category / landing page
+        h1 = next((b["text"] for b in r.get("blocks", []) if b["t"] == "h1"), "")
+        name = r.get("collection_name") or h1 or humanize(path.split("/")[-1])
+        members, source = [], "none"
+        ld = [re.sub(r"^https://www\.asgharfurniture\.ae/", "", m["url"]).strip("/")
+              for m in r.get("members", [])]
+        anch = [re.sub(r"^https://www\.asgharfurniture\.ae/", "", m).strip("/")
+                for m in r.get("anchor_members", [])]
+        valid = {p["path"] for p in products}
+        if path == "shop-catalog":
+            members = [p["path"] for p in products]
+            source = "catalog-all"
+        elif ld:
+            members = [x for x in ld if x in valid]
+            source = "collection-schema"
+        elif anch:
+            members = [x for x in anch if x in valid]
+            source = "page-links"
+        if not members:
+            members, source = fallback_members(path, products)
+        elif path not in PROMO_NO_EXPAND:
+            extra = [p["path"] for p in products
+                     if seg_match(p["path"], path) and p["path"] not in set(members)]
+            if extra:
+                members = members + extra
+                source += "+segment"
+        categories.append({
+            "path": path, "name": name, "title": r["title"],
+            "meta_description": r["meta_description"],
+            "banner": banner_local(r.get("banner_candidates", [])),
+            "members": members, "member_source": source,
+            "blocks": blocks_with_local(r.get("blocks", [])),
+        })
+
+    # Subcategory breadcrumb paths (e.g. living-room/sofas) are not sitemap pages
+    # on the live site; generate local landings so breadcrumbs/links resolve.
+    existing_cat_paths = {c["path"] for c in categories}
+    prefixes = set()
+    for p in products:
+        segs = p["path"].split("/")
+        for i in range(2, len(segs)):
+            prefixes.add("/".join(segs[:i]))
+    for pre in sorted(prefixes - existing_cat_paths):
+        name = humanize(pre.split("/")[-1])
+        categories.append({
+            "path": pre, "name": name,
+            "title": f"{name} | Asghar Furniture",
+            "meta_description": "", "banner": "assets/img/banners/category-default.webp",
+            "members": [p["path"] for p in products if p["path"].startswith(pre + "/")],
+            "member_source": "local-subcategory", "blocks": [],
+        })
+
+    posts = []
+    for r in R:
+        if r["kind"] != "blog":
+            continue
+        blocks = blocks_with_local(r.get("blocks", []))
+        h1 = next((b["text"] for b in blocks if b["t"] == "h1"), "")
+        title = h1 or re.sub(r"\s*\|.*$", "", r["title"]).strip()
+        posts.append({
+            "path": r["path"], "slug": r["path"].split("/")[-1],
+            "title": title, "meta_description": r["meta_description"],
+            "hero_image": blog_img.get(r["path"], ""),
+            "blocks": blocks,
+        })
+
+    os.makedirs(DATA_DIR, exist_ok=True)
+    json.dump(products, open(os.path.join(DATA_DIR, "products.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(categories, open(os.path.join(DATA_DIR, "categories.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(pages, open(os.path.join(DATA_DIR, "pages.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({
+        "index": {"title": blog_index_rec["title"] if blog_index_rec else "Blog | Asghar Furniture",
+                  "meta_description": blog_index_rec["meta_description"] if blog_index_rec else "",
+                  "banner": banner_local(blog_index_rec.get("banner_candidates", [])) if blog_index_rec else "assets/img/banners/category-default.webp"},
+        "posts": posts,
+    }, open(os.path.join(DATA_DIR, "blog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"data prepared: {len(products)} products, {len(categories)} categories, {len(pages)} static pages, {len(posts)} posts")
+
+def load_data():
+    products = json.load(open(os.path.join(DATA_DIR, "products.json"), encoding="utf-8"))
+    categories = json.load(open(os.path.join(DATA_DIR, "categories.json"), encoding="utf-8"))
+    pages = json.load(open(os.path.join(DATA_DIR, "pages.json"), encoding="utf-8"))
+    blog = json.load(open(os.path.join(DATA_DIR, "blog.json"), encoding="utf-8"))
+    return products, categories, pages, blog
+
+# ---------------------------------------------------------------- templates
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+           "%3Crect width='64' height='64' rx='12' fill='%231c1a17'/%3E%3Ctext x='32' y='44' "
+           "font-family='Georgia,serif' font-size='36' fill='%23c9a35c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E")
+
+def prefix_for(path):
+    segs = [s for s in path.split("/") if s]
+    return "../" * len(segs) if segs else "./"
+
+def head_html(title, meta_desc, path, prefix, og_image="", ld=None):
+    canon = f"{BASE}/{path}/" if path else f"{BASE}/"
+    og_img = og_image or f"{BASE}/media/banners/category-default.webp"
+    ld_html = ""
+    if ld:
+        graphs = ld if isinstance(ld, list) else [ld]
+        for g in graphs:
+            ld_html += ('\n  <script type="application/ld+json">\n  '
+                        + json.dumps(g, ensure_ascii=False) + "\n  </script>")
+    return f"""<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc((meta_desc or '')[:320])}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{esc(canon)}">
+  <meta name="theme-color" content="#1c1a17">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Asghar Furniture">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc((meta_desc or '')[:300])}">
+  <meta property="og:url" content="{esc(canon)}">
+  <meta property="og:image" content="{esc(og_img)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{FAVICON}">
+  <link rel="stylesheet" href="{prefix}assets/css/style.css">{ld_html}"""
+
+def header_html(prefix):
+    nav = [("living-room", "Living Room"), ("bed-room", "Bedroom"), ("dining-sets", "Dining Sets"),
+           ("arabic-majlis-collection", "Majlis"), ("kids-furniture", "Kids Furniture"),
+           ("new-arrival", "New Arrivals"), ("asghar-deal", "Deals")]
+    links = "\n        ".join(
+        f'<a href="{prefix}{p}/"{" class=\"nav-deal\"" if p == "asghar-deal" else ""}>{esc(t)}</a>' for p, t in nav)
+    return f"""<a class="skip-link" href="#main">Skip to main content</a>
+  <div class="announce" role="region" aria-label="Promotion">
+    <a href="{prefix}asghar-deal/">🎄 Christmas Sale — up to 50% off selected furniture</a>
+  </div>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="logo" href="{prefix}" aria-label="Asghar Furniture — home">
+        <span class="logo-mark">A</span>
+        <span class="logo-text">ASGHAR<small>FURNITURE</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        {links}
+      </nav>
+      <div class="header-actions">
+        <a href="{prefix}search/" aria-label="Search products">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <a href="{prefix}cart/" aria-label="Cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>"""
+
+def footer_html(prefix):
+    shop = [("living-room", "Living Room"), ("bed-room", "Bedroom"), ("dining-sets", "Dining Sets"),
+            ("arabic-majlis-collection", "Majlis Collection"), ("tv-cabinets", "TV Cabinets"), ("sectional-sofas", "Sectional Sofas")]
+    svc = [("enquiry/flooring", "Flooring"), ("enquiry/curtains", "Curtains"),
+           ("enquiry/wallpapers", "Wallpaper & Wall Paneling"), ("enquiry/wall-art", "Wall Art"),
+           ("kids-furniture", "Kids Furniture")]
+    comp = [("blog", "News & Blogs"), ("new-arrival", "New Arrivals"), ("asghar-deal", "Deals"), ("shop-catalog", "Shop All")]
+    def col(title, items):
+        ls = "\n        ".join(f'<a href="{prefix}{p}/">{esc(t)}</a>' for p, t in items)
+        return f'<nav aria-label="{esc(title)}">\n        <h3>{esc(title)}</h3>\n        {ls}\n      </nav>'
+    return f"""<footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo light" href="{prefix}" aria-label="Asghar Furniture — home">
+          <span class="logo-mark">A</span>
+          <span class="logo-text">ASGHAR<small>FURNITURE</small></span>
+        </a>
+        <p>Custom furniture crafted in the UAE since 1977. Choose fabric, color, style and dimensions — furniture that’s truly yours.</p>
+      </div>
+      {col("Shop", shop)}
+      {col("Services", svc)}
+      {col("Company", comp)}
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="year">2026</span> Asghar Furniture. All rights reserved. · Made in the UAE 🇦🇪</p>
+      </div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>"""
+
+def page_shell(title, meta_desc, path, prefix, main_html, ld=None, og_image=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  {head_html(title, meta_desc, path, prefix, og_image, ld)}
+</head>
+<body>
+  {header_html(prefix)}
+  <main id="main">
+{main_html}
+  </main>
+  {footer_html(prefix)}
+  <script src="{prefix}assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+def breadcrumb_html(trail, prefix):
+    parts = [f'<a href="{prefix}">Home</a>']
+    for label, p in trail:
+        parts.append('<span class="sep">›</span>')
+        if p is None:
+            parts.append(f'<span aria-current="page">{esc(label)}</span>')
+        else:
+            parts.append(f'<a href="{prefix}{p}/">{esc(label)}</a>')
+    return '<nav class="breadcrumb" aria-label="Breadcrumb">' + "".join(parts) + "</nav>"
+
+def blocks_html(blocks, prefix, skip_first_h1=True, skip_first_img=False):
+    out, li_buf = [], []
+    def flush_li():
+        if li_buf:
+            out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in li_buf) + "</ul>")
+            li_buf.clear()
+    first_h1_skipped = not skip_first_h1
+    first_img_skipped = not skip_first_img
+    for b in blocks or []:
+        t = b["t"]
+        if t == "img":
+            flush_li()
+            if not first_img_skipped:
+                first_img_skipped = True
+                continue
+            src = prefix + b["local"] if b.get("local") else b.get("src", "")
+            if src:
+                out.append(f'<img src="{esc(src)}" alt="{esc(b.get("alt", ""))}" loading="lazy" decoding="async">')
+            continue
+        txt = b.get("text", "")
+        if t == "h1" and not first_h1_skipped:
+            first_h1_skipped = True
+            continue
+        if t == "li":
+            li_buf.append(txt)
+            continue
+        flush_li()
+        tag = "h2" if t == "h1" else t
+        if tag == "p":
+            out.append(f"<p>{esc(txt)}</p>")
+        elif tag in ("h2", "h3", "h4"):
+            out.append(f"<{tag}>{esc(txt)}</{tag}>")
+        elif tag == "blockquote":
+            out.append(f"<blockquote>{esc(txt)}</blockquote>")
+    flush_li()
+    return "\n".join(out)
+
+def card_html(p, prefix, catalog=False):
+    return f"""<article class="card"{" data-name=\"" + esc(p['name']) + "\"" if catalog else ""}>
+              <a href="{prefix}{p['path']}/"><img src="{prefix}{esc(p.get('image',''))}" alt="{esc(p['name'])}" width="600" height="450" loading="lazy" decoding="async"></a>
+              <h3><a href="{prefix}{p['path']}/">{esc(p['name'])}</a></h3>
+              <p class="price">{price_html(p.get('price',''), p.get('price_high',''))}</p>
+            </article>"""
+
+def form_html(prefix, service=""):
+    return f"""<form class="enquiry-form" novalidate>
+          <label>Full name <input type="text" name="name" required autocomplete="name"></label>
+          <label>Phone <input type="tel" name="phone" required autocomplete="tel"></label>
+          <label>Email <input type="email" name="email" autocomplete="email"></label>
+          <label>Service
+            <select name="service">
+              <option value="">Select a service</option>
+              <option{" selected" if service == "Flooring" else ""}>Flooring</option>
+              <option{" selected" if service == "Curtains" else ""}>Curtains</option>
+              <option{" selected" if service == "Wallpaper & Wall Paneling" else ""}>Wallpaper &amp; Wall Paneling</option>
+              <option{" selected" if service == "Wall Art" else ""}>Wall Art</option>
+              <option>Custom Furniture</option>
+              <option>Interior Consultation</option>
+            </select>
+          </label>
+          <label>Message <textarea name="message" rows="4"></textarea></label>
+          <button class="btn btn-gold" type="submit">Send Enquiry</button>
+        </form>
+        <p class="form-success" id="formSuccess">Thank you! Your enquiry has been noted locally in this static copy — connect a backend or CRM to receive it by email.</p>"""
+
+# ---------------------------------------------------------------- page builders
+def build_category(cat, prod_by_path, cat_by_path, page_paths):
+    path, prefix = cat["path"], None
+    prefix = prefix_for(path)
+    segs = path.split("/")
+    trail = []
+    if len(segs) > 1 and segs[0] in cat_by_path:
+        trail.append((cat_by_path[segs[0]]["name"], segs[0]))
+    trail.append((cat["name"], None))
+    members = [prod_by_path[m] for m in cat["members"] if m in prod_by_path]
+    cards = "\n".join(card_html(p, prefix, catalog=(path == "shop-catalog")) for p in members)
+    banner = prefix + cat["banner"] if cat.get("banner") else ""
+    og = f"{BASE}/{cat['banner']}" if cat.get("banner") else ""
+    blocks_section = ""
+    if path in PROMO_RENDER_BLOCKS and len(cat.get("blocks", [])) > 2:
+        inner = blocks_html(cat["blocks"], prefix)
+        if inner.strip():
+            blocks_section = f'\n    <div class="article">\n{inner}\n    </div>'
+    tools = ""
+    if path == "shop-catalog":
+        tools = f"""<div class="catalog-tools">
+          <input type="search" id="catalogSearch" placeholder="Search all products by name…" aria-label="Search products by name">
+        </div>
+        <p class="count-label" id="catalogCount">Showing {len(members)} products</p>"""
+    grid_id = ' id="productGrid"' if path == "shop-catalog" else ""
+    main = f"""    <section class="cat-hero">
+      <img src="{esc(banner)}" alt="{esc(cat['name'])}" width="1600" height="600" fetchpriority="high">
+      <div class="cat-hero-text">
+        <div class="container" style="padding:0">
+          {breadcrumb_html(trail, prefix)}
+          <h1>{esc(cat['name'])}</h1>
+          {f'<p>{esc(cat["meta_description"])}</p>' if cat.get("meta_description") else ""}
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:44px">
+      <div class="container">
+        {tools if tools else f'<p class="count-label">{len(members)} products</p>'}
+        <div class="product-grid"{grid_id}>
+{cards}
+        </div>
+      </div>
+    </section>{blocks_section}"""
+    ld_items = [{"@type": "ListItem", "position": i + 1, "name": p["name"],
+                 "url": f"{BASE}/{p['path']}/"} for i, p in enumerate(members[:100])]
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": cat["name"],
+         "url": f"{BASE}/{path}/",
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(members), "itemListElement": ld_items}},
+    ]
+    return page_shell(cat["title"] or cat["name"], cat["meta_description"], path, prefix, main, ld=ld, og_image=og)
+
+def build_product(p, prod_by_path, cat_by_path, page_paths, products):
+    path, prefix = p["path"], prefix_for(p["path"])
+    segs = path.split("/")
+    trail = []
+    for i in range(1, len(segs)):
+        pre = "/".join(segs[:i])
+        if pre in cat_by_path:
+            trail.append((cat_by_path[pre]["name"], pre))
+        elif pre in page_paths:
+            trail.append((humanize(segs[i - 1]), pre))
+    trail.append((p["name"], None))
+    prose, specs, rest_note = parse_description(p["description"])
+    gallery = p.get("gallery_images_original") or []
+    thumbs = ""
+    if len(gallery) > 1:
+        th = "\n".join(
+            f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="View photo {i+2} on asgharfurniture.ae">'
+            f'<img src="{esc(u)}" alt="{esc(p["name"])} — photo {i+2}" loading="lazy" decoding="async" width="168" height="128"></a>'
+            for i, u in enumerate(gallery[1:]))
+        thumbs = f'<div class="pd-thumbs">{th}</div>\n          <p class="thumb-note">Additional photos open full-size on asgharfurniture.ae ({len(gallery)} photos in total).</p>'
+    price_note = ""
+    if p.get("offer_count") and int(p["offer_count"]) > 1:
+        price_note = f'<p class="pd-price-note">{p["offer_count"]} size / option combinations — final price depends on the size you choose.</p>'
+    specs_html = ""
+    if specs:
+        rows = "\n".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in specs)
+        specs_html = f'<h2 style="margin-top:36px">Specifications</h2>\n        <dl class="specs">{rows}</dl>'
+        if rest_note:
+            specs_html += f'\n        <p style="margin-top:14px">{esc(rest_note)}</p>'
+    elif rest_note:
+        specs_html = f"<p>{esc(rest_note)}</p>"
+    siblings = [q for q in products if q["parent_path"] == p["parent_path"] and q["path"] != path][:4]
+    related = ""
+    if siblings:
+        related = ('\n    <section class="section section-alt related"><div class="container">'
+                   '<div class="section-head"><h2>You May Also Like</h2></div>'
+                   '<div class="product-grid">' + "\n".join(card_html(q, prefix) for q in siblings) + "</div></div></section>")
+    main = f"""    <section class="section" style="padding-top:36px">
+      <div class="container">
+        {breadcrumb_html(trail, prefix)}
+        <div class="product-layout">
+          <div class="pd-gallery">
+            <div class="pd-main"><img src="{prefix}{esc(p.get('image',''))}" alt="{esc(p['name'])}" width="1000" height="750" fetchpriority="high"></div>
+            {thumbs}
+          </div>
+          <div class="pd-info">
+            <h1>{esc(p['name'])}</h1>
+            {f'<p class="pd-sku">SKU: {esc(p["sku"])}' if p.get("sku") else ""}
+            {f' · <a href="{prefix}{p["parent_path"]}/">{esc(p.get("category_label") or humanize(segs[-2]))}</a></p>' if p.get("sku") else f'<p class="pd-sku"><a href="{prefix}{p["parent_path"]}/">{esc(p.get("category_label") or humanize(segs[-2]))}</a></p>'}
+            <p class="pd-price">{price_html(p.get('price',''), p.get('price_high',''))}</p>
+            {price_note}
+            {f'<p style="color:var(--ink-soft)">{esc(prose)}</p>' if prose else ""}
+            <ul class="pd-points">
+              <li>Free delivery within 5–7 working days</li>
+              <li>Customizable — any color or size can be made for you</li>
+              <li>Made in the UAE · Shop now, pay later (up to 12 interest-free installments)</li>
+              <li>In stock</li>
+            </ul>
+            <div class="pd-cta">
+              <a class="btn btn-gold" href="{prefix}cart/?add={esc(p['slug'])}">Add to Cart</a>
+              <a class="btn btn-dark" href="{prefix}contact/">Enquire Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="pd-desc">
+          <h2>Product Description</h2>
+          {f'<p>{esc(prose)}</p>' if prose else ""}
+          {specs_html}
+        </div>
+      </div>
+    </section>{related}"""
+    offers = {"@type": "Offer", "url": f"{BASE}/{path}/", "priceCurrency": "AED",
+              "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}
+    if str(p.get("price_high")) and str(p.get("price_high")) != str(p.get("price")):
+        offers.update({"@type": "AggregateOffer", "lowPrice": str(p["price"]), "highPrice": str(p["price_high"]),
+                       "offerCount": p.get("offer_count", 1)})
+        offers.pop("price", None)
+    else:
+        offers["price"] = str(p.get("price", ""))
+    ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"],
+          "sku": p.get("sku", ""), "image": gallery,
+          "description": (p.get("description") or "")[:2000],
+          "url": f"{BASE}/{path}/", "category": p.get("category_label", ""),
+          "brand": {"@type": "Brand", "name": "Asghar Furniture"}, "offers": offers}
+    og = p.get("main_image_original") or ""
+    return page_shell(p.get("title") or p["name"], (prose or p["name"])[:300], path, prefix, main, ld=[ld], og_image=og)
+
+def build_blog_post(post, posts):
+    path, prefix = post["path"], prefix_for(post["path"])
+    hero = prefix + post["hero_image"] if post.get("hero_image") else ""
+    inner = blocks_html(post["blocks"], prefix, skip_first_img=True)
+    idx = posts.index(post)
+    related_posts = [posts[(idx + 1) % len(posts)], posts[(idx + 2) % len(posts)]]
+    cards = "\n".join(
+        f"""<article class="blog-card"><a href="{prefix}{r['path']}/"><img src="{prefix}{esc(r.get('hero_image',''))}" alt="{esc(r['title'])}" width="700" height="450" loading="lazy" decoding="async"></a><h3><a href="{prefix}{r['path']}/">{esc(r['title'])}</a></h3></article>"""
+        for r in related_posts)
+    main = f"""    <section class="page-head"><div class="container">
+        {breadcrumb_html([("Blog", "blog"), (post["title"][:60], None)], prefix)}
+        <div class="article">
+          <h1 style="font-size:clamp(1.9rem,4vw,2.8rem)">{esc(post['title'])}</h1>
+          {f'<img src="{esc(hero)}" alt="{esc(post["title"])}" width="1200" height="675" fetchpriority="high" style="border-radius:14px;margin:24px 0">'
+            if hero else ""}
+{inner}
+          <div class="related"><div class="section-head"><h2>More Stories</h2><a class="view-all" href="{prefix}blog/">All articles →</a></div>
+          <div class="blog-grid" style="grid-template-columns:repeat(2,1fr)">{cards}</div></div>
+        </div>
+      </div></section>"""
+    og = f"{BASE}/{post['hero_image']}" if post.get("hero_image") else ""
+    return page_shell(post["title"], post["meta_description"], path, prefix, main, og_image=og)
+
+def build_blog_index(blog):
+    prefix = prefix_for("blog")
+    posts = blog["posts"]
+    cards = "\n".join(
+        f"""<article class="blog-card"><a href="{prefix}{r['path']}/"><img src="{prefix}{esc(r.get('hero_image',''))}" alt="{esc(r['title'])}" width="700" height="450" loading="lazy" decoding="async"></a><h3><a href="{prefix}{r['path']}/">{esc(r['title'])}</a></h3></article>"""
+        for r in posts)
+    banner = blog["index"].get("banner", "")
+    main = f"""    <section class="page-head"><div class="container">
+        {breadcrumb_html([("Blog", None)], prefix)}
+        <h1>Our Stories</h1>
+        <p class="lede">Discover latest updates and insights from Asghar Furniture.</p>
+        {f'<img src="{prefix}{esc(banner)}" alt="Our Stories – Asghar Furniture" width="1600" height="600" style="border-radius:14px;margin-top:24px" fetchpriority="high">' if banner else ""}
+      </div></section>
+    <section class="section" style="padding-top:20px"><div class="container">
+      <p class="count-label">{len(posts)} articles</p>
+      <div class="blog-grid">{cards}</div>
+    </div></section>"""
+    return page_shell(blog["index"].get("title") or "Blog | Asghar Furniture",
+                      blog["index"].get("meta_description", ""), "blog", prefix, main,
+                      og_image=f"{BASE}/{banner}" if banner else "")
+
+def build_static(page):
+    path, prefix = page["path"], prefix_for(page["path"])
+    inner = blocks_html(page["blocks"], prefix)
+    form = ""
+    if path.startswith("enquiry/") or path == "contact":
+        svc = {"enquiry/flooring": "Flooring", "enquiry/curtains": "Curtains",
+               "enquiry/wallpapers": "Wallpaper & Wall Paneling", "enquiry/wall-art": "Wall Art"}.get(path, "")
+        form = f'\n        <h2 style="margin-top:40px">Send an enquiry</h2>\n        {form_html(prefix, svc)}'
+    main = f"""    <section class="page-head"><div class="container">
+        {breadcrumb_html([(page["name"], None)], prefix)}
+        <h1>{esc(page['name'])}</h1>
+        {f'<p class="lede">{esc(page["meta_description"])}</p>' if page.get("meta_description") else ""}
+      </div></section>
+    <section class="page-main"><div class="container">
+      <div class="article">
+{inner}{form}
+      </div>
+    </div></section>"""
+    return page_shell(page["title"] or page["name"], page["meta_description"], path, prefix, main)
+
+def build_utility(path, label, text):
+    prefix = prefix_for(path)
+    if path == "search":
+        body = f"""<form class="enquiry-form" method="get" action="{prefix}shop-catalog/" style="margin-top:0">
+          <label>Search products <input type="search" name="q" placeholder="e.g. dining set, majlis, bed…"></label>
+          <button class="btn btn-gold" type="submit">Search</button></form>"""
+    else:
+        body = f'<p>{esc(text)}</p><p><a class="btn btn-gold" href="{prefix}shop-catalog/">Browse the Catalog</a></p>'
+    main = f"""    <section class="section"><div class="container">
+      {breadcrumb_html([(label, None)], prefix)}
+      <div class="placeholder-card"><h1>{esc(label)}</h1>{body}</div>
+    </div></section>"""
+    return page_shell(f"{label} | Asghar Furniture", text, path, prefix, main)
+
+ROBOTS_TXT = """# Asghar Furniture LLC
+# https://www.asgharfurniture.ae/
+# Last updated: 2026-12-04
+
+# Allow search engines and AI crawlers
+User-agent: *
+Allow: /
+
+# Block low-SEO utility pages
+Disallow: /cart$
+Disallow: /cart/
+Disallow: /checkout$
+Disallow: /checkout/
+Disallow: /account$
+Disallow: /account/
+Disallow: /wishlist$
+Disallow: /wishlist/
+Disallow: /login$
+Disallow: /login/
+Disallow: /order-tracking$
+Disallow: /order-tracking/
+
+# Sitemap location
+Sitemap: https://www.asgharfurniture.ae/sitemap.xml
+"""
+
+def write_page(path, content):
+    dest = os.path.join(ROOT, path, "index.html")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest, "w", encoding="utf-8") as fh:
+        fh.write(content)
+
+def main():
+    if "--refresh" in sys.argv or not os.path.exists(os.path.join(DATA_DIR, "products.json")):
+        prepare_data()
+    products, categories, pages, blog = load_data()
+    prod_by_path = {p["path"]: p for p in products}
+    cat_by_path = {c["path"]: c for c in categories}
+    page_paths = set(cat_by_path) | {p["path"] for p in pages} | {b["path"] for b in blog["posts"]} | {"blog"}
+    page_paths |= {u[0] for u in UTILITY_PAGES}
+
+    count = 0
+    for cat in categories:
+        write_page(cat["path"], build_category(cat, prod_by_path, cat_by_path, page_paths)); count += 1
+    for p in products:
+        write_page(p["path"], build_product(p, prod_by_path, cat_by_path, page_paths, products)); count += 1
+    for pg in pages:
+        write_page(pg["path"], build_static(pg)); count += 1
+    for post in blog["posts"]:
+        write_page(post["path"], build_blog_post(post, blog["posts"])); count += 1
+    write_page("blog", build_blog_index(blog)); count += 1
+    for path, label, text in UTILITY_PAGES:
+        write_page(path, build_utility(path, label, text)); count += 1
+
+    # sitemap.xml (copied locations on the canonical domain)
+    all_paths = [""] + sorted(page_paths) + sorted(prod_by_path)
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for p in all_paths:
+        loc = f"{BASE}/{p}/" if p else f"{BASE}/"
+        sm.append(f"  <url><loc>{loc}</loc></url>")
+    sm.append("</urlset>")
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
+    open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(ROBOTS_TXT)
+
+    # Point homepage links at local pages (same URL paths)
+    home_path = os.path.join(ROOT, "index.html")
+    home = open(home_path, encoding="utf-8").read()
+    local_paths = page_paths | set(prod_by_path)
+    def repl(m):
+        target = m.group(1).strip("/")
+        if target in local_paths:
+            return f'href="{target}/"' if target else 'href="./"'
+        return m.group(0)
+    home2 = re.sub(r'href="https://www\.asgharfurniture\.ae/([^"]*)"', repl, home)
+    if home2 != home:
+        open(home_path, "w", encoding="utf-8").write(home2)
+
+    print(f"built {count} pages + sitemap.xml + robots.txt")
+    print(f"  products={len(products)} categories={len(categories)} static={len(pages)} blog_posts={len(blog['posts'])}")
+
+if __name__ == "__main__":
+    main()

@@ -70,3 +70,39 @@
     track.innerHTML += track.innerHTML; /* duplicate content; CSS animates -50% */
   }
 })();
+
+/* --- Full-site additions: catalog filter + enquiry form --- */
+(function () {
+  "use strict";
+  /* Catalog live filter (also reads ?q= from the search page) */
+  var searchInput = document.getElementById("catalogSearch");
+  var grid = document.getElementById("productGrid");
+  if (searchInput && grid) {
+    var cards = grid.querySelectorAll(".card");
+    var countEl = document.getElementById("catalogCount");
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("q")) searchInput.value = params.get("q");
+    function filterCatalog() {
+      var q = searchInput.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var name = (card.getAttribute("data-name") || "").toLowerCase();
+        var show = !q || name.indexOf(q) !== -1;
+        card.style.display = show ? "" : "none";
+        if (show) shown++;
+      });
+      if (countEl) countEl.textContent = "Showing " + shown + " of " + cards.length + " products";
+    }
+    searchInput.addEventListener("input", filterCatalog);
+    if (searchInput.value) filterCatalog();
+  }
+  /* Enquiry/contact form: static-site placeholder submit */
+  document.querySelectorAll(".enquiry-form").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = document.getElementById("formSuccess");
+      if (ok) ok.classList.add("show");
+      form.reset();
+    });
+  });
+})();

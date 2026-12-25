@@ -1,0 +1,1632 @@
+[
+ {
+  "path": "about",
+  "name": "Our Legacy : Quality Furnishings Since 1977",
+  "title": "Asghar Furniture Journey: Creating Beautiful Homes Since 1977",
+  "meta_description": "Since 1977, Asghar Furniture has been crafting elegant homes with branches in Dubai, Abu Dhabi, and Ajman. Shop Online Furniture in UAE.",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/About-us-Banner_af.webp",
+    "alt": "Dubai skyline with Asghar Furniture emblem",
+    "local": "assets/img/pages/about-us-banner-af.webp"
+   },
+   {
+    "t": "h1",
+    "text": "Our Legacy : Quality Furnishings Since 1977"
+   },
+   {
+    "t": "p",
+    "text": "Founded in 1977, Asghar Furniture LLC has grown from a small retail store into a manufacturing leader with a strong omnichannel presence across the UAE. While we’ve come a long way, our passion remains unchanged: to be your trusted partner in creating beautiful, functional spaces."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/icons/mission.webp",
+    "alt": "",
+    "local": "assets/img/pages/mission.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Mission"
+   },
+   {
+    "t": "p",
+    "text": "We set a new standard of living by blending refined luxury with affordability, crafting functional and beautiful furnishings designed to elevate every space."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about//icons/values.webp",
+    "alt": "",
+    "local": "assets/img/pages/values.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Values"
+   },
+   {
+    "t": "p",
+    "text": "Our guiding principles inspire us to deliver exceptional service. With integrity and care, we remain fully committed to meeting the needs of our customers."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/icons/vision.webp",
+    "alt": "",
+    "local": "assets/img/pages/vision.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Vision"
+   },
+   {
+    "t": "p",
+    "text": "To shape the future of furniture—blending timeless craftsmanship with modern design and redefining contemporary living."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/Showroom1-1.webp",
+    "alt": "Asghar Furniture storefront",
+    "local": "assets/img/pages/showroom1-1.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/Showroom1-1-1.webp",
+    "alt": "Asghar Furniture showroom",
+    "local": "assets/img/pages/showroom1-1-1.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/Showroom2-1.webp",
+    "alt": "Showroom interior",
+    "local": "assets/img/pages/showroom2-1.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/Showroom2-2.webp",
+    "alt": "Branch exterior",
+    "local": "assets/img/pages/showroom2-2.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Why Do We Stand Out?"
+   },
+   {
+    "t": "p",
+    "text": "Since 1977, Asghar Furniture has been the trusted name in the UAE. We skip the buzzwords and focus on our core mission—genuine craftsmanship and reliable service. We craft durable, well-designed furniture intended to last. Crucially, everything is made in-house, allowing complete customization to fit your space and your life. Our long-standing presence and commitment to excellence have made us a trusted name for those who expect more from their furniture."
+   },
+   {
+    "t": "h2",
+    "text": "What we do"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/icons/service-upholstery.webp",
+    "alt": "",
+    "local": "assets/img/pages/service-upholstery.webp"
+   },
+   {
+    "t": "h3",
+    "text": "LASER ENGRAVING"
+   },
+   {
+    "t": "p",
+    "text": "Personalize your furniture with our custom laser engraving. Add a unique branded touch crafted exclusively for you."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/icons/service-custom.webp",
+    "alt": "",
+    "local": "assets/img/pages/service-custom.webp"
+   },
+   {
+    "t": "h3",
+    "text": "CUSTOMIZED FURNITURE"
+   },
+   {
+    "t": "p",
+    "text": "Tailor any product from our catalog to your style and needs—dimensions, fabrics, and finishes made just for you."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/icons/service-living.webp",
+    "alt": "",
+    "local": "assets/img/pages/service-living.webp"
+   },
+   {
+    "t": "h3",
+    "text": "DESIGN ASSESSMENT"
+   },
+   {
+    "t": "p",
+    "text": "Our experts assess your space and provide tailored recommendations so the solution fits your preferences and needs."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/icons/custom-design.webp",
+    "alt": "",
+    "local": "assets/img/pages/custom-design.webp"
+   },
+   {
+    "t": "h3",
+    "text": "CUSTOM DESIGNS"
+   },
+   {
+    "t": "p",
+    "text": "Have a design in mind? We’ll craft a bespoke piece to your exact specifications with our in-house craftsmanship."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/icons/upholstery.webp",
+    "alt": "",
+    "local": "assets/img/pages/upholstery.webp"
+   },
+   {
+    "t": "h3",
+    "text": "UPHOLSTERY"
+   },
+   {
+    "t": "p",
+    "text": "Premium fabrics and expert workmanship to refresh and elevate your furniture."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/icons/service-delivery.webp",
+    "alt": "",
+    "local": "assets/img/pages/service-delivery.webp"
+   },
+   {
+    "t": "h3",
+    "text": "FREE DELIVERY"
+   },
+   {
+    "t": "p",
+    "text": "Free delivery across the UAE from our branches in Dubai, JVC, Ajman & Abu Dhabi."
+   },
+   {
+    "t": "h2",
+    "text": "Awards & Certifications"
+   },
+   {
+    "t": "p",
+    "text": "Asghar Furniture is honored to receive the prestigious Arabian Best of Best Award for Furniture Manufacturer (2024). This recognition reflects our dedication to quality and craftsmanship."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/awards/Awards1.webp",
+    "alt": "Arabian Best of Best — winner artwork",
+    "local": "assets/img/pages/awards1.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/awards/Awards2.webp",
+    "alt": "Awards certificate",
+    "local": "assets/img/pages/awards2.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/awards/Awards4.webp",
+    "alt": "Awards medal",
+    "local": "assets/img/pages/awards4.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/about/awards/Awards3.webp",
+    "alt": "Awards trophy",
+    "local": "assets/img/pages/awards3.webp"
+   }
+  ]
+ },
+ {
+  "path": "contact",
+  "name": "Let’s talk about your space.",
+  "title": "Contact Us | Asghar Furniture UAE",
+  "meta_description": "Have questions or need assistance? Contact Asghar Furniture today. Our team is here to help with your inquiries. Reach out now!",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/landing.webp",
+    "alt": "Asghar Furniture showrooms in Dubai, Abu Dhabi and Ajman",
+    "local": "assets/img/pages/landing.webp"
+   },
+   {
+    "t": "h1",
+    "text": "Let’s talk about your space."
+   },
+   {
+    "t": "p",
+    "text": "Visit a branch, get in touch or send us a message. We’re here to help. 24/7"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/contact-icon.webp",
+    "alt": "",
+    "local": "assets/img/pages/contact-icon.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/arrow1.webp",
+    "alt": "",
+    "local": "assets/img/pages/arrow1.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/call-icon.webp",
+    "alt": "",
+    "local": "assets/img/pages/call-icon.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/arrow2.webp",
+    "alt": "",
+    "local": "assets/img/pages/arrow2.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/support.webp",
+    "alt": "",
+    "local": "assets/img/pages/support.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/delivery.webp",
+    "alt": "",
+    "local": "assets/img/pages/delivery.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/location.webp",
+    "alt": "",
+    "local": "assets/img/pages/location.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/abu-dhabi.webp",
+    "alt": "",
+    "local": "assets/img/pages/abu-dhabi.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/ittihad.webp",
+    "alt": "",
+    "local": "assets/img/pages/ittihad.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/jvc.webp",
+    "alt": "",
+    "local": "assets/img/pages/jvc.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/silicon-oasis.webp",
+    "alt": "",
+    "local": "assets/img/pages/silicon-oasis.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/contact-new/ajman.webp",
+    "alt": "",
+    "local": "assets/img/pages/ajman.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Abu Dhabi Al Raha Beach Showroom"
+   },
+   {
+    "t": "p",
+    "text": "Email: [email protected] Phone: 800274427"
+   },
+   {
+    "t": "p",
+    "text": "Parking: Free parking available Monday to Sunday: 09:00 AM – 10:00 PM"
+   },
+   {
+    "t": "h2",
+    "text": "Have A Question? Contact Us!"
+   },
+   {
+    "t": "p",
+    "text": "Our incredible team is available to help you out instantly. Quickly direct yourself to one of our agents using the Live Chat or click the WhatsApp icon on the bottom left."
+   }
+  ]
+ },
+ {
+  "path": "cookie-policy",
+  "name": "Cookie Policy",
+  "title": "Asghar Furniture Cookie Policy",
+  "meta_description": "Learn how Asghar Furniture uses cookies to improve your experience and understand how people use their website.",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "h1",
+    "text": "Cookie Policy"
+   },
+   {
+    "t": "li",
+    "text": "Home ›"
+   },
+   {
+    "t": "li",
+    "text": "Cookie Policy"
+   },
+   {
+    "t": "p",
+    "text": "At Asghar Furniture, we are committed to ensuring that your privacy is protected. This cookie policy explains how we use cookies and similar technologies to improve your experience on our website. By using our website, you agree to the use of cookies as outlined in this policy."
+   },
+   {
+    "t": "h2",
+    "text": "What Are Cookies?"
+   },
+   {
+    "t": "p",
+    "text": "Cookies are small text files that are placed on your device by websites that you visit. They are widely used to make websites work more efficiently and to provide information to the owners of the site."
+   },
+   {
+    "t": "h2",
+    "text": "Types of Cookies We Use"
+   },
+   {
+    "t": "li",
+    "text": "Essential Cookies: Necessary for core site functionality such as navigation and access to secure areas."
+   },
+   {
+    "t": "li",
+    "text": "Analytics Cookies: Help us understand how visitors use the site by collecting information anonymously to improve UX."
+   },
+   {
+    "t": "li",
+    "text": "Advertising & Targeting Cookies: Deliver ads relevant to your interests, limit ad frequency, and measure campaign effectiveness."
+   },
+   {
+    "t": "li",
+    "text": "Social Media Cookies: Set by social media services to enable sharing of our content with your network and friends."
+   },
+   {
+    "t": "h2",
+    "text": "Third-Party Services"
+   },
+   {
+    "t": "p",
+    "text": "We use third-party services that may set cookies on our behalf to improve your browsing experience. These include, but are not limited to, Google Analytics and various advertising networks."
+   },
+   {
+    "t": "h2",
+    "text": "Purpose of Cookies"
+   },
+   {
+    "t": "p",
+    "text": "We use cookies to:"
+   },
+   {
+    "t": "li",
+    "text": "Improve user experience by remembering your preferences and settings."
+   },
+   {
+    "t": "li",
+    "text": "Personalize content based on your interests."
+   },
+   {
+    "t": "li",
+    "text": "Analyze site traffic and usage patterns to enhance performance and usability."
+   },
+   {
+    "t": "h2",
+    "text": "User Consent"
+   },
+   {
+    "t": "p",
+    "text": "We obtain your consent for the use of cookies through a cookie banner that appears when you first visit our site. By clicking “Accept” on the banner, you agree to our use of cookies as described in this policy. If you do not consent, you can manage your cookie preferences as described below."
+   },
+   {
+    "t": "h2",
+    "text": "Cookie Duration"
+   },
+   {
+    "t": "p",
+    "text": "Cookies on our site are set to expire after 365 days , but you can delete them at any time through your browser settings."
+   },
+   {
+    "t": "h2",
+    "text": "Managing Cookies"
+   },
+   {
+    "t": "p",
+    "text": "You can accept or deny cookies and change your preferences at any time in your browser settings. Disabling cookies may impact some site features and your overall experience."
+   },
+   {
+    "t": "h2",
+    "text": "Policy Updates"
+   },
+   {
+    "t": "p",
+    "text": "We may update this cookie policy from time to time to reflect changes in our practices or for operational, legal, or regulatory reasons. We will notify you of any significant changes via email. Please review this policy periodically."
+   },
+   {
+    "t": "h2",
+    "text": "Contact Information"
+   },
+   {
+    "t": "p",
+    "text": "If you have any questions or concerns about our cookie policy, please contact us at [email protected] ."
+   }
+  ]
+ },
+ {
+  "path": "enquiry/curtains",
+  "name": "Elegant Curtains for Every Space",
+  "title": "Asghar Premium Curtains | Bespoke Curtain Designs",
+  "meta_description": "Find Asghar Premium Curtains with bespoke designs for your home. Our selection of Premium Fabrics offers stunning curtain designs. Inquire Today!",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/Curtains_banner.webp",
+    "alt": "Asghar Premium Curtains | Bespoke Curtain Designs",
+    "local": "assets/img/pages/curtains-banner.webp"
+   },
+   {
+    "t": "h1",
+    "text": "Elegant Curtains for Every Space"
+   },
+   {
+    "t": "p",
+    "text": "Discover the perfect blend of style, comfort, and functionality with Asghar Premium Curtains. Whether you prefer modern, classic, or bespoke designs, our wide range of curtains are crafted to complement your interiors beautifully. From blackout curtains that ensure restful sleep to sheer fabrics that invite natural light, we offer solutions tailored to your lifestyle."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/Icon1.webp",
+    "alt": "",
+    "local": "assets/img/pages/icon1.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Wide Range of Designs"
+   },
+   {
+    "t": "p",
+    "text": "From luxurious velvet drapes to soft linen sheers, we offer curtains to suit every taste and décor style."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/Icons2.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons2.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Affordable Luxury"
+   },
+   {
+    "t": "p",
+    "text": "Experience premium quality at unbeatable value. Our curtains blend elegance with affordability, making luxury accessible to everyone."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/Icons-3.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons-3.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Professional Installation"
+   },
+   {
+    "t": "p",
+    "text": "Our expert team guarantees flawless fittings, delivering perfectly draped curtains that instantly transform your home."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/Icons4.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons4.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Premium Fabrics"
+   },
+   {
+    "t": "p",
+    "text": "Choose from a curated selection of high-quality fabrics, carefully sourced to ensure durability, softness, and timeless appeal."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/Side-Section-1.webp",
+    "alt": "",
+    "local": "assets/img/pages/side-section-1.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Transform Your Space with Stylish Curtains"
+   },
+   {
+    "t": "p",
+    "text": "Curtains are more than just window coverings; they set the mood and personality of your living space. At Asghar Furniture, we design curtains that not only enhance your interiors but also improve privacy, light control, and overall comfort. Whether you prefer minimalist neutrals, vibrant patterns, or bespoke creations, our collection has something for every style."
+   },
+   {
+    "t": "h2",
+    "text": "Our Portfolio – Crafted for Every Space"
+   },
+   {
+    "t": "p",
+    "text": "Explore our handpicked portfolio, featuring a wide variety of curtain designs for bedrooms, living rooms, dining areas, and more. Each project showcases our commitment to style, precision, and customization."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/CurtainsPortfolio1.webp",
+    "alt": "",
+    "local": "assets/img/pages/curtainsportfolio1.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/CurtainsPortfolio2.webp",
+    "alt": "",
+    "local": "assets/img/pages/curtainsportfolio2.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/CurtainsPortfolio3.webp",
+    "alt": "",
+    "local": "assets/img/pages/curtainsportfolio3.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/CurtainsPortfolio4.webp",
+    "alt": "",
+    "local": "assets/img/pages/curtainsportfolio4.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/CurtainsPortfolio5.webp",
+    "alt": "",
+    "local": "assets/img/pages/curtainsportfolio5.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/CurtainsPortfolio6.webp",
+    "alt": "",
+    "local": "assets/img/pages/curtainsportfolio6.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Why Choose Asghar Furniture for Your Curtains?"
+   },
+   {
+    "t": "p",
+    "text": "With years of experience as a trusted supplier in Dubai, we bring unmatched expertise and a steadfast commitment to quality. From the initial consultation and precise measurements to professional installation, we manage every detail to ensure a perfect result every time."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/curtains/Side-Section2.webp",
+    "alt": "",
+    "local": "assets/img/pages/side-section2.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Frequently Ask Questions"
+   }
+  ]
+ },
+ {
+  "path": "enquiry/flooring",
+  "name": "Affordable Flooring Solutions in Dubai, UAE",
+  "title": "Flooring Inquiry | PVC, Vinyl, Wood Flooring | Asghar Furniture",
+  "meta_description": "Need new floors? Inquire now about our PVC flooring, vinyl flooring, wood flooring, and SPC options. Asghar Furniture offers expert installation.",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Landing-Enquiry_19_11af.webp",
+    "alt": "Flooring Inquiry | PVC, Vinyl, Wood Flooring | Asghar Furniture",
+    "local": "assets/img/pages/landing-enquiry-19-11af.webp"
+   },
+   {
+    "t": "h1",
+    "text": "Affordable Flooring Solutions in Dubai, UAE"
+   },
+   {
+    "t": "p",
+    "text": "Transform your space with our wide selection of stylish and durable flooring options for both homes and businesses. As your one-stop flooring solution, we make it easy to achieve a stunning new look without the hassle."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Icons-1.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons-1.webp"
+   },
+   {
+    "t": "h3",
+    "text": "WIDE RANGE OF FLOORING OPTIONS"
+   },
+   {
+    "t": "p",
+    "text": "Explore our extensive flooring catalog, featuring a wide range of styles, materials, and colors to suit any space."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Icons-2.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons-2.webp"
+   },
+   {
+    "t": "h3",
+    "text": "DURABLE & QUALITY MATERIALS"
+   },
+   {
+    "t": "p",
+    "text": "High-quality materials that resist wear and fading, ensuring a beautiful, long-lasting finish."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Icons-3.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons-3.webp"
+   },
+   {
+    "t": "h3",
+    "text": "PROFESSIONAL INSTALLATION"
+   },
+   {
+    "t": "p",
+    "text": "Certified installers work efficiently with great care, guaranteeing a seamless, professional finish every time."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Icons-4.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons-4.webp"
+   },
+   {
+    "t": "h3",
+    "text": "CUSTOMER SATISFACTION GUARANTEED"
+   },
+   {
+    "t": "p",
+    "text": "We’re committed to exceeding expectations so you’re delighted with both our service and the results."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Side-Section_20_11af.webp",
+    "alt": "",
+    "local": "assets/img/pages/side-section-20-11af.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Your Reliable Flooring Supplier in Dubai"
+   },
+   {
+    "t": "p",
+    "text": "We are your trusted partner for all flooring needs. From residential renovations to large-scale commercial projects, we offer personalized service, expert guidance, and a comprehensive selection of customized flooring solutions tailored to your vision and budget."
+   },
+   {
+    "t": "h2",
+    "text": "Check Out Our Portfolio"
+   },
+   {
+    "t": "p",
+    "text": "A quick look at recent work. Balanced textures, clean lines, and practical finishes tailored for Dubai homes."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Portfolio-IMG1_12_11af.webp",
+    "alt": "",
+    "local": "assets/img/pages/portfolio-img1-12-11af.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Portfolio-IMG6-copy_13_11af.webp",
+    "alt": "",
+    "local": "assets/img/pages/portfolio-img6-copy-13-11af.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Portfolio-IMG4_14_11af.webp",
+    "alt": "",
+    "local": "assets/img/pages/portfolio-img4-14-11af.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Portfolio-IMG2_15_11af.webp",
+    "alt": "",
+    "local": "assets/img/pages/portfolio-img2-15-11af.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Portfolio-IMG3_16_11af.webp",
+    "alt": "",
+    "local": "assets/img/pages/portfolio-img3-16-11af.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Portfolio-IMG5_17_11af.webp",
+    "alt": "",
+    "local": "assets/img/pages/portfolio-img5-17-11af.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Why Asghar is the Right Choice for Your Floors"
+   },
+   {
+    "t": "p",
+    "text": "At Asghar Furniture, the right flooring defines a space. We offer the best products and services in the industry. Our experienced team will guide you through every step, ensuring a smooth process and a beautiful result you’ll love."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/flooring/Side-Section2-2_18_11af.webp",
+    "alt": "",
+    "local": "assets/img/pages/side-section2-2-18-11af.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Frequently Ask Questions"
+   }
+  ]
+ },
+ {
+  "path": "enquiry/wall-art",
+  "name": "Modern Wall Art for Stylish Interiors",
+  "title": "Wall Art & Decorative Wall Art UAE | Asghar Furniture",
+  "meta_description": "Discover beautiful wall art for your home or office at Asghar Furniture. Explore modern, abstract, and decorative wall art designs across the UAE.",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/wallart-landing.webp",
+    "alt": "Wall Art & Decorative Wall Art UAE | Asghar Furniture",
+    "local": "assets/img/pages/wallart-landing.webp"
+   },
+   {
+    "t": "h1",
+    "text": "Modern Wall Art for Stylish Interiors"
+   },
+   {
+    "t": "p",
+    "text": "Turn an empty wall into a defining feature of your room with art chosen to suit your style and surroundings. Explore abstract designs, contemporary framed pieces, expressive canvas artwork, and statement compositions that help create a focal point, tie your decor together, and give the space a more complete, polished look."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/Icons1.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons1.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Stylish & Versatile Designs"
+   },
+   {
+    "t": "p",
+    "text": "Curated wall art created to add character, color, and refined visual appeal to your space."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/Icons2.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons2.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Wide Range of Styles"
+   },
+   {
+    "t": "p",
+    "text": "Explore abstract, contemporary, minimalist, textured, and statement artwork for different interiors."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/Icons-3.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons-3.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Made for Lasting Impact"
+   },
+   {
+    "t": "p",
+    "text": "Quality wall art designed to maintain its visual appeal while adding lasting character to your walls."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/Icons4.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons4.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Easy to Style"
+   },
+   {
+    "t": "p",
+    "text": "Choose wall art that complements your furniture, color palette, and overall interior theme with ease."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/Side-Section1.webp",
+    "alt": "",
+    "local": "assets/img/pages/side-section1.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Custom Wall Art Designed for Your Space"
+   },
+   {
+    "t": "p",
+    "text": "Create a more personal look with custom wall art tailored to your space, style, and color palette. Choose elegant framed pieces, bold canvas designs, or contemporary statement artwork for living rooms, bedrooms, offices, and more. Each piece is designed to add character, balance, and a refined finishing touch."
+   },
+   {
+    "t": "h2",
+    "text": "Explore Our Wall Art Gallery"
+   },
+   {
+    "t": "p",
+    "text": "See how our wall art brings character to homes and offices through framed pieces, canvas designs, and statement compositions tailored to any space."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/A.webp",
+    "alt": "",
+    "local": "assets/img/pages/a.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/B.webp",
+    "alt": "",
+    "local": "assets/img/pages/b.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/C.webp",
+    "alt": "",
+    "local": "assets/img/pages/c.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/D.webp",
+    "alt": "",
+    "local": "assets/img/pages/d.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/E.webp",
+    "alt": "",
+    "local": "assets/img/pages/e.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/F.webp",
+    "alt": "",
+    "local": "assets/img/pages/f.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Art That Complements Your Space"
+   },
+   {
+    "t": "p",
+    "text": "Carefully chosen artwork can shape the mood of a room, introduce visual balance, and give the space a stronger sense of identity. Our selection of framed pieces, canvas designs, and custom wall art is curated to work naturally with your furnishings, finishes, and color palette while creating a more polished and considered interior."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wall-arts/Side-Section2.webp",
+    "alt": "",
+    "local": "assets/img/pages/side-section2.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Frequently Ask Questions"
+   }
+  ]
+ },
+ {
+  "path": "enquiry/wallpapers",
+  "name": "Elevate Your Walls, Effortlessly",
+  "title": "Modern Wallpapers & wall Paneling | Asghar Furniture",
+  "meta_description": "Explore our range of premium wallpapers and wall paneling options. Discover stunning modern designs at Asghar Furniture. Inquire today!",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/Wallpaper-Banner.webp",
+    "alt": "Modern Wallpapers & wall Paneling | Asghar Furniture",
+    "local": "assets/img/pages/wallpaper-banner.webp"
+   },
+   {
+    "t": "h1",
+    "text": "Elevate Your Walls, Effortlessly"
+   },
+   {
+    "t": "p",
+    "text": "Transform your space with our premium wallpapers and paneling solutions. With our expert guidance, refreshing your home or office becomes simple and stress-free."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/Icons1.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons1.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Stylish & Versatile Solutions"
+   },
+   {
+    "t": "p",
+    "text": "Premium wallpapers and wall panels crafted to bring depth, texture, and refined style."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/Icons2.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons2.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Wide Range of Designs"
+   },
+   {
+    "t": "p",
+    "text": "Explore refined colors, textures, finishes, and panel styles tailored to your space."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/Icons4.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons4.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Professional Installation"
+   },
+   {
+    "t": "p",
+    "text": "Professional installation ensures smooth application, precise detailing, and lasting quality."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/Icons-3.webp",
+    "alt": "",
+    "local": "assets/img/pages/icons-3.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Durable & Long-lasting"
+   },
+   {
+    "t": "p",
+    "text": "Quality wallpapers and wall panels crafted for lasting beauty, durability, and character."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/Side-Section-n.webp",
+    "alt": "",
+    "local": "assets/img/pages/side-section-n.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Modern Wallpaper & Decorative Wall Paneling"
+   },
+   {
+    "t": "p",
+    "text": "Asghar Furniture presents a refined collection of wall solutions created to enhance modern interiors. Our wallpapers feature elegant patterns, subtle textures, and contemporary finishes, while our wall paneling adds depth, structure, and architectural character. Both options are durable, easy to maintain, and professionally installed."
+   },
+   {
+    "t": "h2",
+    "text": "Check Out Our Portfolio"
+   },
+   {
+    "t": "p",
+    "text": "See how our wallpapers and paneling have transformed homes and offices across Dubai. Our gallery showcases the quality and versatility of our work."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/panel-sm.webp",
+    "alt": "",
+    "local": "assets/img/pages/panel-sm.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/WallpaperPortfolio2.webp",
+    "alt": "",
+    "local": "assets/img/pages/wallpaperportfolio2.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/panel-big.webp",
+    "alt": "",
+    "local": "assets/img/pages/panel-big.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/WallpaperPortfolio4.webp",
+    "alt": "",
+    "local": "assets/img/pages/wallpaperportfolio4.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/panel-sm-2.webp",
+    "alt": "",
+    "local": "assets/img/pages/panel-sm-2.webp"
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/WallpaperPortfolio6.webp",
+    "alt": "",
+    "local": "assets/img/pages/wallpaperportfolio6.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Why Choose Us?"
+   },
+   {
+    "t": "p",
+    "text": "At Asghar, we're more than just a provider of wallpapers and paneling; we're your trusted design partner. As a leading name in wall décor across Dubai, we combine years of experience with a deep commitment to customer satisfaction. From expert consultation and tailored design advice to professional installation, we handle every detail to ensure a seamless, hassle-free experience."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/enquiry/wallpapers/Side-Section2.webp",
+    "alt": "",
+    "local": "assets/img/pages/side-section2.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Frequently Ask Questions"
+   }
+  ]
+ },
+ {
+  "path": "frequently-asked-questions",
+  "name": "Frequently Asked Questions",
+  "title": "FAQs | Get Answers About Asghar Furniture's Products & Services",
+  "meta_description": "Have questions? Find quick answers in our FAQ section and learn about our quality products and exceptional services.",
+  "banner": "assets/img/pages/breadcrumbs.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/banners/breadcrumbs.webp",
+    "alt": "FAQ banner",
+    "local": "assets/img/pages/breadcrumbs.webp"
+   },
+   {
+    "t": "h1",
+    "text": "Frequently Asked Questions"
+   },
+   {
+    "t": "li",
+    "text": "Home"
+   },
+   {
+    "t": "li",
+    "text": "›"
+   },
+   {
+    "t": "li",
+    "text": "Frequently Asked Questions"
+   },
+   {
+    "t": "h2",
+    "text": "Visit our Showrooms"
+   },
+   {
+    "t": "li",
+    "text": "Dubai – Al Ittihad Road"
+   },
+   {
+    "t": "li",
+    "text": "Dubai – Jumeirah Village Circle (JVC)"
+   },
+   {
+    "t": "li",
+    "text": "Dubai – Silicon Oasis"
+   },
+   {
+    "t": "li",
+    "text": "Abu Dhabi – Al Raha Beach"
+   },
+   {
+    "t": "li",
+    "text": "Ajman – New Industrial Area"
+   },
+   {
+    "t": "h2",
+    "text": "Ordering"
+   },
+   {
+    "t": "h3",
+    "text": "What installment payment plans are available for furniture purchases?"
+   },
+   {
+    "t": "h2",
+    "text": "Customized furniture"
+   },
+   {
+    "t": "h2",
+    "text": "Delivery / Shipping"
+   }
+  ]
+ },
+ {
+  "path": "privacy-policy",
+  "name": "Privacy Policy",
+  "title": "Privacy Policy | Asghar Furniture UAE – Data Protection & Security",
+  "meta_description": "Read Asghar Furniture’s Privacy Policy to learn how we collect, use, and protect your personal information on our website. Compliant with UAE privacy regulations.",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "h1",
+    "text": "Privacy Policy"
+   },
+   {
+    "t": "li",
+    "text": "Home ›"
+   },
+   {
+    "t": "li",
+    "text": "Privacy Policy"
+   },
+   {
+    "t": "p",
+    "text": "This Privacy Policy is designed to help you understand how Asghar Furniture and its affiliated brands collects and processes the information that you share when you use this and any of our websites (together, the “Site”) and our mobile application (the “App,” and together with the Site, the “Service”)."
+   },
+   {
+    "t": "p",
+    "text": "Before submitting information to the Service, please review this Privacy Policy carefully. By using or accessing the Service, you accept the practices described in this Privacy Policy. If you prefer that we not collect and process information about you, please do not provide it to us and do not access the Service."
+   },
+   {
+    "t": "p",
+    "text": "We do not knowingly collect any Personal Information from children under 13 without prior verifiable parental consent. If Asghar Furniture learns that a child under the age of 13 has submitted Personal Information (defined below) online without parental consent, we will take all reasonable measures to delete the information as soon as possible and to not use such information for any purpose, except where necessary to protect the safety of the child or others as required or allowed by law. If you believe a child under 13 has provided us with Personal Information, please contact us here ."
+   },
+   {
+    "t": "h2",
+    "text": "Information We Collect"
+   },
+   {
+    "t": "p",
+    "text": "We may collect the following categories of information:"
+   },
+   {
+    "t": "li",
+    "text": "Personal Information: such as your name, phone number, email address, billing/shipping address, and payment details."
+   },
+   {
+    "t": "li",
+    "text": "Account Information: when you register or interact with your account on our Site/App."
+   },
+   {
+    "t": "li",
+    "text": "Transaction Information: purchase history, product preferences, order details."
+   },
+   {
+    "t": "li",
+    "text": "Device and Technical Information: IP address, browser type, operating system, and usage data collected through cookies and similar technologies."
+   },
+   {
+    "t": "li",
+    "text": "Communication Data: messages you send via email, WhatsApp, live chat, or social media platforms."
+   },
+   {
+    "t": "li",
+    "text": "Children’s Data: We do not knowingly collect Personal Information from children under 13 without parental consent. If we learn that we have collected such information, we will delete it promptly."
+   },
+   {
+    "t": "h2",
+    "text": "How We Use Your Information"
+   },
+   {
+    "t": "p",
+    "text": "We process your information to:"
+   },
+   {
+    "t": "li",
+    "text": "Fulfill orders, process payments, and deliver products."
+   },
+   {
+    "t": "li",
+    "text": "Provide customer service and respond to inquiries."
+   },
+   {
+    "t": "li",
+    "text": "Send order updates, invoices, and important service communications."
+   },
+   {
+    "t": "li",
+    "text": "Personalize your shopping experience, including product recommendations."
+   },
+   {
+    "t": "li",
+    "text": "Improve our Site, App, and customer experience."
+   },
+   {
+    "t": "li",
+    "text": "Conduct analytics, marketing campaigns, and promotions."
+   },
+   {
+    "t": "li",
+    "text": "Comply with legal, regulatory, or fraud-prevention obligations."
+   },
+   {
+    "t": "h2",
+    "text": "Information Sharing and Disclosure"
+   },
+   {
+    "t": "p",
+    "text": "We may share your information in the following cases:"
+   },
+   {
+    "t": "li",
+    "text": "Service Providers: With third-party logistics, courier, payment processors, IT support, and marketing service providers."
+   },
+   {
+    "t": "li",
+    "text": "Business Transfers: In case of a merger, acquisition, or sale of assets."
+   },
+   {
+    "t": "li",
+    "text": "Legal Requirements: To comply with applicable law, government requests, or to protect rights, property, and safety."
+   },
+   {
+    "t": "li",
+    "text": "Affiliates & Partners: With affiliated companies and trusted partners who support our operations."
+   },
+   {
+    "t": "p",
+    "text": "We do not sell your personal data to third parties."
+   },
+   {
+    "t": "h2",
+    "text": "Third-Party Links"
+   },
+   {
+    "t": "p",
+    "text": "Our Site may contain links to third-party websites. We are not responsible for their privacy practices. Please review their policies before providing personal information."
+   },
+   {
+    "t": "h2",
+    "text": "Cookies and Tracking Technologies"
+   },
+   {
+    "t": "p",
+    "text": "We use cookies and similar technologies to:"
+   },
+   {
+    "t": "li",
+    "text": "Enable essential site functions (shopping cart, checkout)."
+   },
+   {
+    "t": "li",
+    "text": "Measure website performance and analytics."
+   },
+   {
+    "t": "li",
+    "text": "Deliver targeted advertising and promotions."
+   },
+   {
+    "t": "li",
+    "text": "Improve overall user experience."
+   },
+   {
+    "t": "p",
+    "text": "You may disable cookies in your browser settings, but some features may not work properly."
+   },
+   {
+    "t": "h2",
+    "text": "Marketing and Communications"
+   },
+   {
+    "t": "li",
+    "text": "We may send you promotional emails, SMS, or WhatsApp updates if you have opted in."
+   },
+   {
+    "t": "li",
+    "text": "You may opt out of marketing communications at any time by clicking “unsubscribe” in emails or contacting us directly."
+   },
+   {
+    "t": "h2",
+    "text": "Data Retention"
+   },
+   {
+    "t": "p",
+    "text": "We retain your personal data only as long as necessary to fulfill the purposes outlined in this policy, or as required by law. After this period, we securely delete or anonymize the data."
+   },
+   {
+    "t": "h2",
+    "text": "Information Security"
+   },
+   {
+    "t": "p",
+    "text": "We implement industry-standard security measures, including:"
+   },
+   {
+    "t": "li",
+    "text": "Secure Sockets Layer (SSL) encryption for transactions."
+   },
+   {
+    "t": "li",
+    "text": "Restricted access to personal data for authorized employees only."
+   },
+   {
+    "t": "li",
+    "text": "Regular system monitoring for potential vulnerabilities."
+   },
+   {
+    "t": "p",
+    "text": "While we take strong precautions, no system is 100% secure. You are responsible for safeguarding your login credentials."
+   },
+   {
+    "t": "h2",
+    "text": "Your Rights (subject to applicable law)"
+   },
+   {
+    "t": "li",
+    "text": "Access, correct, or update your personal data."
+   },
+   {
+    "t": "li",
+    "text": "Request deletion of your personal data."
+   },
+   {
+    "t": "li",
+    "text": "Withdraw consent to processing."
+   },
+   {
+    "t": "li",
+    "text": "Opt out of marketing communications."
+   },
+   {
+    "t": "p",
+    "text": "To exercise these rights, contact us at [email protected] ."
+   },
+   {
+    "t": "h2",
+    "text": "International Transfers"
+   },
+   {
+    "t": "p",
+    "text": "If you are accessing our services from outside the UAE, please note that your data may be processed in countries with different data protection laws."
+   },
+   {
+    "t": "h2",
+    "text": "Account Deletion (Mobile App Users)"
+   },
+   {
+    "t": "li",
+    "text": "Users of the Asghar Furniture mobile application can permanently delete their account at any time."
+   },
+   {
+    "t": "li",
+    "text": "How to delete your account: Open the app and go to Account → Delete account , then confirm the deletion."
+   },
+   {
+    "t": "li",
+    "text": "Data deleted: Your customer account and associated profile details stored for login and account access."
+   },
+   {
+    "t": "li",
+    "text": "Data retained: Order, invoice, and transaction records may be retained for financial, legal, accounting, and regulatory compliance, as required under applicable laws."
+   },
+   {
+    "t": "li",
+    "text": "Need help? If you are unable to access the app, you can contact us at [email protected] for assistance."
+   },
+   {
+    "t": "h2",
+    "text": "Policy Changes"
+   },
+   {
+    "t": "p",
+    "text": "We may update this Privacy Policy from time to time. Changes will be posted on this page with the “Last Updated” date. We encourage you to review it periodically."
+   }
+  ]
+ },
+ {
+  "path": "shipping",
+  "name": "Shipping",
+  "title": "Furniture Free Home Delivery UAE | Online Furniture Shopping Dubai",
+  "meta_description": "Asghar Furniture Home Delivery Service is Absolutely Free in Dubai and All Emirates. Find our best coffee table, leather sofa, recliner sofa.",
+  "banner": "assets/img/pages/shipping.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/banners/shipping.webp",
+    "alt": "Shipping banner",
+    "local": "assets/img/pages/shipping.webp"
+   },
+   {
+    "t": "h2",
+    "text": "Our Home Delivery Service is Absolutely Free!"
+   },
+   {
+    "t": "h3",
+    "text": "We Deliver Everywhere Around UAE"
+   },
+   {
+    "t": "p",
+    "text": "We deliver across the UAE. Your furniture will arrive at your doorstep within 5–7 working days from the date of purchase and approval. Our process is designed to be smooth, reliable, and convenient—making your experience effortless."
+   },
+   {
+    "t": "p",
+    "text": "Simply select your product, place your order and confirm it through our Track Your Order service or by contacting us via your preferred channel. Any customization requests will also be confirmed with you directly."
+   },
+   {
+    "t": "p",
+    "text": "For more details on deliveries, please visit our FAQs ."
+   },
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/banners/uae-map.jpg",
+    "alt": "UAE delivery coverage map",
+    "local": "assets/img/pages/uae-map.webp"
+   },
+   {
+    "t": "h3",
+    "text": "Installation"
+   },
+   {
+    "t": "p",
+    "text": "Don’t worry about the hassle of assembling your new furniture. Our delivery team is fully equipped to professionally install your product exactly where you want it. We’ll handle the entire setup, so you can just sit back and relax."
+   },
+   {
+    "t": "h3",
+    "text": "Customer Support"
+   },
+   {
+    "t": "p",
+    "text": "We are committed to providing exceptional customer support. Feel free to reach out via your preferred platform. For email inquiries, please use our Contact Us page. For a more direct conversation, you can contact us via WhatsApp or use Live Chat for immediate help."
+   }
+  ]
+ },
+ {
+  "path": "terms-and-conditions",
+  "name": "Terms and Conditions",
+  "title": "Terms and Conditions | Furniture Online Manufacture - Asghar Furniture",
+  "meta_description": "Welcome to Asghar Furniture terms and conditions. We are #1 furniture manufacturer in UAE. Visit our online store at asgharfurniture.com.",
+  "banner": "assets/img/banners/category-default.webp",
+  "blocks": [
+   {
+    "t": "h1",
+    "text": "Terms and Conditions"
+   },
+   {
+    "t": "li",
+    "text": "Home"
+   },
+   {
+    "t": "li",
+    "text": "Terms and Conditions"
+   },
+   {
+    "t": "p",
+    "text": "Welcome to Asghar Furniture LLC . These terms govern your use of our website www.asgharfurniture.ae , our showrooms, and your purchase experience. Please read them carefully. For any questions, contact us at 800 27 44 27 or [email protected] ."
+   },
+   {
+    "t": "h3",
+    "text": "Product Policy"
+   },
+   {
+    "t": "p",
+    "text": "All products sold by Asghar Furniture are brand new, unused, and primarily handcrafted, with some imported items. Ownership of products remains with Asghar Furniture until full payment is received. While we strive for accuracy in product dimensions, colors and images (within a 5% tolerance), minor variations may occur due to screen settings and material finishes. Any concerns about color, size or material must be clarified before placing an order. Asghar Furniture is not liable for differences that fall within the acceptable margin."
+   },
+   {
+    "t": "h4",
+    "text": "Product Categories"
+   },
+   {
+    "t": "li",
+    "text": "Ready-to-Ship Items: These products are available in selected sizes and colors and are stored in our warehouse. Delivery usually takes place within 2 working days. Larger or more complex orders may take up to 4 working days. Any stock-related delay will be communicated through email, WhatsApp, or a phone call."
+   },
+   {
+    "t": "li",
+    "text": "Made-to-Order Items: Custom products are crafted at our in-house facility, supervised by professionals. Customization options include size, fabric, color, wood type (MDF, solid wood, veneer), and leg design. Standard production and delivery take about 7 working days, though delays may occur due to material unavailability. In such cases, we will notify you accordingly."
+   },
+   {
+    "t": "h3",
+    "text": "Product Policy"
+   },
+   {
+    "t": "p",
+    "text": "All products sold by Asghar Furniture are brand new, unused, and primarily handcrafted, with some imported items. Ownership of products remains with Asghar Furniture until full payment is received. While we strive for accuracy in product dimensions, colors and images (within a 5% tolerance), minor variations may occur due to screen settings and material finishes. Any concerns about color, size or material must be clarified before placing an order. Asghar Furniture is not liable for differences that fall within the acceptable margin."
+   },
+   {
+    "t": "h4",
+    "text": "Product Categories"
+   },
+   {
+    "t": "li",
+    "text": "Ready-to-Ship Items: These products are available in selected sizes and colors and are stored in our warehouse. Delivery usually takes place within 2 working days. Larger or more complex orders may take up to 4 working days. Any stock-related delay will be communicated through email, WhatsApp, or a phone call."
+   },
+   {
+    "t": "li",
+    "text": "Made-to-Order Items: Custom products are crafted at our in-house facility, supervised by professionals. Customization options include size, fabric, color, wood type (MDF, solid wood, veneer), and leg design. Standard production and delivery take about 7 working days, though delays may occur due to material unavailability. In such cases, we will notify you accordingly."
+   }
+  ]
+ },
+ {
+  "path": "work-with-us",
+  "name": "Work with Asghar Furniture",
+  "title": "Work With Asghar Furniture | Careers, Influencers & B2B UAE",
+  "meta_description": "Collaborate with Asghar Furniture through influencer partnerships, affiliate programs, or career opportunities. Join a growing UAE furniture brand.",
+  "banner": "assets/img/pages/work-with-us.webp",
+  "blocks": [
+   {
+    "t": "img",
+    "src": "https://www.asgharfurniture.ae/media/banners/Work-With-Us.png",
+    "alt": "Work with us",
+    "local": "assets/img/pages/work-with-us.webp"
+   },
+   {
+    "t": "h1",
+    "text": "Work with Asghar Furniture"
+   },
+   {
+    "t": "p",
+    "text": "Collaborate with a trusted UAE furniture manufacturer — influencer campaigns, affiliate partnerships, and careers."
+   },
+   {
+    "t": "h2",
+    "text": "Ways to collaborate"
+   },
+   {
+    "t": "p",
+    "text": "Choose a category below and submit your details — we’ll route your enquiry to the right team."
+   },
+   {
+    "t": "h3",
+    "text": "Influencer Collaborations"
+   },
+   {
+    "t": "p",
+    "text": "Partner with us on curated content — reels, shoots, and new collection previews tailored for your audience."
+   },
+   {
+    "t": "li",
+    "text": "Sponsored shoots & reels"
+   },
+   {
+    "t": "li",
+    "text": "Exclusive promo codes"
+   },
+   {
+    "t": "li",
+    "text": "Early access to launches"
+   },
+   {
+    "t": "h3",
+    "text": "Affiliate Program"
+   },
+   {
+    "t": "p",
+    "text": "Earn by promoting our products through your network with trackable links and transparent payouts."
+   },
+   {
+    "t": "li",
+    "text": "Dashboard & tracking"
+   },
+   {
+    "t": "li",
+    "text": "Tiered commissions"
+   },
+   {
+    "t": "li",
+    "text": "Marketing assets pack"
+   },
+   {
+    "t": "h3",
+    "text": "Career Opportunities"
+   },
+   {
+    "t": "p",
+    "text": "We’re growing across the UAE. Share your CV and details — we’ll contact you when a suitable role opens."
+   },
+   {
+    "t": "li",
+    "text": "Retail & ops roles"
+   },
+   {
+    "t": "li",
+    "text": "Design & marketing"
+   },
+   {
+    "t": "li",
+    "text": "Tech & e-commerce"
+   }
+  ]
+ }
+]

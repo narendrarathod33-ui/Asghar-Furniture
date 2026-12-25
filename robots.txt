@@ -1,0 +1,24 @@
+# Asghar Furniture LLC
+# https://www.asgharfurniture.ae/
+# Last updated: 2026-12-04
+
+# Allow search engines and AI crawlers
+User-agent: *
+Allow: /
+
+# Block low-SEO utility pages
+Disallow: /cart$
+Disallow: /cart/
+Disallow: /checkout$
+Disallow: /checkout/
+Disallow: /account$
+Disallow: /account/
+Disallow: /wishlist$
+Disallow: /wishlist/
+Disallow: /login$
+Disallow: /login/
+Disallow: /order-tracking$
+Disallow: /order-tracking/
+
+# Sitemap location
+Sitemap: https://www.asgharfurniture.ae/sitemap.xml
