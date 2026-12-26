@@ -13,7 +13,7 @@
   <meta property="og:title" content="Kids Furniture in Dubai | Modern, Safe &amp; Premium Furniture UAE">
   <meta property="og:description" content="Shop premium kids furniture at Asghar Furniture. Explore safe, modern &amp; bespoke designs for bedrooms, study rooms &amp; playrooms in Dubai &amp; across the UAE.">
   <meta property="og:url" content="https://www.asgharfurniture.ae/kids-furniture/">
-  <meta property="og:image" content="https://www.asgharfurniture.ae/assets/img/banners/category-default.webp">
+  <meta property="og:image" content="https://www.asgharfurniture.ae/assets/img/categories/kids-furniture.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1a17'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23c9a35c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -38,7 +38,7 @@
       <form class="hdr-search" id="hdrSearch" action="../search/" method="get" role="search">
         <div class="hdr-search-box">
           <img src="../assets/img/header-opt/01_Search.svg" alt="" width="18" height="18" aria-hidden="true">
-          <input type="search" name="q" id="hdrSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+          <input type="search" name="q" id="hdrSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off" maxlength="100">
         </div>
         <div class="hdr-suggest" id="hdrSuggest" hidden></div>
       </form>
@@ -58,7 +58,7 @@
         <a class="hdr-action hdr-mini" href="tel:800274427" aria-label="Call 800274427"><img src="../assets/img/header-opt/01_Phone.svg" alt="" width="18" height="18" aria-hidden="true"><span>800274427</span></a>
         <a class="hdr-action" href="../wishlist/" aria-label="Wishlist"><img src="../assets/img/header-opt/01_Like.svg" alt="" width="18" height="18" aria-hidden="true"><span>Wishlist</span></a>
         <a class="hdr-action" href="../account/" aria-label="Account"><img src="../assets/img/header-opt/01_User.svg" alt="" width="18" height="18" aria-hidden="true"><span>Account</span></a>
-        <a class="hdr-action" href="../cart/" aria-label="Cart"><img src="../assets/img/header-opt/01_Shopping.svg" alt="" width="18" height="18" aria-hidden="true"><span>Cart</span><span class="cart-badge" id="cartCount" hidden>0</span></a>
+        <a class="hdr-action" href="../cart/" aria-label="Cart"><img src="../assets/img/header-opt/01_Shopping.svg" alt="" width="18" height="18" aria-hidden="true"><span>Cart</span> <span class="cart-badge" id="cartCount" aria-hidden="true" hidden>0</span></a>
       </div>
     </div>
   </header>
@@ -66,7 +66,7 @@
     <form class="m-search-form" id="mSearchForm" action="../search/" method="get" role="search">
       <div class="hdr-search-box">
         <img src="../assets/img/header-opt/01_Search.svg" alt="" width="18" height="18" aria-hidden="true">
-        <input type="search" name="q" id="mSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+        <input type="search" name="q" id="mSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off" maxlength="100">
       </div>
       <button type="submit" class="m-search-go">Search</button>
       <button type="button" class="m-search-close" id="mSearchClose" aria-label="Close search">✕</button>
@@ -74,8 +74,8 @@
     <div class="hdr-suggest m-suggest" id="mSuggest" hidden></div>
   </div>
   <main id="main">
-    <section class="cat-hero">
-      <img src="../assets/img/banners/category-default.webp" alt="Kids Furniture" width="1600" height="600" fetchpriority="high">
+    <section class="cat-hero" data-hero-fit="contain" style="--cat-hero-image: url('../assets/img/categories/kids-furniture.webp')">
+      <img src="../assets/img/categories/kids-furniture.webp" alt="Kids Furniture" width="1600" height="600" fetchpriority="high">
       <div class="cat-hero-text">
         <div class="container" style="padding:0">
           <nav class="breadcrumb" aria-label="Breadcrumb"><button type="button" class="back-btn" data-back data-fallback="../" aria-label="Go back to previous page">← Back</button><a href="../">Home</a><span class="sep">›</span><span aria-current="page">Kids Furniture</span></nav>
@@ -88,7 +88,7 @@
       <div class="container">
         <div class="listing-tools">
         
-        <div class="sub-chips" role="group" aria-label="Filter by subcategory"><button type="button" class="sub-chip active" data-sub="all">All</button><button type="button" class="sub-chip" data-sub="kids-furniture/kids-bed">Kids Beds (24)</button><button type="button" class="sub-chip" data-sub="kids-furniture">Kids Furniture (1)</button></div>
+        <div class="sub-chips" role="group" aria-label="Filter by subcategory"><button type="button" class="sub-chip active" data-sub="all" aria-pressed="true">All</button><button type="button" class="sub-chip" data-sub="kids-furniture/kids-bed" data-hero-image="../assets/img/products/rainbowguard-kids-bed.webp" data-hero-fit="contain" aria-pressed="false">Kids Beds</button><button type="button" class="sub-chip" data-sub="kids-furniture" data-hero-image="../assets/img/categories/kids-furniture.webp" data-hero-fit="contain" aria-pressed="false">Kids Furniture</button></div>
         <label class="sort-label">Sort by
           <select id="sortSelect" aria-label="Sort products">
             <option value="popular">Popular</option>
@@ -232,7 +232,7 @@
     <section class="af-nl-wrap" aria-label="Newsletter signup"><div class="af-nl-inner">
       <h3 class="af-nl-title">Sign up to our newsletter</h3>
       <p class="af-nl-sub">Get the latest news and special offers</p>
-      <form class="nl-form" novalidate><div class="af-nl-row"><input class="nl-email" type="email" placeholder="Your email address" aria-label="Email address" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" hidden></p></form>
+      <form class="nl-form" action="../api/newsletter/subscribe" method="post"><div class="af-nl-row"><input class="nl-email" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" maxlength="254" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" name="agree" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" role="status" aria-live="polite" hidden></p></form>
     </div></section>
     <section class="af-partners-wrap">
       <p class="af-partners-title">PARTNERED WITH</p>
@@ -264,7 +264,7 @@
     <section class="af-nl-wrap" aria-label="Newsletter signup"><div class="af-nl-inner">
       <h3 class="af-nl-title">Sign up to our newsletter</h3>
       <p class="af-nl-sub">Get the latest news and special offers</p>
-      <form class="nl-form" novalidate><div class="af-nl-row"><input class="nl-email" type="email" placeholder="Your email address" aria-label="Email address" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" hidden></p></form>
+      <form class="nl-form" action="../api/newsletter/subscribe" method="post"><div class="af-nl-row"><input class="nl-email" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" maxlength="254" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" name="agree" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" role="status" aria-live="polite" hidden></p></form>
     </div></section>
     <section class="af-m-partners">
       <p class="af-partners-title">PARTNERED WITH</p>
@@ -291,11 +291,11 @@
   </div>
   <a class="wa-fab" href="https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
   <div class="mini-overlay" id="miniOverlay" hidden></div>
-  <aside class="mini-drawer" id="miniDrawer" aria-hidden="true" role="dialog" aria-label="Mini cart" tabindex="-1">
+  <aside class="mini-drawer" id="miniDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mini cart" tabindex="-1" inert>
     <div class="mini-handle" aria-hidden="true"></div>
     <div class="mini-topbar">
       <div class="mini-titlearea"><div class="mini-htitle">Your cart</div><div class="mini-subtitle" id="miniSubtitle">Cart is empty</div></div>
-      <button type="button" class="mini-close" id="miniClose" aria-label="Close">✕</button>
+      <button type="button" class="mini-close" id="miniClose" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
     </div>
     <div class="mini-content" id="miniContent"></div>
     <div class="mini-footer">

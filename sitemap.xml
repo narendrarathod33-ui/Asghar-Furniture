@@ -3,7 +3,6 @@
   <url><loc>https://www.asgharfurniture.ae/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/about/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/accent-arm-chairs/</loc></url>
-  <url><loc>https://www.asgharfurniture.ae/account/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/arabic-majlis-collection/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/armchair-deals/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/asghar-deal/</loc></url>
@@ -180,10 +179,8 @@
   <url><loc>https://www.asgharfurniture.ae/blog/why-asghar-furniture-is-a-premier-luxury-furniture-store-in-dubai/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/blog/wood-vs-metal-nightstands-a-breakdown-of-pros-and-cons/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/bunk-beds/</loc></url>
-  <url><loc>https://www.asgharfurniture.ae/cart/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/center-tables/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/chaise-lounges/</loc></url>
-  <url><loc>https://www.asgharfurniture.ae/checkout/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/chest-of-drawers/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/computer-study-desks/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/console-and-sideboards/</loc></url>
@@ -191,7 +188,6 @@
   <url><loc>https://www.asgharfurniture.ae/cookie-policy/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/cushions/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/custom-furniture/</loc></url>
-  <url><loc>https://www.asgharfurniture.ae/customization/thank-you/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/daybeds/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/deal-of-the-week/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/dining-chairs/</loc></url>
@@ -206,7 +202,11 @@
   <url><loc>https://www.asgharfurniture.ae/frequently-asked-questions/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/furniture-packages/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/furniture-packages/luxury/</loc></url>
+  <url><loc>https://www.asgharfurniture.ae/furniture-packages/majlis/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/furniture-packages/premium/</loc></url>
+  <url><loc>https://www.asgharfurniture.ae/furniture-packages/room/1-bedroom/</loc></url>
+  <url><loc>https://www.asgharfurniture.ae/furniture-packages/room/2-bedroom/</loc></url>
+  <url><loc>https://www.asgharfurniture.ae/furniture-packages/room/studio/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/furniture-packages/signature/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/home-office/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/in-store-exclusives/</loc></url>
@@ -234,7 +234,6 @@
   <url><loc>https://www.asgharfurniture.ae/living-room/sofas/sofa-price-above-2399/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/living-room/tv-cabinets/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/living-room/tv-cabinets/tv-cabinets-deal/</loc></url>
-  <url><loc>https://www.asgharfurniture.ae/login/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/loveseats/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/mattresses/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/mirrors/</loc></url>
@@ -242,14 +241,12 @@
   <url><loc>https://www.asgharfurniture.ae/new-arrival/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/new-arrivals/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/nightstands/</loc></url>
-  <url><loc>https://www.asgharfurniture.ae/order-tracking/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/ottomans/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/partitions/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/premium-sofa-deals/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/privacy-policy/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/sale-50-off/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/sale-upto-70-off/</loc></url>
-  <url><loc>https://www.asgharfurniture.ae/search/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/sectional-sofas/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/shipping/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/shoe-cabinets/</loc></url>
@@ -267,7 +264,6 @@
   <url><loc>https://www.asgharfurniture.ae/tv-cabinets-deal/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/wall-panel-beds/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/wardrobes/</loc></url>
-  <url><loc>https://www.asgharfurniture.ae/wishlist/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/work-with-us/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/bed-room/bedroom-sets/adler-bedroom-set/</loc></url>
   <url><loc>https://www.asgharfurniture.ae/bed-room/bedroom-sets/aida-bedroom-set/</loc></url>

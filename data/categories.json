@@ -4,7 +4,7 @@
   "name": "Accent / Arm Chairs",
   "title": "Buy Armchairs &amp; Accent Chairs Online | Asghar Furniture",
   "meta_description": "Discover premium Armchairs at Asghar Furniture. Elevate your space with our stylish and comfortable collection. Shop Online or In-store now!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/swiveldrum-accent-chair.webp",
   "members": [
    "living-room/accent-arm-chairs/swiveldrum-accent-chair",
    "living-room/accent-arm-chairs/pillararc-lounge-chair",
@@ -80,7 +80,7 @@
   "name": "Arabic / Majlis Collection",
   "title": "Shop Majlis Sofa in Dubai | Arabian Majlis Sofas | Asghar Furniture",
   "meta_description": "Discover the best majlis sofas! Asghar Furniture offers premium furniture including stunning majlis sofas, Arabian majlis sofa with customized designs.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/categories/majlis-collection.webp",
   "members": [
    "living-room/arabic-majlis-collection/masar-majlis",
    "living-room/arabic-majlis-collection/kinan-majlis",
@@ -111,7 +111,7 @@
   "name": "Armchair Deals",
   "title": "Buy Stylish Armchairs on Deal from Asghar Furniture",
   "meta_description": "From classic to contemporary, explore armchair deals at Asghar Furniture. Premium quality seating now on special offer in UAE.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/harper-upholstered-arm-chair-set-of-2.webp",
   "members": [
    "living-room/accent-arm-chairs/armchair-deals/harper-upholstered-arm-chair-set-of-2",
    "living-room/accent-arm-chairs/armchair-deals/new-york-luxury-armchair",
@@ -330,7 +330,7 @@
   "name": "Bar Chairs",
   "title": "Modern Bar Chairs UAE | Premium Bar Chairs by Asghar Furniture",
   "meta_description": "Browse our collection of stylish bar chairs. Find the latest modern bar chairs and exclusive premium bar chairs UAE has to offer, only at Asghar Furniture.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/silex-bar-stool.webp",
   "members": [
    "living-room/bar-chairs/silex-bar-stool",
    "living-room/bar-chairs/kiva-bar-stool",
@@ -364,7 +364,7 @@
   "name": "Bed Deals",
   "title": "Shop Bed Deals in Dubai | Premium & Luxury Bedroom Furniture",
   "meta_description": "Grab amazing bed deals at Asghar Furniture. Shop king, queen, single & bunk beds at discounted prices in Dubai & across the UAE. Shop Now!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/dovetail-bed.webp",
   "members": [
    "bed-room/beds/dovetail-bed",
    "bed-room/beds/insetbolster-bed",
@@ -656,7 +656,7 @@
   "name": "Bedroom",
   "title": "Buy Bedroom Furniture Sets | Bedroom Sets | Asghar Furniture",
   "meta_description": "Upgrade your bedroom with Asghar Furniture. Explore beds, nightstands, bedroom sets and more for a stylish and comfortable space. Enjoy Free delivery.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/banners/bedroom.webp",
   "members": [
    "bed-room/beds/dovetail-bed",
    "bed-room/mirrors/crowngrid-mirror",
@@ -1191,7 +1191,7 @@
   "name": "Bed With Free Mattress",
   "title": "Buy Bed & Get Free Mattress from Asghar Furniture",
   "meta_description": "Looking for the best bedroom deal? Get a luxury bed with free mattress only at Asghar Furniture.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/mckenna-platform-bed-with-free-mattress.webp",
   "members": [
    "bed-room/beds/bed-with-free-mattress/mckenna-platform-bed-with-free-mattress",
    "bed-room/beds/bed-with-free-mattress/veles-prime-tufted-bed-with-free-mattress",
@@ -1212,7 +1212,7 @@
   "name": "Bedroom Sets",
   "title": "Buy Bedroom Sets Online in UAE | Best Prices | Asghar Furniture",
   "meta_description": "Buy bedroom sets online in UAE at Asghar Furniture. Explore a wide selection at unbeatable prices. Transform your bedroom with quality furniture. Buy Now!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/jupiter-5-piece-bedroom-set.webp",
   "members": [
    "bed-room/bedroom-sets/jupiter-5-piece-bedroom-set",
    "bed-room/bedroom-sets/splendor-5-piece-bedroom-set",
@@ -1247,7 +1247,7 @@
   "name": "Beds Combo Deals",
   "title": "Beds Combo Deals | Asghar Furniture",
   "meta_description": "Browse beds combo deals at Asghar Furniture.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/austin-storage-bed-combo-deal.webp",
   "members": [
    "bed-room/beds/beds-combo-deals/austin-storage-bed-combo-deal",
    "bed-room/beds/beds-combo-deals/estella-premium-tufted-bed-combo-deal",
@@ -1269,7 +1269,7 @@
   "name": "Beds In 999",
   "title": "Affordable Beds in 999 | Upto 70% Off",
   "meta_description": "Shop affordable beds for AED 999 at Asghar Furniture. Find premium quality beds for your home at affordable price. Shop Now !",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/colson-bed.webp",
   "members": [
    "bed-room/beds/beds-in-999/colson-bed",
    "bed-room/beds/beds-in-999/ovia-upholstered-bed",
@@ -1297,7 +1297,7 @@
   "name": "Beds",
   "title": "Shop Customize Beds at Asghar Furniture at 25% Off",
   "meta_description": "Upgrade with Asghar Furniture! Enjoy luxurious, affordable, customized beds for sound sleep. Quality since 1977. Contact us to elevate your room!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/dovetail-bed.webp",
   "members": [
    "bed-room/beds/dovetail-bed",
    "bed-room/beds/insetbolster-bed",
@@ -1540,7 +1540,7 @@
   "name": "Bunk Beds",
   "title": "Shop Bunk Beds Online UAE | Upto 75% Off | Asghar furniture",
   "meta_description": "Transform your small room immediately by getting our compact bunk beds that are specifically designed for you! So connect with us at Asghat Furniture!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/bliss-upholstered-bunk-bed.webp",
   "members": [
    "bed-room/bunk-beds/bliss-upholstered-bunk-bed",
    "bed-room/bunk-beds/elite-bunk-bed",
@@ -1559,7 +1559,7 @@
   "name": "Center Tables",
   "title": "Buy Center Table and Coffee Table online | Asghar Furniture UAE",
   "meta_description": "Discover our premium center table &amp; coffee table collection, blending style and functionality. Elevate your space with Asghar Furniture&#039;s exquisite designs.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/kallixsquare-center-table.webp",
   "members": [
    "living-room/center-tables/kallixsquare-center-table",
    "living-room/center-tables/luxeline-coffee-table",
@@ -1653,7 +1653,7 @@
   "name": "Chaise Lounges",
   "title": "Buy Chaise Lounge in UAE | Modern Chaise Lounges",
   "meta_description": "Find modern chaise lounges in the UAE. Buy stylish chaise lounge chairs online at Asghar Furniture. Explore our collection and shop now for comfort and style.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/arik-chaise-lounge.webp",
   "members": [
    "living-room/chaise-lounges/cadenceplush-bench",
    "living-room/chaise-lounges/plushdome-bench",
@@ -1691,7 +1691,7 @@
   "name": "Chest of Drawers",
   "title": "Buy Chest of drawer online | Save 25% - 75% | Asghar Furniture",
   "meta_description": "Discover stylish chest of drawers at Asghar Furniture. Find the perfect storage solution to organize your bedroom with elegance and functionality.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/merrowwood-chest.webp",
   "members": [
    "bed-room/chest-of-drawers/merrowwood-chest",
    "bed-room/chest-of-drawers/luxetrim-chest",
@@ -1726,7 +1726,7 @@
   "name": "Computer / Study Desks",
   "title": "Computer & Study Desks | Shop Online at Asghar Furniture",
   "meta_description": "Explore our versatile Computer and Study Desks at Asghar Furniture UAE. Find the perfect blend of functionality and style for your workspace.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/vergeedge-desk.webp",
   "members": [
    "bed-room/computer-study-desks/vergeedge-desk",
    "bed-room/computer-study-desks/splaycraft-desk",
@@ -1753,7 +1753,7 @@
   "name": "Console and Sideboards",
   "title": "Console and Sideboards UAE | Asghar Furniture",
   "meta_description": "Browse console and sideboards at Asghar Furniture.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/xrail-console.webp",
   "members": [
    "living-room/console-and-sideboards/xrail-console-table",
    "living-room/console-and-sideboards/bridgeblock-console",
@@ -1783,7 +1783,7 @@
   "name": "Cushions",
   "title": "Sofa & Bed Cushions | Free Delivery | Asghar Furniture",
   "meta_description": "Change the vibe of your room and make it cozier by purchasing our soft cushions. You can get them at amazing discounts at Asghar Furniture. Order today.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/scarlet-filled-cushion.webp",
   "members": [
    "cushions/scarlet-filled-cushion",
    "cushions/arlo-filled-cushion",
@@ -1811,7 +1811,7 @@
   "name": "Daybeds",
   "title": "Buy Daybeds Online : Find Your Comfort Spot | Asghar Furniture",
   "meta_description": "Create a stylish and comfortable living space with Asghar Furniture&#039;s premium daybed in UAE. Enjoy free delivery and amazing deals today! Shop Online",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/linearspan-daybed.webp",
   "members": [
    "living-room/daybeds/linearspan-daybed",
    "living-room/daybeds/bespokeplatform-sofa-bed",
@@ -1845,7 +1845,7 @@
   "name": "Deal of the week",
   "title": "Shop Weekly Furniture Deals on Asghar Furniture",
   "meta_description": "Looking for the best furniture offers this week? Explore Asghar Furnitur's weekly deals with luxury comfort at discounted prices.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/ovia-upholstered-bed.webp",
   "members": [
    "bed-room/beds/beds-in-999/ovia-upholstered-bed",
    "bed-room/beds/nuwara-upholstered-bed-af",
@@ -1877,7 +1877,7 @@
   "name": "Dining Chairs",
   "title": "Buy Dining Chairs Set | Dining Chairs Dubai: Asghar Furniture",
   "meta_description": "Find the perfect dining chairs. We offer stylish dining table chairs in sets. Shop the best dining chairs Dubai collection at Asghar Furniture.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/kanso-dining-chair.webp",
   "members": [
    "living-room/dining-chairs/kanso-dining-chair",
    "living-room/dining-chairs/linden-dining-chair",
@@ -1904,7 +1904,7 @@
   "name": "Dining Sets",
   "title": "Buy Dining Sets Online in Dubai | Dining Sets by Asghar Furniture",
   "meta_description": "Browse beautiful dining sets. You can easily buy dining set in UAE-wide or shop our showroom for the best dining sets Dubai has. Visit Asghar Furniture.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/luxora-dining.webp",
   "members": [
    "living-room/dining-sets/luxora-dining-set",
    "living-room/dining-sets/zorano-dining-set",
@@ -1943,7 +1943,7 @@
   "name": "Dining Tables",
   "title": "Buy Dining Tables Online | Modern & Luxury Designs",
   "meta_description": "Shop modern and wooden dining tables in stylish designs. Discover 4, 6, and 8 seater dining tables crafted for durability, comfort, and elegant dining spaces.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/obsidian-dining-table.webp",
   "members": [
    "living-room/dining-tables/obsidian-dining-table",
    "living-room/dining-tables/eclipse-round-dining-table",
@@ -1977,7 +1977,7 @@
   "name": "Dressing Tables",
   "title": "Buy Modern dressing table designs at Asghar Furniture UAE",
   "meta_description": "Are you ready to place an order for chic dressing tables that will enhance the look of your room? If yes, get in touch with us at Asghar Furniture right now!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/tierflute-vanity.webp",
   "members": [
    "bed-room/dressing-tables/tierflute-vanity",
    "bed-room/dressing-tables/modestline-vanity-set",
@@ -2035,7 +2035,7 @@
   "name": "Home Office",
   "title": "Home Office Furniture Dubai | Premium Home Office Setup UAE",
   "meta_description": "Shop premium home office furniture at Asghar Furniture. Explore ergonomic desks, chairs & storage solutions for a modern home office setup in Dubai & across the UAE.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/calmcraft-home-office.webp",
   "members": [
    "bed-room/computer-study-desks/splaycraft-desk",
    "bed-room/computer-study-desks/timberweave-desk",
@@ -2060,7 +2060,7 @@
   "name": "In Store Exclusives",
   "title": "Asghar Furniture",
   "meta_description": "Modern furniture & interiors",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/mckenna-platform-bed-with-free-mattress.webp",
   "members": [
    "bed-room/beds/bed-with-free-mattress/mckenna-platform-bed-with-free-mattress",
    "bed-room/beds/bed-with-free-mattress/veles-prime-tufted-bed-with-free-mattress",
@@ -2163,7 +2163,7 @@
   "name": "Kids Bed",
   "title": "Buy Kids Beds Online | Modern Children’s Bedroom Designs",
   "meta_description": "Discover kids beds built for comfort and safety. Choose from bunk beds, storage beds, and stylish children’s bedroom designs perfect for every space.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/rainbowguard-kids-bed.webp",
   "members": [
    "kids-furniture/kids-bed/rainbowguard-kids-bed",
    "kids-furniture/kids-bed/pockethaven-kids-bed",
@@ -2198,7 +2198,7 @@
   "name": "Kids Furniture",
   "title": "Kids Furniture in Dubai | Modern, Safe & Premium Furniture UAE",
   "meta_description": "Shop premium kids furniture at Asghar Furniture. Explore safe, modern & bespoke designs for bedrooms, study rooms & playrooms in Dubai & across the UAE.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/categories/kids-furniture.webp",
   "members": [
    "kids-furniture/kids-bed/rainbowguard-kids-bed",
    "kids-furniture/kids-bed/pockethaven-kids-bed",
@@ -2234,7 +2234,7 @@
   "name": "Living Room",
   "title": "Living Room Furniture: Premium Collection by Asghar Furniture",
   "meta_description": "Transform your living room with Asghar Furniture premium collection. Shop now online at Asghar Furniture for comfort and style!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/banners/living-room.webp",
   "members": [
    "living-room/daybeds/linearspan-daybed",
    "living-room/sectional-sofas/dualis-l-shape-sofa-bed",
@@ -2898,7 +2898,7 @@
   "name": "Loveseats",
   "title": "Loveseats Comfortable and Customizable | Asghar Furniture UAE",
   "meta_description": "Enhance your living space with a personalized loveseat from Asghar Furniture in UAE. Choose from a variety of colors and fabrics.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/cambre-loveseat.webp",
   "members": [
    "living-room/loveseats/cambre-loveseat",
    "living-room/loveseats/sylvia-chair-and-loveseat-set",
@@ -2923,7 +2923,7 @@
   "name": "Mattresses",
   "title": "Shop Mattresses Online in Dubai, Abu Dhabi - Asghar Furniture",
   "meta_description": "Shop mattresses online in Dubai, Abu Dhabi, Ajman, JVC at Asghar Furniture. Find your perfect mattress for a better night sleep with our wide selection and free delivery.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/soothe-bt-21cm-mattress.webp",
   "members": [
    "bed-room/mattresses/soothe-bt-21cm-mattress",
    "bed-room/mattresses/sleepo-euro-pt-25cm-mattress",
@@ -2964,7 +2964,7 @@
   "name": "Mirrors",
   "title": "Shop Wall mirrors online in UAE | Save 25-75% | Asghar Furniture",
   "meta_description": "Enhance your home with a stunning mirror from Asghar Furniture. We have offered quality since 1977, including customized options to match your unique style.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/crowngrid-mirror.webp",
   "members": [
    "bed-room/mirrors/crowngrid-mirror",
    "bed-room/mirrors/paramount-luxe-mirror",
@@ -2991,7 +2991,7 @@
   "name": "Nest Of Tables",
   "title": "Buy Nesting Tables Set Online UAE | Best Prices | Asghar Furniture",
   "meta_description": "Find the perfect balance of style and practicality with Asghar Furniture's nesting tables. Designed for modern living, these elegant tables are a versatile solution for any space.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/ardyn-nesting-trio.webp",
   "members": [
    "living-room/center-tables/ardyn-nesting-trio",
    "living-room/center-tables/trinity-nesting-tables",
@@ -3009,7 +3009,7 @@
   "name": "New Arrivals",
   "title": "New Furniture Arrivals UAE  | Modern, Luxury & Bespoke Furniture",
   "meta_description": "Explore the latest new arrivals in furniture at Asghar Furniture. Shop modern, luxury & bespoke designs for living, dining & bedroom spaces across Dubai & the UAE.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/banners/new-arrivals.webp",
   "members": [
    "kids-furniture/kids-bed/cloudguard-kids-bed",
    "kids-furniture/kids-bed/skylinedream-bed",
@@ -3056,7 +3056,7 @@
   "name": "Nightstands",
   "title": "Shop Bedside Tables & Nightstand | Sale 25% - 75% Off",
   "meta_description": "Complete your bedroom with a nightstand from Asghar Furniture. Find the ideal piece to keep your nighttime essentials within reach",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/calmcase-nightstand.webp",
   "members": [
    "bed-room/nightstands/calmcase-nightstand",
    "bed-room/nightstands/insettier-nightstand",
@@ -3130,7 +3130,7 @@
   "name": "Ottomans",
   "title": "Purchase Multifunctional Ottomans at 75% Off at Asghar Furniture",
   "meta_description": "Get your hands on our decorative Ottomans according to the aesthetics of your room by placing an order at our website Asghar Furniture right away!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/walden-square-ottoman.webp",
   "members": [
    "bed-room/ottomans/walden-square-ottoman",
    "bed-room/ottomans/disc-tray-storage-ottoman",
@@ -3157,7 +3157,7 @@
   "name": "Partitions",
   "title": "Buy Room Dividers/Partition Online in UAE | Asghar Furniture",
   "meta_description": "Buy modern room dividers & partition solutions online in UAE. Stylish designs for homes & offices with expert free delivery and installation.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/illumeaslat-divider.webp",
   "members": [
    "living-room/partitions/illumeaslat-divider",
    "living-room/partitions/maisonweave-partition",
@@ -3179,7 +3179,7 @@
   "name": "Premium Sofa Deals",
   "title": "Premium Sofa Deals UAE | Asghar Furniture",
   "meta_description": "Explore premium sofa deals at Asghar Furniture UAE. Discover stylish sectional sofas at special prices.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/grandis-sofa-bed.webp",
   "members": [
    "living-room/sectional-sofas/premium-sofa-deals/grandis-sofa-bed",
    "living-room/sectional-sofas/premium-sofa-deals/apollo-sectional-sofa",
@@ -3304,7 +3304,7 @@
   "name": "Sale Upto 70 Off",
   "title": "Sale Up to 75% OFF | Asghar Furniture",
   "meta_description": "Modern furniture & interiors",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/mckenna-platform-bed-with-free-mattress.webp",
   "members": [
    "bed-room/beds/bed-with-free-mattress/mckenna-platform-bed-with-free-mattress",
    "bed-room/beds/bed-with-free-mattress/veles-prime-tufted-bed-with-free-mattress",
@@ -3407,7 +3407,7 @@
   "name": "Sectional Sofas",
   "title": "L-Shaped & Sectional Sofas in Dubai | Asghar Furniture",
   "meta_description": "Upgrade your living room with luxury sectional sofas online. Find the best price on high-quality sofa sets at Asghar Furniture. Shop Now!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/dualis-sofa-bed.webp",
   "members": [
    "living-room/sectional-sofas/dualis-l-shape-sofa-bed",
    "living-room/sectional-sofas/loopcurve-sectional",
@@ -3526,7 +3526,7 @@
   "name": "Shoe Cabinets",
   "title": "Buy Shoe Cabinets & racks Online in UAE | Affordable Cabinets",
   "meta_description": "Say goodbye today to your shoe clutter because you can now get a shoe cabinet at a 25% discount by directly contacting us at Asghar Furniture. Order now!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/crestline-shoe-bench.webp",
   "members": [
    "storage-furniture/shoe-cabinets/crestline-shoe-bench",
    "storage-furniture/shoe-cabinets/megan-shoe-cabinet",
@@ -4988,7 +4988,7 @@
   "name": "Sofa Deals",
   "title": "Sofa Deals in Dubai | Premium Sofas: Asghar Furniture",
   "meta_description": "Discover luxury and comfort with Asghar Premium sofa deals. Get modern sofas at amazing prices across Dubai & UAE. Don’t miss out!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/spindleroll-sofa.webp",
   "members": [
    "living-room/sectional-sofas/dualis-l-shape-sofa-bed",
    "living-room/sectional-sofas/loopcurve-sectional",
@@ -5231,7 +5231,7 @@
   "name": "Sofa in 1999",
   "title": "Sofa in 1999 | Premium Sofas at Great Prices",
   "meta_description": "Find premium sofas for AED 1999 at Asghar Furniture. Discover stylish and comfortable sofas with secure shopping and fast delivery.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/kavryn-storage-sectional-sofa.webp",
   "members": [
    "living-room/sectional-sofas/sofa-in-1999/kavryn-storage-sectional-sofa",
    "living-room/sectional-sofas/sofa-in-1999/arwa-4-seater-modular-sofa",
@@ -5258,7 +5258,7 @@
   "name": "Sofa Price Above 2399",
   "title": "Sectional Sofa at Just AED 2299 in Dubai | Asghar Furniture",
   "meta_description": "Looking for a modern sectional sofa at the best price? Get yours for only AED 2299 at Asghar Furniture. Hurry – limited stock available!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/celvra-channel-sofa.webp",
   "members": [
    "living-room/sofas/sofa-price-above-2399/celvra-channel-sofa"
   ],
@@ -5270,7 +5270,7 @@
   "name": "Sofas",
   "title": "Shop Sofas & Sofa Sets in the UAE | Asghar Furniture",
   "meta_description": "Buy living room sofas online. Find the perfect sofa for your home at Asghar Furniture. Explore our collection. Shop Now !",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/spindleroll-sofa.webp",
   "members": [
    "living-room/sofas/spindleroll-sofa",
    "living-room/sofas/silledge-lounge-sofa",
@@ -5366,7 +5366,7 @@
   "name": "Storage Cabinets",
   "title": "Buy Storage Cabinets UAE | Modern & Luxury Designs",
   "meta_description": "Discover versatile storage cabinets at Asghar Furniture, UAE. Quality craftsmanship and durability, with effortless home delivery.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/cresta-storage-cabinet.webp",
   "members": [
    "storage-furniture/storage-cabinets/ardent-side-console",
    "bed-room/chest-of-drawers/luxo-chest-of-drawer",
@@ -5381,7 +5381,7 @@
   "name": "Storage Furniture",
   "title": "Buy Storage Furniture in Dubai by Asghar Furniture",
   "meta_description": "Shop modern storage furniture in Dubai with elegant designs and maximum functionality. Only at Asghar Furniture UAE.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/cresta-storage-cabinet.webp",
   "members": [
    "storage-furniture/deliceform-bench",
    "storage-furniture/shoe-cabinets/crestline-shoe-bench",
@@ -5416,7 +5416,7 @@
   "name": "TV Cabinets Deal",
   "title": "TV Cabinet Deals | Stylish Entertainment Centers",
   "meta_description": "Shop a wide range of TV cabinets and entertainment centers at affordable prices from Asghar Furniture. Find the perfect modern TV stand in UAE.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/tycoon-entertainment-center.webp",
   "members": [
    "living-room/tv-cabinets/tv-cabinets-deal/tycoon-entertainment-center",
    "living-room/tv-cabinets/tv-cabinets-deal/mauk-entertainment-center",
@@ -5454,7 +5454,7 @@
   "name": "TV Cabinets",
   "title": "TV Units & Cabinets in Dubai, UAE | Asghar Furniture",
   "meta_description": "Discover top-quality TV Cabinets in the UAE with Asghar Furniture. Customize your choice and enjoy free delivery &amp; installation. Shop now for the deals!",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/banners/tv-cabinet.webp",
   "members": [
    "living-room/tv-cabinets/bevelspan-tv-unit",
    "living-room/tv-cabinets/curveedge-minimal-floating-tv-unit",
@@ -5569,7 +5569,7 @@
   "name": "Wall Panel Beds",
   "title": "Buy Bed Headboards Online in UAE | Asghar Furniture",
   "meta_description": "Upgrade your bedroom effortlessly. Buy headboards online and explore our unique selection of upholstered and wooden headboards in various styles.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/vestonpanel-bed.webp",
   "members": [
    "bed-room/beds/wall-panel-beds/vestonpanel-bed",
    "bed-room/beds/wall-panel-beds/chevron-luxe-panel-headboard",
@@ -5587,7 +5587,7 @@
   "name": "Wardrobes",
   "title": "Buy Stylish Wardrobes at Asghar Furniture | Sale 25% - 75% Off",
   "meta_description": "Find our exquisite wardrobe collection by simply visiting our website Asghar Furniture, and solve all your storage problems in just one go. Order now.",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/archevia-wardrobe.webp",
   "members": [
    "bed-room/wardrobes/archevia-grand-wardrobe",
    "bed-room/wardrobes/tailorcase-3-door-wardrobe",
@@ -5645,7 +5645,7 @@
   "name": "Bedroom Sets",
   "title": "Bedroom Sets | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/jupiter-5-piece-bedroom-set.webp",
   "members": [
    "bed-room/bedroom-sets/jupiter-5-piece-bedroom-set",
    "bed-room/bedroom-sets/splendor-5-piece-bedroom-set",
@@ -5680,7 +5680,7 @@
   "name": "Beds",
   "title": "Beds | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/dovetail-bed.webp",
   "members": [
    "bed-room/beds/dovetail-bed",
    "bed-room/beds/insetbolster-bed",
@@ -5923,7 +5923,7 @@
   "name": "Bed With Free Mattress",
   "title": "Bed With Free Mattress | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/mckenna-platform-bed-with-free-mattress.webp",
   "members": [
    "bed-room/beds/bed-with-free-mattress/mckenna-platform-bed-with-free-mattress",
    "bed-room/beds/bed-with-free-mattress/veles-prime-tufted-bed-with-free-mattress",
@@ -5944,7 +5944,7 @@
   "name": "Beds Combo Deals",
   "title": "Beds Combo Deals | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/austin-storage-bed-combo-deal.webp",
   "members": [
    "bed-room/beds/beds-combo-deals/austin-storage-bed-combo-deal",
    "bed-room/beds/beds-combo-deals/estella-premium-tufted-bed-combo-deal",
@@ -5966,7 +5966,7 @@
   "name": "Beds In 999",
   "title": "Beds In 999 | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/colson-bed.webp",
   "members": [
    "bed-room/beds/beds-in-999/colson-bed",
    "bed-room/beds/beds-in-999/ovia-upholstered-bed",
@@ -5994,7 +5994,7 @@
   "name": "Wall Panel Beds",
   "title": "Wall Panel Beds | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/vestonpanel-bed.webp",
   "members": [
    "bed-room/beds/wall-panel-beds/vestonpanel-bed",
    "bed-room/beds/wall-panel-beds/chevron-luxe-panel-headboard",
@@ -6012,7 +6012,7 @@
   "name": "Bunk Beds",
   "title": "Bunk Beds | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/bliss-upholstered-bunk-bed.webp",
   "members": [
    "bed-room/bunk-beds/bliss-upholstered-bunk-bed",
    "bed-room/bunk-beds/elite-bunk-bed",
@@ -6031,7 +6031,7 @@
   "name": "Chest Of Drawers",
   "title": "Chest Of Drawers | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/merrowwood-chest.webp",
   "members": [
    "bed-room/chest-of-drawers/merrowwood-chest",
    "bed-room/chest-of-drawers/luxetrim-chest",
@@ -6066,7 +6066,7 @@
   "name": "Computer Study Desks",
   "title": "Computer Study Desks | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/vergeedge-desk.webp",
   "members": [
    "bed-room/computer-study-desks/vergeedge-desk",
    "bed-room/computer-study-desks/splaycraft-desk",
@@ -6093,7 +6093,7 @@
   "name": "Dressing Tables",
   "title": "Dressing Tables | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/tierflute-vanity.webp",
   "members": [
    "bed-room/dressing-tables/tierflute-vanity",
    "bed-room/dressing-tables/modestline-vanity-set",
@@ -6151,7 +6151,7 @@
   "name": "Mattresses",
   "title": "Mattresses | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/soothe-bt-21cm-mattress.webp",
   "members": [
    "bed-room/mattresses/soothe-bt-21cm-mattress",
    "bed-room/mattresses/sleepo-euro-pt-25cm-mattress",
@@ -6192,7 +6192,7 @@
   "name": "Mirrors",
   "title": "Mirrors | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/crowngrid-mirror.webp",
   "members": [
    "bed-room/mirrors/crowngrid-mirror",
    "bed-room/mirrors/paramount-luxe-mirror",
@@ -6219,7 +6219,7 @@
   "name": "Nightstands",
   "title": "Nightstands | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/calmcase-nightstand.webp",
   "members": [
    "bed-room/nightstands/calmcase-nightstand",
    "bed-room/nightstands/insettier-nightstand",
@@ -6293,7 +6293,7 @@
   "name": "Ottomans",
   "title": "Ottomans | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/walden-square-ottoman.webp",
   "members": [
    "bed-room/ottomans/walden-square-ottoman",
    "bed-room/ottomans/disc-tray-storage-ottoman",
@@ -6320,7 +6320,7 @@
   "name": "Wardrobes",
   "title": "Wardrobes | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/archevia-wardrobe.webp",
   "members": [
    "bed-room/wardrobes/archevia-grand-wardrobe",
    "bed-room/wardrobes/tailorcase-3-door-wardrobe",
@@ -6378,7 +6378,7 @@
   "name": "Kids Beds",
   "title": "Kids Beds | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/rainbowguard-kids-bed.webp",
   "members": [
    "kids-furniture/kids-bed/rainbowguard-kids-bed",
    "kids-furniture/kids-bed/pockethaven-kids-bed",
@@ -6413,7 +6413,7 @@
   "name": "Accent Arm Chairs",
   "title": "Accent Arm Chairs | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/swiveldrum-accent-chair.webp",
   "members": [
    "living-room/accent-arm-chairs/swiveldrum-accent-chair",
    "living-room/accent-arm-chairs/pillararc-lounge-chair",
@@ -6489,7 +6489,7 @@
   "name": "Armchair Deals",
   "title": "Armchair Deals | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/harper-upholstered-arm-chair-set-of-2.webp",
   "members": [
    "living-room/accent-arm-chairs/armchair-deals/harper-upholstered-arm-chair-set-of-2",
    "living-room/accent-arm-chairs/armchair-deals/new-york-luxury-armchair",
@@ -6510,7 +6510,7 @@
   "name": "Arabic / Majlis Collection",
   "title": "Arabic / Majlis Collection | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/categories/majlis-collection.webp",
   "members": [
    "living-room/arabic-majlis-collection/masar-majlis",
    "living-room/arabic-majlis-collection/kinan-majlis",
@@ -6541,7 +6541,7 @@
   "name": "Bar Chairs",
   "title": "Bar Chairs | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/silex-bar-stool.webp",
   "members": [
    "living-room/bar-chairs/silex-bar-stool",
    "living-room/bar-chairs/kiva-bar-stool",
@@ -6575,7 +6575,7 @@
   "name": "Center Tables",
   "title": "Center Tables | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/kallixsquare-center-table.webp",
   "members": [
    "living-room/center-tables/kallixsquare-center-table",
    "living-room/center-tables/luxeline-coffee-table",
@@ -6669,7 +6669,7 @@
   "name": "Chaise Lounges",
   "title": "Chaise Lounges | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/arik-chaise-lounge.webp",
   "members": [
    "living-room/chaise-lounges/cadenceplush-bench",
    "living-room/chaise-lounges/plushdome-bench",
@@ -6707,7 +6707,7 @@
   "name": "Console And Sideboards",
   "title": "Console And Sideboards | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/xrail-console.webp",
   "members": [
    "living-room/console-and-sideboards/xrail-console-table",
    "living-room/console-and-sideboards/bridgeblock-console",
@@ -6737,7 +6737,7 @@
   "name": "Daybeds",
   "title": "Daybeds | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/linearspan-daybed.webp",
   "members": [
    "living-room/daybeds/linearspan-daybed",
    "living-room/daybeds/bespokeplatform-sofa-bed",
@@ -6771,7 +6771,7 @@
   "name": "Dining Chairs",
   "title": "Dining Chairs | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/kanso-dining-chair.webp",
   "members": [
    "living-room/dining-chairs/kanso-dining-chair",
    "living-room/dining-chairs/linden-dining-chair",
@@ -6798,7 +6798,7 @@
   "name": "Dining Sets",
   "title": "Dining Sets | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/luxora-dining.webp",
   "members": [
    "living-room/dining-sets/luxora-dining-set",
    "living-room/dining-sets/zorano-dining-set",
@@ -6837,7 +6837,7 @@
   "name": "Dining Tables",
   "title": "Dining Tables | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/obsidian-dining-table.webp",
   "members": [
    "living-room/dining-tables/obsidian-dining-table",
    "living-room/dining-tables/eclipse-round-dining-table",
@@ -6871,7 +6871,7 @@
   "name": "Loveseats",
   "title": "Loveseats | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/cambre-loveseat.webp",
   "members": [
    "living-room/loveseats/cambre-loveseat",
    "living-room/loveseats/sylvia-chair-and-loveseat-set",
@@ -6896,7 +6896,7 @@
   "name": "Partitions",
   "title": "Partitions | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/illumeaslat-divider.webp",
   "members": [
    "living-room/partitions/illumeaslat-divider",
    "living-room/partitions/maisonweave-partition",
@@ -6918,7 +6918,7 @@
   "name": "Sectional Sofas",
   "title": "Sectional Sofas | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/dualis-sofa-bed.webp",
   "members": [
    "living-room/sectional-sofas/dualis-l-shape-sofa-bed",
    "living-room/sectional-sofas/loopcurve-sectional",
@@ -7037,7 +7037,7 @@
   "name": "Premium Sofa Deals",
   "title": "Premium Sofa Deals | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/grandis-sofa-bed.webp",
   "members": [
    "living-room/sectional-sofas/premium-sofa-deals/grandis-sofa-bed",
    "living-room/sectional-sofas/premium-sofa-deals/apollo-sectional-sofa",
@@ -7059,7 +7059,7 @@
   "name": "Sofa In 1999",
   "title": "Sofa In 1999 | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/kavryn-storage-sectional-sofa.webp",
   "members": [
    "living-room/sectional-sofas/sofa-in-1999/kavryn-storage-sectional-sofa",
    "living-room/sectional-sofas/sofa-in-1999/arwa-4-seater-modular-sofa",
@@ -7086,7 +7086,7 @@
   "name": "Sofas",
   "title": "Sofas | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/spindleroll-sofa.webp",
   "members": [
    "living-room/sofas/spindleroll-sofa",
    "living-room/sofas/silledge-lounge-sofa",
@@ -7182,7 +7182,7 @@
   "name": "Sofa Price Above 2399",
   "title": "Sofa Price Above 2399 | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/celvra-channel-sofa.webp",
   "members": [
    "living-room/sofas/sofa-price-above-2399/celvra-channel-sofa"
   ],
@@ -7194,7 +7194,7 @@
   "name": "TV Cabinets",
   "title": "TV Cabinets | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/banners/tv-cabinet.webp",
   "members": [
    "living-room/tv-cabinets/bevelspan-tv-unit",
    "living-room/tv-cabinets/curveedge-minimal-floating-tv-unit",
@@ -7309,7 +7309,7 @@
   "name": "TV Cabinets Deal",
   "title": "TV Cabinets Deal | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/tycoon-entertainment-center.webp",
   "members": [
    "living-room/tv-cabinets/tv-cabinets-deal/tycoon-entertainment-center",
    "living-room/tv-cabinets/tv-cabinets-deal/mauk-entertainment-center",
@@ -7347,7 +7347,7 @@
   "name": "Shoe Cabinets",
   "title": "Shoe Cabinets | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/crestline-shoe-bench.webp",
   "members": [
    "storage-furniture/shoe-cabinets/crestline-shoe-bench",
    "storage-furniture/shoe-cabinets/megan-shoe-cabinet",
@@ -7377,7 +7377,7 @@
   "name": "Storage Cabinets",
   "title": "Storage Cabinets | Asghar Furniture",
   "meta_description": "",
-  "banner": "assets/img/banners/category-default.webp",
+  "banner": "assets/img/products/cresta-storage-cabinet.webp",
   "members": [
    "storage-furniture/storage-cabinets/ardent-side-console",
    "storage-furniture/storage-cabinets/cresta-storage-cabinet"

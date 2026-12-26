@@ -19,6 +19,10 @@ Disallow: /login$
 Disallow: /login/
 Disallow: /order-tracking$
 Disallow: /order-tracking/
+Disallow: /search$
+Disallow: /search/
+Disallow: /customization/thank-you/
+Disallow: /b2b_test_enquiry/
 
 # Sitemap location
 Sitemap: https://www.asgharfurniture.ae/sitemap.xml

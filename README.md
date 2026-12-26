@@ -68,13 +68,16 @@ No build step or dependencies needed (Python 3 + Pillow only for the scripts).
 ```bash
 python3 -m http.server 8000
 # then visit http://localhost:8000
+
+# Sandbox preview with cache-busting and automatic reload when core files change:
+python3 scripts/preview_server.py --port 8000
 ```
 
 ## Deploy
 
 Plain static files — deploy anywhere:
 
-- **GitHub Pages:** Settings → Pages → Deploy from branch (`main`, `/root`)
+- **GitHub Pages sandbox:** https://narendrarathod33-ui.github.io/Asghar-Furniture/ — deployed by `.github/workflows/pages.yml` from `arena/8a48ee52-asghar-furniture`. The workflow publishes only public site assets and disables forms, checkout, and indexing on the GitHub domain.
 - **Netlify / Vercel:** point at this repo, no build command needed
 - **Any web host:** upload the folder contents to the web root
 

@@ -13,7 +13,7 @@
   <meta property="og:title" content="Shop 2-Door Armoire | Elegant &amp; Functional Storage">
   <meta property="og:description" content="This brilliant 2-door wardrobe by Asghar Furniture will give you peace of mind by keeping your room clutter-free without sacrificing valuable floor space. The Pumpkin 2-Door Armoire features two additional bottom drawers to keep knickknacks and other belongings neatly organized. Specifications Moder">
   <meta property="og:url" content="https://www.asgharfurniture.ae/bed-room/wardrobes/pumpkin-2-door-armoire/">
-  <meta property="og:image" content="https://www.asgharfurniture.ae/media/product-images/pumpkin-2-door-armoire/hero.webp">
+  <meta property="og:image" content="https://www.asgharfurniture.ae/assets/img/products/pumpkin-2-door-armoire.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1a17'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23c9a35c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../../assets/css/style.css">
@@ -38,7 +38,7 @@
       <form class="hdr-search" id="hdrSearch" action="../../../search/" method="get" role="search">
         <div class="hdr-search-box">
           <img src="../../../assets/img/header-opt/01_Search.svg" alt="" width="18" height="18" aria-hidden="true">
-          <input type="search" name="q" id="hdrSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+          <input type="search" name="q" id="hdrSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off" maxlength="100">
         </div>
         <div class="hdr-suggest" id="hdrSuggest" hidden></div>
       </form>
@@ -58,7 +58,7 @@
         <a class="hdr-action hdr-mini" href="tel:800274427" aria-label="Call 800274427"><img src="../../../assets/img/header-opt/01_Phone.svg" alt="" width="18" height="18" aria-hidden="true"><span>800274427</span></a>
         <a class="hdr-action" href="../../../wishlist/" aria-label="Wishlist"><img src="../../../assets/img/header-opt/01_Like.svg" alt="" width="18" height="18" aria-hidden="true"><span>Wishlist</span></a>
         <a class="hdr-action" href="../../../account/" aria-label="Account"><img src="../../../assets/img/header-opt/01_User.svg" alt="" width="18" height="18" aria-hidden="true"><span>Account</span></a>
-        <a class="hdr-action" href="../../../cart/" aria-label="Cart"><img src="../../../assets/img/header-opt/01_Shopping.svg" alt="" width="18" height="18" aria-hidden="true"><span>Cart</span><span class="cart-badge" id="cartCount" hidden>0</span></a>
+        <a class="hdr-action" href="../../../cart/" aria-label="Cart"><img src="../../../assets/img/header-opt/01_Shopping.svg" alt="" width="18" height="18" aria-hidden="true"><span>Cart</span> <span class="cart-badge" id="cartCount" aria-hidden="true" hidden>0</span></a>
       </div>
     </div>
   </header>
@@ -66,7 +66,7 @@
     <form class="m-search-form" id="mSearchForm" action="../../../search/" method="get" role="search">
       <div class="hdr-search-box">
         <img src="../../../assets/img/header-opt/01_Search.svg" alt="" width="18" height="18" aria-hidden="true">
-        <input type="search" name="q" id="mSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+        <input type="search" name="q" id="mSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off" maxlength="100">
       </div>
       <button type="submit" class="m-search-go">Search</button>
       <button type="button" class="m-search-close" id="mSearchClose" aria-label="Close search">✕</button>
@@ -82,7 +82,7 @@
             <div class="pd-main pd-stage" id="pdStage" tabindex="0" role="region" aria-label="Product photos">
               <img id="pdMainImg" src="../../../assets/img/products/pumpkin-2-door-armoire.webp" alt="Pumpkin 2 - Door Armoire" width="1000" height="750" fetchpriority="high">
               <span class="pd-badge">Made to Order</span>
-              <button type="button" class="pd-nav pd-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="pd-nav pd-next" aria-label="Next photo">&#8250;</button>
+              <button type="button" class="pd-nav pd-prev" aria-label="Previous photo"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 5 4 5"/></svg></button><button type="button" class="pd-nav pd-next" aria-label="Next photo"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 4 5-4 5"/></svg></button>
               <button type="button" class="pd-expand" aria-label="View photo fullscreen"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
             </div>
             <div class="pd-thumbs"><button type="button" class="pd-thumb active" data-full="../../../assets/img/products/pumpkin-2-door-armoire.webp" aria-label="View photo 1" aria-current="true"><img src="../../../assets/img/products/pumpkin-2-door-armoire.webp" alt="Pumpkin 2 - Door Armoire — photo 1" loading="lazy" decoding="async" width="168" height="128"></button>
@@ -105,7 +105,7 @@
               </ul>
               
               <div class="pd-buyrow">
-                <div class="pd-qty"><button type="button" id="pdQtyMinus" aria-label="Decrease quantity">&#8722;</button><input id="pdQty" type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" id="pdQtyPlus" aria-label="Increase quantity">+</button></div>
+                <div class="pd-qty"><button type="button" id="pdQtyMinus" aria-label="Decrease quantity"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg></button><input id="pdQty" type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" id="pdQtyPlus" aria-label="Increase quantity"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8M8 4v8"/></svg></button></div>
                 <button type="button" class="pd-btn-add" data-add-to-cart data-slug="pumpkin-2-door-armoire" data-name="Pumpkin 2 - Door Armoire" data-price="1099" data-image="assets/img/products/pumpkin-2-door-armoire.webp" data-sku="AFWA25767-WH2" data-compare="1374">ADD TO CART</button>
               </div>
               <div class="pd-two-btns">
@@ -131,30 +131,32 @@
       </div>
       <section class="section section-alt" id="recentSection" data-prefix="../../../" hidden><div class="container"><div class="section-head"><h2>Recently Viewed</h2></div><div class="product-grid" id="recentGrid"></div></div></section>
       <div class="pd-lightbox" id="pdLightbox" hidden role="dialog" aria-modal="true" aria-label="Product photo viewer">
-      <button type="button" class="pd-lb-btn pd-lb-close" aria-label="Close viewer">&#215;</button>
-      <button type="button" class="pd-lb-btn pd-lb-prev" aria-label="Previous photo">&#8249;</button>
+      <button type="button" class="pd-lb-btn pd-lb-close" aria-label="Close viewer"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+      <button type="button" class="pd-lb-btn pd-lb-prev" aria-label="Previous photo"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 5 4 5"/></svg></button>
       <img src="../../../assets/img/products/pumpkin-2-door-armoire.webp" alt="Pumpkin 2 - Door Armoire">
-      <button type="button" class="pd-lb-btn pd-lb-next" aria-label="Next photo">&#8250;</button>
+      <button type="button" class="pd-lb-btn pd-lb-next" aria-label="Next photo"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 4 5-4 5"/></svg></button>
       <p class="pd-lb-count"></p>
     </div>
       <div class="cust-overlay" id="custModal" hidden role="dialog" aria-modal="true" aria-label="Customize this furniture">
       <div class="cust-modal">
-        <button type="button" class="cust-close" id="custClose" aria-label="Close customization form">&#215;</button>
+        <button type="button" class="cust-close" id="custClose" aria-label="Close customization form"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
         <div class="cust-body">
           <h2>Want to customize your furniture?</h2>
           <p class="cust-sub">Fill out the form, and we'll get back to you shortly.</p>
-          <form class="cust-form" id="custForm" data-product-name="Pumpkin 2 - Door Armoire" data-product-sku="AFWA25767-WH2">
+          <form class="cust-form" id="custForm" action="../../../api/forms/customization" method="post" enctype="multipart/form-data" data-product-name="Pumpkin 2 - Door Armoire" data-product-sku="AFWA25767-WH2">
+            <input type="hidden" name="productName" value="Pumpkin 2 - Door Armoire"><input type="hidden" name="productSku" value="AFWA25767-WH2"><input type="hidden" name="website" value="" tabindex="-1" aria-hidden="true">
             <div class="cust-row">
-              <input required type="text" name="fullName" placeholder="Full Name" aria-label="Full Name">
-              <div class="cust-phone-wrap"><span class="cust-phone-prefix">+971</span><input required type="tel" name="phone" placeholder="Phone number" aria-label="Phone number"></div>
+              <input required type="text" name="fullName" placeholder="Full Name" aria-label="Full Name" autocomplete="name" maxlength="100">
+              <div class="cust-phone-wrap"><span class="cust-phone-prefix">+971</span><input required type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" inputmode="tel" maxlength="20"></div>
             </div>
-            <input required type="email" name="email" placeholder="Email" aria-label="Email">
-            <textarea required name="details" rows="5" placeholder="Please describe the customization details" aria-label="Please describe the customization details"></textarea>
-            <label class="cust-file-label"><span>Please attach a reference image (if any):</span>
+            <input required type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" maxlength="254">
+            <textarea required name="details" rows="5" placeholder="Please describe the customization details" aria-label="Please describe the customization details" maxlength="3000"></textarea>
+            <label class="cust-file-label"><span>Please attach a reference image (if any; JPG, PNG, WebP or GIF, up to 5 MB):</span>
               <div class="cust-file-row"><button type="button" class="cust-file-btn" id="custFileBtn">Choose File</button><span class="cust-file-name" id="custFileName">No file chosen</span></div>
-              <input class="cust-file-input" type="file" id="custFileInput" accept="image/*" aria-label="Attach a reference image">
+              <input class="cust-file-input" type="file" name="file" id="custFileInput" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Attach a reference image" tabindex="-1">
             </label>
-            <p class="cust-error" id="custError" hidden></p>
+            <p class="cust-error" id="custError" role="status" aria-live="polite" hidden></p>
+            <p class="sandbox-notice" data-sandbox-notice hidden>Sandbox preview: customization requests are disabled and are not sent.</p>
             <button type="submit" class="cust-submit" id="custSubmit">SEND</button>
           </form>
         </div>
@@ -189,7 +191,7 @@
     <section class="af-nl-wrap" aria-label="Newsletter signup"><div class="af-nl-inner">
       <h3 class="af-nl-title">Sign up to our newsletter</h3>
       <p class="af-nl-sub">Get the latest news and special offers</p>
-      <form class="nl-form" novalidate><div class="af-nl-row"><input class="nl-email" type="email" placeholder="Your email address" aria-label="Email address" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../../../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../../../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" hidden></p></form>
+      <form class="nl-form" action="../../../api/newsletter/subscribe" method="post"><div class="af-nl-row"><input class="nl-email" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" maxlength="254" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" name="agree" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../../../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../../../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" role="status" aria-live="polite" hidden></p></form>
     </div></section>
     <section class="af-partners-wrap">
       <p class="af-partners-title">PARTNERED WITH</p>
@@ -221,7 +223,7 @@
     <section class="af-nl-wrap" aria-label="Newsletter signup"><div class="af-nl-inner">
       <h3 class="af-nl-title">Sign up to our newsletter</h3>
       <p class="af-nl-sub">Get the latest news and special offers</p>
-      <form class="nl-form" novalidate><div class="af-nl-row"><input class="nl-email" type="email" placeholder="Your email address" aria-label="Email address" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../../../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../../../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" hidden></p></form>
+      <form class="nl-form" action="../../../api/newsletter/subscribe" method="post"><div class="af-nl-row"><input class="nl-email" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" maxlength="254" required><button class="nl-btn" type="submit">SIGN UP</button></div><label class="af-nl-consent"><input class="nl-agree" type="checkbox" name="agree" required><span class="af-nl-consent-text">By signing up you agree to our <a href="../../../terms-and-conditions/">Terms and Conditions</a> and have read our <a href="../../../privacy-policy/">Privacy Policy</a>.</span></label><p class="af-nl-msg" role="status" aria-live="polite" hidden></p></form>
     </div></section>
     <section class="af-m-partners">
       <p class="af-partners-title">PARTNERED WITH</p>
@@ -248,11 +250,11 @@
   </div>
   <a class="wa-fab" href="https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
   <div class="mini-overlay" id="miniOverlay" hidden></div>
-  <aside class="mini-drawer" id="miniDrawer" aria-hidden="true" role="dialog" aria-label="Mini cart" tabindex="-1">
+  <aside class="mini-drawer" id="miniDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mini cart" tabindex="-1" inert>
     <div class="mini-handle" aria-hidden="true"></div>
     <div class="mini-topbar">
       <div class="mini-titlearea"><div class="mini-htitle">Your cart</div><div class="mini-subtitle" id="miniSubtitle">Cart is empty</div></div>
-      <button type="button" class="mini-close" id="miniClose" aria-label="Close">✕</button>
+      <button type="button" class="mini-close" id="miniClose" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
     </div>
     <div class="mini-content" id="miniContent"></div>
     <div class="mini-footer">

@@ -14,8 +14,9 @@ Use --refresh to rebuild data/*.json from the /tmp snapshot files.
 import html as htmllib
 import json, os, re, sys, urllib.parse
 
-ROOT = "/home/user/asghar-furniture"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.asgharfurniture.ae"
+CONTACT_EMAIL = "info@asgharfurniture.ae"  # Already published on the contact page.
 DATA_DIR = os.path.join(ROOT, "data")
 
 GALLERY_MAP = {}
@@ -98,9 +99,65 @@ NAME_OVERRIDES = {
     "kids-bed": "Kids Beds", "bedroom-sets": "Bedroom Sets",
 }
 
+DEFAULT_CATEGORY_HERO = "assets/img/banners/category-default.webp"
+CATEGORY_HERO_IMAGES = {
+    "bed-room": "assets/img/banners/bedroom.webp",
+    "living-room": "assets/img/banners/living-room.webp",
+    "arabic-majlis-collection": "assets/img/categories/majlis-collection.webp",
+    "kids-furniture": "assets/img/categories/kids-furniture.webp",
+    "new-arrivals": "assets/img/banners/new-arrivals.webp",
+    "tv-cabinets": "assets/img/banners/tv-cabinet.webp",
+    "accent-arm-chairs": "assets/img/products/swiveldrum-accent-chair.webp",
+    "bar-chairs": "assets/img/products/silex-bar-stool.webp",
+    "bed-deals": "assets/img/products/dovetail-bed.webp",
+    "bedroom-sets": "assets/img/products/jupiter-5-piece-bedroom-set.webp",
+    "beds": "assets/img/products/dovetail-bed.webp",
+    "bunk-beds": "assets/img/products/bliss-upholstered-bunk-bed.webp",
+    "center-tables": "assets/img/products/kallixsquare-center-table.webp",
+    "chaise-lounges": "assets/img/products/arik-chaise-lounge.webp",
+    "chest-of-drawers": "assets/img/products/merrowwood-chest.webp",
+    "computer-study-desks": "assets/img/products/vergeedge-desk.webp",
+    "console-and-sideboards": "assets/img/products/xrail-console.webp",
+    "cushions": "assets/img/products/scarlet-filled-cushion.webp",
+    "daybeds": "assets/img/products/linearspan-daybed.webp",
+    "dining-chairs": "assets/img/products/kanso-dining-chair.webp",
+    "dining-sets": "assets/img/products/luxora-dining.webp",
+    "dining-tables": "assets/img/products/obsidian-dining-table.webp",
+    "dressing-tables": "assets/img/products/tierflute-vanity.webp",
+    "home-office": "assets/img/products/calmcraft-home-office.webp",
+    "kids-bed": "assets/img/products/rainbowguard-kids-bed.webp",
+    "loveseats": "assets/img/products/cambre-loveseat.webp",
+    "mattresses": "assets/img/products/soothe-bt-21cm-mattress.webp",
+    "mirrors": "assets/img/products/crowngrid-mirror.webp",
+    "nest-of-tables": "assets/img/products/ardyn-nesting-trio.webp",
+    "nightstands": "assets/img/products/calmcase-nightstand.webp",
+    "ottomans": "assets/img/products/walden-square-ottoman.webp",
+    "partitions": "assets/img/products/illumeaslat-divider.webp",
+    "sectional-sofas": "assets/img/products/dualis-sofa-bed.webp",
+    "shoe-cabinets": "assets/img/products/crestline-shoe-bench.webp",
+    "sofa-deals": "assets/img/products/spindleroll-sofa.webp",
+    "sofas": "assets/img/products/spindleroll-sofa.webp",
+    "storage-cabinets": "assets/img/products/cresta-storage-cabinet.webp",
+    "storage-furniture": "assets/img/products/cresta-storage-cabinet.webp",
+    "wall-panel-beds": "assets/img/products/vestonpanel-bed.webp",
+    "wardrobes": "assets/img/products/archevia-wardrobe.webp",
+}
+
 # ---------------------------------------------------------------- helpers
 def esc(s):
     return htmllib.escape(str(s or ""), quote=True)
+
+def policy_text(s):
+    """Link the existing contact email without interpreting any other stored HTML."""
+    text = str(s or "").replace("[email protected]", CONTACT_EMAIL)
+    pieces = re.split(r"(" + re.escape(CONTACT_EMAIL) + r")", text)
+    return "".join(f'<a href="mailto:{CONTACT_EMAIL}">{esc(piece)}</a>' if piece == CONTACT_EMAIL else esc(piece) for piece in pieces)
+
+def category_description(cat):
+    if cat.get("meta_description"):
+        return cat["meta_description"]
+    name = cat.get("name") or humanize(cat["path"].split("/")[-1])
+    return f"Explore {name} at Asghar Furniture in the UAE. Browse designs and find furniture for your space."
 
 def clean_text(s):
     s = str(s or "")
@@ -201,6 +258,28 @@ def subcategory_for(p_path, page_path):
         return "/".join(segs[:i + 2])
     return "/".join(segs[:i + 1])
 
+def category_hero(path, banner="", members=(), prod_by_path=None):
+    """Use a collection's own image, then a representative product from it."""
+    if banner and banner != DEFAULT_CATEGORY_HERO:
+        return banner
+    slug = path.rsplit("/", 1)[-1]
+    if slug in CATEGORY_HERO_IMAGES:
+        return CATEGORY_HERO_IMAGES[slug]
+    if path in ("shop-catalog", "asghar-deal"):
+        return DEFAULT_CATEGORY_HERO
+    for member in members or ():
+        product = member if isinstance(member, dict) else (prod_by_path or {}).get(member, {})
+        if product.get("image"):
+            return product["image"]
+    return DEFAULT_CATEGORY_HERO
+
+
+def category_hero_fit(image):
+    if image == DEFAULT_CATEGORY_HERO or image.startswith(("assets/img/pages/", "assets/img/pages2/")):
+        return "cover"
+    return "contain"
+
+
 def fallback_members(page_path, products):
     deal_segs = {"beds-in-999", "sofa-in-1999", "bed-with-free-mattress",
                  "beds-combo-deals", "tv-cabinets-deal", "premium-sofa-deals"}
@@ -249,7 +328,7 @@ def prepare_data():
         })
 
     def banner_local(cands):
-        default = "assets/img/banners/category-default.webp"
+        default = DEFAULT_CATEGORY_HERO
         for c in cands or []:
             if "category-default" in c:
                 return default
@@ -275,6 +354,7 @@ def prepare_data():
         return out
 
     categories, pages = [], []
+    products_by_path = {p["path"]: p for p in products}
     blog_index_rec = None
     for r in R:
         if r["kind"] != "page":
@@ -321,10 +401,11 @@ def prepare_data():
             if extra:
                 members = members + extra
                 source += "+segment"
+        banner = banner_local(r.get("banner_candidates", []))
         categories.append({
             "path": path, "name": name, "title": r["title"],
             "meta_description": r["meta_description"],
-            "banner": banner_local(r.get("banner_candidates", [])),
+            "banner": category_hero(path, banner, members, products_by_path),
             "members": members, "member_source": source,
             "blocks": blocks_with_local(r.get("blocks", [])),
         })
@@ -339,12 +420,12 @@ def prepare_data():
             prefixes.add("/".join(segs[:i]))
     for pre in sorted(prefixes - existing_cat_paths):
         name = humanize(pre.split("/")[-1])
+        members = [p["path"] for p in products if p["path"].startswith(pre + "/")]
         categories.append({
             "path": pre, "name": name,
             "title": f"{name} | Asghar Furniture",
-            "meta_description": "", "banner": "assets/img/banners/category-default.webp",
-            "members": [p["path"] for p in products if p["path"].startswith(pre + "/")],
-            "member_source": "local-subcategory", "blocks": [],
+            "meta_description": "", "banner": category_hero(pre, members=members, prod_by_path=products_by_path),
+            "members": members, "member_source": "local-subcategory", "blocks": [],
         })
 
     posts = []
@@ -392,18 +473,19 @@ def prefix_for(path):
 
 def head_html(title, meta_desc, path, prefix, og_image="", ld=None):
     canon = f"{BASE}/{path}/" if path else f"{BASE}/"
-    og_img = og_image or f"{BASE}/media/banners/category-default.webp"
+    robots = "noindex, follow" if path in {u[0] for u in UTILITY_PAGES} else "index, follow"
+    og_img = og_image or f"{BASE}/assets/img/banners/category-default.webp"
     ld_html = ""
     if ld:
         graphs = ld if isinstance(ld, list) else [ld]
         for g in graphs:
             ld_html += ('\n  <script type="application/ld+json">\n  '
-                        + json.dumps(g, ensure_ascii=False) + "\n  </script>")
+                        + json.dumps(g, ensure_ascii=False).replace("</", "<\\/") + "\n  </script>")
     return f"""<meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc((meta_desc or '')[:320])}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="{robots}">
   <link rel="canonical" href="{esc(canon)}">
   <meta name="theme-color" content="#1c1a17">
   <meta property="og:type" content="website">
@@ -446,7 +528,7 @@ def header_html(prefix):
       <form class="hdr-search" id="hdrSearch" action="{prefix}search/" method="get" role="search">
         <div class="hdr-search-box">
           {_ic("01_Search.svg")}
-          <input type="search" name="q" id="hdrSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+          <input type="search" name="q" id="hdrSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off" maxlength="100">
         </div>
         <div class="hdr-suggest" id="hdrSuggest" hidden></div>
       </form>
@@ -459,7 +541,7 @@ def header_html(prefix):
         <a class="hdr-action hdr-mini" href="tel:800274427" aria-label="Call 800274427">{_ic("01_Phone.svg")}<span>800274427</span></a>
         <a class="hdr-action" href="{prefix}wishlist/" aria-label="Wishlist">{_ic("01_Like.svg")}<span>Wishlist</span></a>
         <a class="hdr-action" href="{prefix}account/" aria-label="Account">{_ic("01_User.svg")}<span>Account</span></a>
-        <a class="hdr-action" href="{prefix}cart/" aria-label="Cart">{_ic("01_Shopping.svg")}<span>Cart</span><span class="cart-badge" id="cartCount" hidden>0</span></a>
+        <a class="hdr-action" href="{prefix}cart/" aria-label="Cart">{_ic("01_Shopping.svg")}<span>Cart</span> <span class="cart-badge" id="cartCount" aria-hidden="true" hidden>0</span></a>
       </div>
     </div>
   </header>
@@ -467,7 +549,7 @@ def header_html(prefix):
     <form class="m-search-form" id="mSearchForm" action="{prefix}search/" method="get" role="search">
       <div class="hdr-search-box">
         {_ic("01_Search.svg")}
-        <input type="search" name="q" id="mSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+        <input type="search" name="q" id="mSearchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off" maxlength="100">
       </div>
       <button type="submit" class="m-search-go">Search</button>
       <button type="button" class="m-search-close" id="mSearchClose" aria-label="Close search">✕</button>
@@ -515,12 +597,12 @@ def footer_html(prefix):
     def _acc(title, items):
         return f'<details class="af-acc"><summary class="af-acc-head">{esc(title)}<span class="af-acc-icon" aria-hidden="true">+</span></summary><ul class="af-acc-list">{_links(items)}</ul></details>'
     def _nl():
-        return (f'<form class="nl-form" novalidate>'
-                f'<div class="af-nl-row"><input class="nl-email" type="email" placeholder="Your email address" aria-label="Email address" required>'
+        return (f'<form class="nl-form" action="{prefix}api/newsletter/subscribe" method="post">'
+                f'<div class="af-nl-row"><input class="nl-email" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" maxlength="254" required>'
                 f'<button class="nl-btn" type="submit">SIGN UP</button></div>'
-                f'<label class="af-nl-consent"><input class="nl-agree" type="checkbox" required>'
+                f'<label class="af-nl-consent"><input class="nl-agree" type="checkbox" name="agree" required>'
                 f'<span class="af-nl-consent-text">By signing up you agree to our <a href="{prefix}terms-and-conditions/">Terms and Conditions</a> and have read our <a href="{prefix}privacy-policy/">Privacy Policy</a>.</span></label>'
-                f'<p class="af-nl-msg" hidden></p></form>')
+                f'<p class="af-nl-msg" role="status" aria-live="polite" hidden></p></form>')
     def _socials():
         return "".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" class="af-social-link" aria-label="{a}" title="{a}"><img src="{prefix}assets/img/footer-opt/{img}" alt="{a}" width="18" height="18" loading="lazy"></a>' for u, img, a in socials)
     def _partners():
@@ -594,11 +676,11 @@ def footer_html(prefix):
   </div>
   <a class="wa-fab" href="https://wa.me/971800274427?text=Hi%20Asghar%20Furniture%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">{wa_svg}</a>
   <div class="mini-overlay" id="miniOverlay" hidden></div>
-  <aside class="mini-drawer" id="miniDrawer" aria-hidden="true" role="dialog" aria-label="Mini cart" tabindex="-1">
+  <aside class="mini-drawer" id="miniDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mini cart" tabindex="-1" inert>
     <div class="mini-handle" aria-hidden="true"></div>
     <div class="mini-topbar">
       <div class="mini-titlearea"><div class="mini-htitle">Your cart</div><div class="mini-subtitle" id="miniSubtitle">Cart is empty</div></div>
-      <button type="button" class="mini-close" id="miniClose" aria-label="Close">✕</button>
+      <button type="button" class="mini-close" id="miniClose" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
     </div>
     <div class="mini-content" id="miniContent"></div>
     <div class="mini-footer">
@@ -690,27 +772,6 @@ def card_html(p, prefix, catalog=False, subpath=None):
               <h3><a href="{prefix}{p['path']}/">{esc(p['name'])}</a></h3>
               <p class="price">{price_html(p.get('price',''), p.get('price_high',''))}</p>
             </article>"""
-
-def form_html(prefix, service=""):
-    return f"""<form class="enquiry-form" novalidate>
-          <label>Full name <input type="text" name="name" required autocomplete="name"></label>
-          <label>Phone <input type="tel" name="phone" required autocomplete="tel"></label>
-          <label>Email <input type="email" name="email" autocomplete="email"></label>
-          <label>Service
-            <select name="service">
-              <option value="">Select a service</option>
-              <option{" selected" if service == "Flooring" else ""}>Flooring</option>
-              <option{" selected" if service == "Curtains" else ""}>Curtains</option>
-              <option{" selected" if service == "Wallpaper & Wall Paneling" else ""}>Wallpaper &amp; Wall Paneling</option>
-              <option{" selected" if service == "Wall Art" else ""}>Wall Art</option>
-              <option>Custom Furniture</option>
-              <option>Interior Consultation</option>
-            </select>
-          </label>
-          <label>Message <textarea name="message" rows="4"></textarea></label>
-          <button class="btn btn-gold" type="submit">Send Enquiry</button>
-        </form>
-        <p class="form-success" id="formSuccess">Thank you! Your enquiry has been noted locally in this static copy — connect a backend or CRM to receive it by email.</p>"""
 
 # ---------------------------------------------------------------- page builders
 
@@ -923,9 +984,9 @@ def build_deals(cat, prod_by_path, cat_by_path, page_paths):
           <p class="section-sub">The steepest markdowns across the catalog, ranked by % off.</p>
         </div>
         <div class="rail-wrap">
-          <button type="button" class="rail-btn prev" aria-label="Scroll deals left">‹</button>
+          <button type="button" class="rail-btn prev" aria-label="Scroll deals left"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 5 4 5"/></svg></button>
           <div class="rail">{drops_html}</div>
-          <button type="button" class="rail-btn next" aria-label="Scroll deals right">›</button>
+          <button type="button" class="rail-btn next" aria-label="Scroll deals right"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 4 5-4 5"/></svg></button>
         </div>
       </div>
     </section>
@@ -981,7 +1042,7 @@ def build_deals(cat, prod_by_path, cat_by_path, page_paths):
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": cat["name"],
            "url": f"{BASE}/{path}/",
            "mainEntity": {"@type": "ItemList", "numberOfItems": len(rows), "itemListElement": ld_items}}]
-    return page_shell(cat["title"] or cat["name"], cat["meta_description"], path, prefix, main, ld=ld,
+    return page_shell(cat["title"] or cat["name"], category_description(cat), path, prefix, main, ld=ld,
                       og_image=f"{BASE}/{cat['banner']}" if cat.get("banner") else "")
 
 def build_category(cat, prod_by_path, cat_by_path, page_paths):
@@ -1011,11 +1072,13 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
     for p in members:
         sp = sub_for(p)
         if sp not in groups:
-            groups[sp] = [humanize(sp.split("/")[-1]), 0]
-        groups[sp][1] += 1
+            groups[sp] = [humanize(sp.split("/")[-1]), []]
+        groups[sp][1].append(p)
     cards = "\n".join(card_html(p, prefix, subpath=sub_for(p)) for p in members)
-    banner = prefix + cat["banner"] if cat.get("banner") else ""
-    og = f"{BASE}/{cat['banner']}" if cat.get("banner") else ""
+    hero_image = category_hero(path, cat.get("banner"), members, prod_by_path)
+    hero_fit = category_hero_fit(hero_image)
+    banner = prefix + hero_image
+    og = f"{BASE}/{hero_image}"
     blocks_section = ""
     if path in PROMO_RENDER_BLOCKS and len(cat.get("blocks", [])) > 2:
         inner = blocks_html(cat["blocks"], prefix)
@@ -1023,9 +1086,12 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
             blocks_section = f'\n    <div class="article">\n{inner}\n    </div>'
     chips = ""
     if len(groups) > 1:
-        chip_btns = ['<button type="button" class="sub-chip active" data-sub="all">All</button>']
-        for sp, (label, cnt) in groups.items():
-            chip_btns.append(f'<button type="button" class="sub-chip" data-sub="{esc(sp)}">{esc(label)} ({cnt})</button>')
+        chip_btns = ['<button type="button" class="sub-chip active" data-sub="all" aria-pressed="true">All</button>']
+        for sp, (label, group_members) in groups.items():
+            group_cat = cat_by_path.get(sp, {})
+            chip_image = category_hero(sp, group_cat.get("banner"), group_members, prod_by_path)
+            chip_fit = category_hero_fit(chip_image)
+            chip_btns.append(f'<button type="button" class="sub-chip" data-sub="{esc(sp)}" data-hero-image="{esc(prefix + chip_image)}" data-hero-fit="{chip_fit}" aria-pressed="false">{esc(label)}</button>')
         chips = '<div class="sub-chips" role="group" aria-label="Filter by subcategory">' + "".join(chip_btns) + "</div>"
     search_html = ('<input type="search" id="catalogSearch" placeholder="Search all products by name…" '
                    'aria-label="Search products by name">') if path == "shop-catalog" else ""
@@ -1042,7 +1108,7 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
       </div>
       """
     grid_id = ' id="productGrid"' 
-    main = f"""    <section class="cat-hero">
+    main = f"""    <section class="cat-hero" data-hero-fit="{hero_fit}" style="--cat-hero-image: url('{esc(banner)}')">
       <img src="{esc(banner)}" alt="{esc(cat['name'])}" width="1600" height="600" fetchpriority="high">
       <div class="cat-hero-text">
         <div class="container" style="padding:0">
@@ -1067,7 +1133,59 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
          "url": f"{BASE}/{path}/",
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(members), "itemListElement": ld_items}},
     ]
-    return page_shell(cat["title"] or cat["name"], cat["meta_description"], path, prefix, main, ld=ld, og_image=og)
+    return page_shell(cat["title"] or cat["name"], category_description(cat), path, prefix, main, ld=ld, og_image=og)
+
+
+def explicit_size_options(path, description, offer_count):
+    """Recover only unambiguous two-option sizes from catalog copy and its published range."""
+    try:
+        if int(offer_count or 0) != 2:
+            return []
+    except (TypeError, ValueError):
+        return []
+    text = str(description or "").replace("\\n", "\n")
+    segments = set(path.split("/"))
+    options = {}
+    if "dining-sets" in segments:
+        for m in re.finditer(r"\bDining\s+Set\s*:?\s*1\s*\+\s*(\d+)\s*Seater\b", text, re.I):
+            n = int(m.group(1)); options[n] = f"Dining Set 1 + {n} Seater"
+        for m in re.finditer(r"\bSet\s+Includes\s*:\s*1\s*Table\s*\+\s*(\d+)\s*Chairs?\b", text, re.I):
+            n = int(m.group(1)); options[n] = f"Dining Set 1 + {n} Seater"
+    if "dining-tables" in segments:
+        for m in re.finditer(r"(?im)^\s*(\d+)\s*Seater\s+Table\s*:", text):
+            n = int(m.group(1)); options[n] = f"{n} Seater"
+    if "wardrobes" in segments:
+        for m in re.finditer(r"\b(\d+)\s*[- ]?\s*Doors?\s*:", text, re.I):
+            n = int(m.group(1)); options[n] = f"{n} Door"
+    if segments & {"sofas", "sectional-sofas"}:
+        for m in re.finditer(r"(?im)^\s*(\d+)\s*Seater(?:\s+Sofa)?\s*:", text):
+            n = int(m.group(1)); options[n] = f"{n} Seater"
+    return [options[n] for n in sorted(options)] if len(options) == 2 else []
+
+
+def size_sort_hint(label):
+    text = str(label or "").lower()
+    words = {"single": 1, "one": 1, "two": 2, "double": 2, "three": 3, "four": 4,
+             "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+    m = re.search(r"\b(single|one|two|double|three|four|five|six|seven|eight|nine|ten)\s*seater", text)
+    if m:
+        return words[m.group(1)]
+    m = re.search(r"\b(\d+)\s*seater", text)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"\b(\d+)\s*\+\s*(\d+)\b", text)
+    if m:
+        return int(m.group(2))
+    m = re.search(r"\b(small|medium|large)\s*size\b", text)
+    if m:
+        return {"small": 1, "medium": 2, "large": 3}[m.group(1)]
+    m = re.search(r"\bsize\s*(\d+)\b", text)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:cm|door)", text)
+    if m:
+        return float(m.group(1))
+    return float("inf")
 
 
 def build_product(p, prod_by_path, cat_by_path, page_paths, products):
@@ -1131,10 +1249,9 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
         wa_base += f" (SKU {p['sku']})"
     wa_base += ". Please share price and customization details."
     wa_href = "https://wa.me/971800274427?text=" + urllib.parse.quote(wa_base)
-    # Official options/variant prices (data/variants.json, from the live
-    # by-slug API). Beds & mattresses get a priced Size dropdown; other
-    # products keep only their colour dropdown (also priced). No dropdown
-    # is invented where the official product has no such option.
+    # Official options/variant prices are category-independent. The bed-only
+    # fallback is retained for legacy bed names; other fallbacks require two
+    # explicitly described sizes and a matching published price range.
     _var = VARIANTS.get(p["slug"]) or {}
     _bed_segs = {"beds", "beds-in-999", "bed-with-free-mattress", "beds-combo-deals",
                  "beds-combo-deal", "wall-panel-beds", "mattresses", "kids-bed",
@@ -1151,65 +1268,84 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
                 break
         colors = [(c, price_num) for c in _spec_colors]
     sizes = []  # (label, price, compare)
-    if _is_bed_mattress:
-        if _var.get("sizes"):
-            sizes = [(s["label"], s["price"], s.get("compare")) for s in _var["sizes"] if s.get("label")]
-            def _dim_key(item):
-                m = re.search(r"(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)", item[0])
-                return (float(m.group(1)), float(m.group(2))) if m else (1e9, 0)
-            if sizes and all(re.search(r"\d+\s*x\s*\d+", s[0]) for s in sizes):
-                sizes = [s for _, s in sorted(enumerate(sizes), key=lambda t: (_dim_key(t[1]), t[0]))]
+    if _var.get("sizes"):
+        sizes = [(s["label"], s["price"], s.get("compare")) for s in _var["sizes"] if s.get("label")]
+        def _dim_key(item):
+            m = re.search(r"(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)", item[0], re.I)
+            return (float(m.group(1)), float(m.group(2))) if m else (1e9, 0)
+        if _is_bed_mattress and sizes and all(re.search(r"\d+\s*x\s*\d+", s[0], re.I) for s in sizes):
+            sizes = [s for _, s in sorted(enumerate(sizes), key=lambda t: (_dim_key(t[1]), t[0]))]
         else:
-            _BED_SIZE_ORDER = ["Single", "Twin", "Small Double", "Double", "Queen", "King", "Super King"]
-            def _parse_sizes_fb(val):
-                found = []
-                low = str(val).lower()
-                for i, nm in enumerate(_BED_SIZE_ORDER):
-                    if re.search(r"\b" + re.escape(nm.lower()) + r"\b", low):
-                        found.append((i, nm))
-                return [n for _, n in sorted(found)] if len(found) >= 2 else []
-            _parsed = []
-            for k, v in specs:
-                if "size" in str(k).lower():
-                    _parsed = _parse_sizes_fb(v)
-                    if len(_parsed) >= 2:
-                        break
-            if len(_parsed) < 2:
-                for m in re.finditer(r"(?:bed\s*sizes?|sizes?|bed\s*size)\s*:\s*([^\n.;]+)", str(p.get("description") or ""), re.I):
-                    _parsed = _parse_sizes_fb(m.group(1))
-                    if len(_parsed) >= 2:
-                        break
-            for i, nm in enumerate(_parsed):
-                if len(_parsed) == 1 or i == 0:
-                    _pr = price_num
-                elif i == len(_parsed) - 1:
-                    _pr = high_num
-                else:
-                    _pr = round(price_num + (high_num - price_num) * i / (len(_parsed) - 1))
-                sizes.append((nm, _pr, None))
+            sizes.sort(key=lambda s: (float(s[1]), size_sort_hint(s[0])))
+    elif _is_bed_mattress:
+        _BED_SIZE_ORDER = ["Single", "Twin", "Small Double", "Double", "Queen", "King", "Super King"]
+        def _parse_sizes_fb(val):
+            found = []
+            low = str(val).lower()
+            for i, nm in enumerate(_BED_SIZE_ORDER):
+                if re.search(r"\b" + re.escape(nm.lower()) + r"\b", low):
+                    found.append((i, nm))
+            return [n for _, n in sorted(found)] if len(found) >= 2 else []
+        _parsed = []
+        for k, v in specs:
+            if "size" in str(k).lower():
+                _parsed = _parse_sizes_fb(v)
+                if len(_parsed) >= 2:
+                    break
+        if len(_parsed) < 2:
+            for m in re.finditer(r"(?:bed\s*sizes?|sizes?|bed\s*size)\s*:\s*([^\n.;]+)", str(p.get("description") or ""), re.I):
+                _parsed = _parse_sizes_fb(m.group(1))
+                if len(_parsed) >= 2:
+                    break
+        for i, nm in enumerate(_parsed):
+            if len(_parsed) == 1 or i == 0:
+                _pr = price_num
+            elif i == len(_parsed) - 1:
+                _pr = high_num
+            else:
+                _pr = round(price_num + (high_num - price_num) * i / (len(_parsed) - 1))
+            sizes.append((nm, _pr, None))
+    elif _var.get("type") == "variable" and high_num > price_num:
+        _parsed = explicit_size_options(path, p.get("description"), p.get("offer_count"))
+        if _parsed:
+            sizes = [(_parsed[0], price_num, None), (_parsed[1], high_num, None)]
     option_html = ""
     variant_map, compare_map = {}, {}
+    combos = _var.get("combos") or {}
+    default_size = sizes[0][0] if sizes else ""
+    default_color = colors[0][0] if colors else ""
+    size_details = {}
+    if "dining-sets" in path.split("/") and any(s[0].lower() in {"small size", "large size"} for s in sizes):
+        dining_options = explicit_size_options(path, p.get("description"), p.get("offer_count"))
+        if len(dining_options) == 2:
+            for label, option in zip(("Small Size", "Large Size"), dining_options):
+                seats = re.search(r"(\d+)\s*Seater$", option)
+                if seats:
+                    size_details[label] = f"1 table + {seats.group(1)} seats"
     if sizes:
         _opts = ""
         for _label, _pr, _comp in sizes:
             variant_map[_label + "|"] = _pr
             if _comp:
                 compare_map[_label + "|"] = _comp
-            _opts += f'<option value="{esc(_label)}" data-price="{_pr:g}">{esc(_label)} \u2014 AED {_fmt_int(_pr)}</option>'
+            _display_price = combos.get(_label + "|" + default_color, _pr) if default_color else _pr
+            _detail = f' data-detail="{esc(size_details[_label])}"' if _label in size_details else ""
+            _opts += f'<option value="{esc(_label)}" data-price="{_display_price:g}"{_detail}>{esc(_label)} \u2014 AED {_fmt_int(_display_price)}</option>'
         option_html += f'<div class="pd-option-wrap"><label>Size <select id="pdSize" data-opt>{_opts}</select></label></div>'
     if colors:
         _opts = ""
         for _cname, _cprice in colors:
             if not sizes:
                 variant_map["|" + _cname] = _cprice
-            _opts += f'<option value="{esc(_cname)}" data-price="{_cprice:g}">{esc(_cname)} \u2014 AED {_fmt_int(_cprice)}</option>'
+            _display_price = combos.get(default_size + "|" + _cname, _cprice) if default_size else _cprice
+            _opts += f'<option value="{esc(_cname)}" data-price="{_display_price:g}">{esc(_cname)} \u2014 AED {_fmt_int(_display_price)}</option>'
         option_html += f'<div class="pd-option-wrap"><label>Color / Finish <select id="pdOption" data-opt>{_opts}</select></label></div>'
-    for _k, _pr in (_var.get("combos") or {}).items():
+    for _k, _pr in combos.items():
         variant_map[_k] = _pr
     arrows = ""
     if multi:
-        arrows = ('<button type="button" class="pd-nav pd-prev" aria-label="Previous photo">&#8249;</button>'
-                  '<button type="button" class="pd-nav pd-next" aria-label="Next photo">&#8250;</button>')
+        arrows = ('<button type="button" class="pd-nav pd-prev" aria-label="Previous photo"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 5 4 5"/></svg></button>'
+                  '<button type="button" class="pd-nav pd-next" aria-label="Next photo"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 4 5-4 5"/></svg></button>')
     gallery_html = f"""<div class="pd-gallery">
             <div class="pd-main pd-stage" id="pdStage" tabindex="0" role="region" aria-label="Product photos">
               <img id="pdMainImg" src="{prefix}{esc(main_local)}" alt="{esc(p['name'])}" width="1000" height="750" fetchpriority="high">
@@ -1266,30 +1402,32 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
                    '<div class="section-head"><h2>Recently Viewed</h2></div>'
                    '<div class="product-grid" id="recentGrid"></div></div></section>')
     lightbox_html = f"""<div class="pd-lightbox" id="pdLightbox" hidden role="dialog" aria-modal="true" aria-label="Product photo viewer">
-      <button type="button" class="pd-lb-btn pd-lb-close" aria-label="Close viewer">&#215;</button>
-      <button type="button" class="pd-lb-btn pd-lb-prev" aria-label="Previous photo">&#8249;</button>
+      <button type="button" class="pd-lb-btn pd-lb-close" aria-label="Close viewer"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+      <button type="button" class="pd-lb-btn pd-lb-prev" aria-label="Previous photo"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 5 4 5"/></svg></button>
       <img src="{prefix}{esc(main_local)}" alt="{esc(p['name'])}">
-      <button type="button" class="pd-lb-btn pd-lb-next" aria-label="Next photo">&#8250;</button>
+      <button type="button" class="pd-lb-btn pd-lb-next" aria-label="Next photo"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 4 5-4 5"/></svg></button>
       <p class="pd-lb-count"></p>
     </div>"""
     modal_html = f"""<div class="cust-overlay" id="custModal" hidden role="dialog" aria-modal="true" aria-label="Customize this furniture">
       <div class="cust-modal">
-        <button type="button" class="cust-close" id="custClose" aria-label="Close customization form">&#215;</button>
+        <button type="button" class="cust-close" id="custClose" aria-label="Close customization form"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
         <div class="cust-body">
           <h2>Want to customize your furniture?</h2>
           <p class="cust-sub">Fill out the form, and we'll get back to you shortly.</p>
-          <form class="cust-form" id="custForm" data-product-name="{esc(p['name'])}" data-product-sku="{esc(p.get('sku') or '')}">
+          <form class="cust-form" id="custForm" action="{prefix}api/forms/customization" method="post" enctype="multipart/form-data" data-product-name="{esc(p['name'])}" data-product-sku="{esc(p.get('sku') or '')}">
+            <input type="hidden" name="productName" value="{esc(p['name'])}"><input type="hidden" name="productSku" value="{esc(p.get('sku') or '')}"><input type="hidden" name="website" value="" tabindex="-1" aria-hidden="true">
             <div class="cust-row">
-              <input required type="text" name="fullName" placeholder="Full Name" aria-label="Full Name">
-              <div class="cust-phone-wrap"><span class="cust-phone-prefix">+971</span><input required type="tel" name="phone" placeholder="Phone number" aria-label="Phone number"></div>
+              <input required type="text" name="fullName" placeholder="Full Name" aria-label="Full Name" autocomplete="name" maxlength="100">
+              <div class="cust-phone-wrap"><span class="cust-phone-prefix">+971</span><input required type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" inputmode="tel" maxlength="20"></div>
             </div>
-            <input required type="email" name="email" placeholder="Email" aria-label="Email">
-            <textarea required name="details" rows="5" placeholder="Please describe the customization details" aria-label="Please describe the customization details"></textarea>
-            <label class="cust-file-label"><span>Please attach a reference image (if any):</span>
+            <input required type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" maxlength="254">
+            <textarea required name="details" rows="5" placeholder="Please describe the customization details" aria-label="Please describe the customization details" maxlength="3000"></textarea>
+            <label class="cust-file-label"><span>Please attach a reference image (if any; JPG, PNG, WebP or GIF, up to 5 MB):</span>
               <div class="cust-file-row"><button type="button" class="cust-file-btn" id="custFileBtn">Choose File</button><span class="cust-file-name" id="custFileName">No file chosen</span></div>
-              <input class="cust-file-input" type="file" id="custFileInput" accept="image/*" aria-label="Attach a reference image">
+              <input class="cust-file-input" type="file" name="file" id="custFileInput" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Attach a reference image" tabindex="-1">
             </label>
-            <p class="cust-error" id="custError" hidden></p>
+            <p class="cust-error" id="custError" role="status" aria-live="polite" hidden></p>
+            <p class="sandbox-notice" data-sandbox-notice hidden>Sandbox preview: customization requests are disabled and are not sent.</p>
             <button type="submit" class="cust-submit" id="custSubmit">SEND</button>
           </form>
         </div>
@@ -1320,7 +1458,7 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
               </ul>
               {option_html}
               <div class="pd-buyrow">
-                <div class="pd-qty"><button type="button" id="pdQtyMinus" aria-label="Decrease quantity">&#8722;</button><input id="pdQty" type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" id="pdQtyPlus" aria-label="Increase quantity">+</button></div>
+                <div class="pd-qty"><button type="button" id="pdQtyMinus" aria-label="Decrease quantity"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg></button><input id="pdQty" type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" id="pdQtyPlus" aria-label="Increase quantity"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8M8 4v8"/></svg></button></div>
                 <button type="button" class="pd-btn-add" {add_attrs}>ADD TO CART</button>
               </div>
               <div class="pd-two-btns">
@@ -1356,7 +1494,7 @@ def build_product(p, prod_by_path, cat_by_path, page_paths, products):
           "description": (p.get("description") or "")[:2000],
           "url": f"{BASE}/{path}/", "category": p.get("category_label", ""),
           "brand": {"@type": "Brand", "name": "Asghar Furniture"}, "offers": offers}
-    og = p.get("main_image_original") or ""
+    og = f"{BASE}/{main_local}" if main_local else ""
     return page_shell(p.get("title") or p["name"], (prose or p["name"])[:300], path, prefix, main, ld=[ld], og_image=og)
 
 def build_blog_post(post, posts):
@@ -1408,40 +1546,73 @@ def _img(b, prefix, cls=""):
         return ""
     return f'<img class="{cls}" src="{prefix}{esc(b["local"])}" alt="{esc(b.get("alt", ""))}" width="{b.get("w", 0)}" height="{b.get("h", 0)}" loading="lazy" decoding="async">'
 
+def internal_href(href, prefix):
+    if href.startswith(BASE + "/"):
+        url = urllib.parse.urlsplit(href)
+        fragment = url.fragment
+        if url.path.startswith("/furniture-packages/room/") and not fragment:
+            tier = urllib.parse.parse_qs(url.query).get("tier", [""])[0]
+            if tier in ("signature", "luxury"):
+                fragment = tier
+        return prefix + url.path.lstrip("/") + (("?" + url.query) if url.query else "") + (("#" + fragment) if fragment else "")
+    if href.startswith("/") and not href.startswith("//"):
+        return prefix + href.lstrip("/")
+    return href
+
 def _cta_html(b, prefix):
     text = b.get("text", "")
     href = b.get("href", "") or ""
     if text.strip().upper().startswith("ENQUIRE"):
         return f'<a class="btn btn-gold" href="#enquiry-form">{esc(text)}</a>'
-    if href.startswith("http"):
+    if href.startswith("http") and not href.startswith(BASE + "/"):
         return f'<a class="btn btn-dark" href="{esc(href)}" target="_blank" rel="noopener">{esc(text)}</a>'
     if href:
-        return f'<a class="btn btn-dark" href="{esc(href)}">{esc(text)}</a>'
+        return f'<a class="btn btn-dark" href="{esc(internal_href(href, prefix))}">{esc(text)}</a>'
     return f'<span class="btn btn-dark">{esc(text)}</span>'
 
-def _form_html_v2(spec, form_id):
+def _form_html_v2(spec, form_id, prefix=""):
     spec = spec or {}
-    parts = [f'<form class="enquiry-form" id="{form_id}" novalidate>']
+    parts = [f'<form class="enquiry-form" id="{form_id}" action="{prefix}api/forms/enquiry" method="post">',
+             '<input type="hidden" name="website" value="" tabindex="-1" aria-hidden="true">']
     for f in spec.get("fields", []):
         ph = f.get("placeholder") or f.get("name") or "Message"
-        nm = (f.get("name") or ph).lower().replace(" ", "-")
-        if f.get("tag") == "textarea":
-            parts.append(f'<textarea name="{esc(nm)}" placeholder="{esc(ph)}" rows="4" aria-label="{esc(ph)}"></textarea>')
+        low = ph.lower()
+        nm = re.sub(r"[^a-z0-9_-]+", "-", (f.get("name") or "").lower()).strip("-")
+        if not nm:
+            if "name" in low: nm = "name"
+            elif "email" in low: nm = "email"
+            elif "telephone" in low or "phone" in low or "+971" in low: nm = "phone"
+            elif "subject" in low: nm = "subject"
+            elif "location" in low or "emirate" in low: nm = "location"
+            else: nm = "message"
+        typ = f.get("type") or "text"
+        if nm == "email": typ = "email"
+        elif nm == "phone": typ = "tel"
+        elif typ not in ("text", "email", "tel"): typ = "text"
+        required = nm in ("name", "email", "location") or (nm == "phone" and form_id == "enquiry-form") or (nm == "message" and ("question" in low or "tell us" in low))
+        attrs = f' name="{esc(nm)}" aria-label="{esc(ph)}"' + (' required' if required else '')
+        if f.get("tag") == "select":
+            options = '<option value="">' + esc(ph) + '</option>' + ''.join(f'<option value="{esc(city)}">{esc(city)}</option>' for city in ("Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"))
+            parts.append(f'<select{attrs}>{options}</select>')
+        elif f.get("tag") == "textarea" or nm == "message":
+            parts.append(f'<textarea{attrs} placeholder="{esc(ph)}" rows="4" maxlength="3000"></textarea>')
         else:
-            typ = f.get("type") or "text"
-            if typ not in ("text", "email", "tel"):
-                typ = "text"
-            parts.append(f'<input type="{typ}" name="{esc(nm)}" placeholder="{esc(ph)}" aria-label="{esc(ph)}">')
+            autocomplete = {"name": "name", "email": "email", "phone": "tel"}.get(nm, "off")
+            maximum = {"name": 100, "email": 254, "phone": 30, "subject": 150}.get(nm, 150)
+            attrs += f' autocomplete="{autocomplete}" maxlength="{maximum}"'
+            if nm == "phone": attrs += ' inputmode="tel"'
+            parts.append(f'<input type="{typ}"{attrs} placeholder="{esc(ph)}">')
     parts.append(f'<button class="btn btn-gold" type="submit">{esc(spec.get("submit") or "SEND")}</button>')
     parts.append("</form>")
-    parts.append('<p class="form-success" id="formSuccess">Thank you! Your enquiry has been noted locally in this static copy \u2014 connect a backend or CRM to receive it by email.</p>')
+    parts.append('<p class="sandbox-notice" data-sandbox-notice hidden>Sandbox preview: enquiries are disabled and are not sent.</p>')
+    parts.append('<p class="form-success" id="formSuccess" role="status" aria-live="polite" hidden></p>')
     return "\n".join(parts)
 
 def _blocks_html(blocks, prefix, skip_h1=True, form_spec=None, form_id="contact-form"):
     out, li = [], []
     def flush():
         if li:
-            out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in li) + "</ul>")
+            out.append("<ul>" + "".join(f"<li>{policy_text(x)}</li>" for x in li) + "</ul>")
             li.clear()
     for b in blocks or []:
         t = b["t"]
@@ -1458,13 +1629,18 @@ def _blocks_html(blocks, prefix, skip_h1=True, form_spec=None, form_id="contact-
         elif t == "cta":
             out.append(f'<p class="cta-row">{_cta_html(b, prefix)}</p>')
         elif t == "form":
-            out.append(_form_html_v2(form_spec or {"fields": b.get("fields", []), "submit": b.get("submit", "Submit")}, form_id))
+            out.append(_form_html_v2(form_spec or {"fields": b.get("fields", []), "submit": b.get("submit", "Submit")}, form_id, prefix))
         elif t == "video":
-            out.append(f'<div class="video-wrap"><iframe src="{esc(b.get("src", ""))}" title="{esc(b.get("title", ""))}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>')
+            src = b.get("src", "")
+            if src.startswith("https://www.youtube.com/embed/"):
+                src = src.replace("https://www.youtube.com/embed/", "https://www.youtube-nocookie.com/embed/", 1)
+            src = re.sub(r"([?&])autoplay=1", r"\1autoplay=0", src)
+            title = b.get("title") or "Asghar Furniture video"
+            out.append(f'<div class="video-wrap"><button type="button" class="video-load" data-video-src="{esc(src)}" aria-label="Play {esc(title)}">Play video</button><iframe title="{esc(title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe><noscript><a href="{esc(src)}" target="_blank" rel="noopener noreferrer">Watch {esc(title)}</a></noscript></div>')
         elif t in ("h2", "h3", "h4"):
             out.append(f"<{t}>{esc(b.get('text', ''))}</{t}>")
         elif t == "p":
-            out.append(f"<p>{esc(b.get('text', ''))}</p>")
+            out.append(f"<p>{policy_text(b.get('text', ''))}</p>")
     flush()
     return "\n".join(out)
 
@@ -1542,7 +1718,8 @@ def _render_section(sec, page, prefix, form_spec, form_id):
             htxt = f"<h3>{esc(c['heading'])}</h3>" if c["heading"] else ""
             texts = "".join(f"<p>{esc(x.get('text', ''))}</p>" for x in c["texts"])
             ctas = "".join(_cta_html(x, prefix) for x in c["ctas"])
-            cards_html.append(f'<article class="pkg-card">{imgs}{htxt}{texts}{f"<p class=\"cta-row\">{ctas}</p>" if ctas else ""}</article>')
+            cta_row = f'<p class="cta-row">{ctas}</p>' if ctas else ""
+            cards_html.append(f'<article class="pkg-card">{imgs}{htxt}{texts}{cta_row}</article>')
         return f'<section class="doc-section"><div class="container"><div class="pkg-grid">{"".join(cards_html)}</div></div></section>'
     if "product-rail" in cls:
         out = []
@@ -1591,7 +1768,7 @@ def _render_section(sec, page, prefix, form_spec, form_id):
         inner = _blocks_html(blocks, prefix, form_spec=form_spec, form_id=form_id)
         return f'<section class="doc-section" style="padding-top:28px"><div class="container"><div class="center article">{inner}</div></div></section>'
     if "info-strip" in cls:
-        texts = "".join(f"<p>{esc(b.get('text', ''))}</p>" for b in blocks if b["t"] == "p")
+        texts = "".join(f"<p>{policy_text(b.get('text', ''))}</p>" for b in blocks if b["t"] == "p")
         imgs = "".join(_img(b, prefix, "") for b in blocks if b["t"] == "img")
         return f'<section class="doc-section" style="padding-top:0"><div class="container"><div class="center">{texts}<div class="icon-row">{imgs}</div></div></div></section>'
     if "form" in cls.lower():
@@ -1601,6 +1778,53 @@ def _render_section(sec, page, prefix, form_spec, form_id):
         return ""
     inner = _blocks_html(blocks, prefix, form_spec=form_spec, form_id=form_id)
     return f'<section class="doc-section"><div class="container"><div class="article">{inner}</div></div></section>'
+
+PACKAGE_ROOMS = {"studio": "Studio Packages", "1-bedroom": "1 Bedroom Packages", "2-bedroom": "2 Bedroom Packages"}
+
+def package_cards(page):
+    cards, current = [], None
+    for section in page.get("sections", []):
+        for block in section.get("blocks", []):
+            if block.get("t") == "img":
+                current = {"image": block, "title": "", "text": "", "ctas": []}
+                cards.append(current)
+            elif current is not None and block.get("t") in ("h3", "h4") and not current["title"]:
+                current["title"] = block.get("text", "")
+            elif current is not None and block.get("t") == "p":
+                current["text"] = block.get("text", "")
+            elif current is not None and block.get("t") == "cta":
+                current["ctas"].append(block)
+    return cards
+
+def build_package_room(room, pages):
+    path = "furniture-packages/room/" + room
+    prefix = prefix_for(path)
+    title = PACKAGE_ROOMS[room]
+    cards = []
+    for tier in ("signature", "luxury"):
+        page = next((p for p in pages if p.get("path") == "furniture-packages/" + tier), {})
+        card = next((c for c in package_cards(page) if c["title"] == title), None)
+        if not card:
+            continue
+        image = _img(card["image"], prefix, "")
+        ctas = "".join(_cta_html(b, prefix) for b in card["ctas"] if b.get("text", "").strip().lower() != "explore")
+        cards.append(f'<article class="pkg-card" id="{tier}">{image}<h2>{esc(page["name"])}</h2><p>{esc(card["text"])}</p><p class="cta-row">{ctas}<a class="btn btn-gold" href="{prefix}contact/#contact-form">Enquire about this package</a></p></article>')
+    main = f'''<section class="page-head"><div class="container">{breadcrumb_html([("Furniture Packages", "furniture-packages"), (title, None)], prefix)}<h1>{esc(title)}</h1><p class="lede">Explore the available Signature and Luxury options for your space.</p></div></section><section class="doc-section"><div class="container"><div class="pkg-grid">{"".join(cards)}</div></div></section>'''
+    return page_shell(title + " | Asghar Furniture", "Explore " + title.lower() + " from Asghar Furniture in the UAE.", path, prefix, main)
+
+def build_majlis_packages(pages, categories, products):
+    path = "furniture-packages/majlis"
+    prefix = prefix_for(path)
+    parent = next((p for p in pages if p.get("path") == "furniture-packages"), {})
+    card = next((c for c in package_cards(parent) if c["title"] == "Majlis Packages"), {})
+    category = next((c for c in categories if c.get("path") == "arabic-majlis-collection"), {})
+    products_by_path = {p["path"]: p for p in products}
+    members = [products_by_path[p] for p in category.get("members", []) if p in products_by_path][:4]
+    image = _img(card["image"], prefix, "") if card.get("image") else ""
+    ctas = "".join(_cta_html(b, prefix) for b in card.get("ctas", []) if b.get("text", "").strip().lower() != "explore")
+    grid = "".join(card_html(p, prefix) for p in members)
+    main = f'''<section class="page-head"><div class="container">{breadcrumb_html([("Furniture Packages", "furniture-packages"), ("Majlis Packages", None)], prefix)}<h1>Majlis Packages</h1><p class="lede">{esc(card.get("text", ""))}</p></div></section><section class="doc-section"><div class="container"><div class="split-section"><div class="split-media">{image}</div><div class="split-text"><h2>Explore Majlis furniture</h2><p>{esc(card.get("text", ""))}</p><p class="cta-row">{ctas}<a class="btn btn-gold" href="{prefix}arabic-majlis-collection/">Browse the Majlis collection</a></p></div></div></div></section><section class="section"><div class="container"><div class="product-grid">{grid}</div></div></section>'''
+    return page_shell("Majlis Packages | Asghar Furniture", card.get("text", "Explore Majlis furniture at Asghar Furniture."), path, prefix, main)
 
 def build_static(page, enquiry_form_spec=None):
     path, prefix = page["path"], prefix_for(page["path"])
@@ -1625,26 +1849,28 @@ def build_static(page, enquiry_form_spec=None):
     for sec in page.get("sections", []):
         parts.append(_render_section(sec, page, prefix, form_spec, form_id))
     if path.startswith("enquiry/") and form_spec:
-        parts.append(f'<section class="doc-section"><div class="container"><div class="form-section-wrap"><h2>Enquire Now</h2>{_form_html_v2(form_spec, "enquiry-form")}</div></div></section>')
+        parts.append(f'<section class="doc-section"><div class="container"><div class="form-section-wrap"><h2>Enquire Now</h2>{_form_html_v2(form_spec, "enquiry-form", prefix)}</div></div></section>')
     if not parts:
         parts.append(f'<section class="page-main"><div class="container"><div class="article">{_blocks_html(page.get("blocks", []), prefix, form_spec=form_spec, form_id=form_id)}</div></div></section>')
     main = head + "\n" + "\n".join(p for p in parts if p)
     return page_shell(page["title"] or page["name"], page["meta_description"], path, prefix, main)
 
+def search_index(products):
+    def number(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return 0
+    return [{"s": p["slug"], "p": p["path"], "n": p["name"], "pr": number(p.get("price")),
+             "ph": number(p.get("price_high")), "i": p.get("image", "")} for p in products]
+
 def build_utility(path, label, text, products=None, categories=None):
     prefix = prefix_for(path)
     products = products or []
     if path == "search":
-        def _fnum(v):
-            try:
-                return float(v)
-            except Exception:
-                return 0
-        _idx = [{"s": p["slug"], "p": p["path"], "n": p["name"], "pr": _fnum(p.get("price")),
-                 "ph": _fnum(p.get("price_high")), "i": p.get("image", "")} for p in products]
-        _idx_json = json.dumps(_idx, ensure_ascii=False).replace("</", "<\\/")
+        _idx_json = json.dumps(search_index(products), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         body = f"""<form class="search-page-form" id="searchForm" method="get" action="{prefix}search/" role="search">
-          <input type="search" name="q" id="searchPageInput" placeholder="Search products…" aria-label="Search products">
+          <input type="search" name="q" id="searchPageInput" placeholder="Search products…" aria-label="Search products" maxlength="100">
           <button class="btn btn-gold" type="submit">Search</button></form>
         <div class="search-tools"><label>Sort products <select id="searchSort" aria-label="Sort products">
           <option value="default">Default sorting</option>
@@ -1653,8 +1879,9 @@ def build_utility(path, label, text, products=None, categories=None):
           <option value="popular">Popularity</option></select></label>
           <p class="search-count" id="searchCount"></p></div>
         <div class="product-grid" id="searchResults"></div>
-        <p id="searchEmpty" hidden>No products found. Try a different search.</p>
-        <script>window.AF_SEARCH_INDEX = {_idx_json};</script>"""
+        <p id="searchEmpty" role="status" aria-live="polite" hidden>No products found. Try a different search.</p>
+        <noscript><p>JavaScript is needed for search results. <a href="{prefix}shop-catalog/">Browse the catalog</a>.</p></noscript>
+        <script type="application/json" id="afSearchIndex">{_idx_json}</script>"""
         main = f"""    <section class="section"><div class="container">
       {breadcrumb_html([("Search", None)], prefix)}
       <div class="placeholder-card"><h1>Search</h1>{body}</div>
@@ -1707,11 +1934,12 @@ def build_utility(path, label, text, products=None, categories=None):
               <p class="af-help">Add items to your cart and come back to checkout.</p>
               <div class="af-action-row"><a class="af-btn af-btn-primary" href="{prefix}">Continue shopping</a></div>
             </div>
-            <div id="ckFormWrap">
+            <form id="ckFormWrap" action="{prefix}api/checkout" method="post" novalidate>
+              <p class="sandbox-notice" data-sandbox-notice hidden>Sandbox preview: checkout and payments are disabled. No order will be created.</p>
               <div class="af-card">
                 <h2 class="af-h2">Contact information</h2>
                 <div class="af-field"><label class="af-label" for="ckEmail">Email address *</label>
-                  <input class="af-input" id="ckEmail" type="email" placeholder="name@email.com" autocomplete="email">
+                  <input class="af-input" id="ckEmail" name="email" type="email" placeholder="name@email.com" autocomplete="email" maxlength="254" aria-describedby="errEmail" required>
                   <p class="af-error" id="errEmail" hidden></p></div>
                 <div class="coupon-bar">
                   <input class="af-input" id="ckCoupon" type="text" placeholder="Coupon code" aria-label="Coupon code">
@@ -1724,29 +1952,29 @@ def build_utility(path, label, text, products=None, categories=None):
                 <h2 class="af-h2">Billing &amp; Delivery</h2>
                 <div class="af-row af-row-2">
                   <div class="af-field"><label class="af-label" for="ckFirst">First Name *</label>
-                    <input class="af-input" id="ckFirst" type="text" placeholder="First name" autocomplete="given-name">
+                    <input class="af-input" id="ckFirst" name="first" type="text" placeholder="First name" autocomplete="given-name" maxlength="100" aria-describedby="errFirst" required>
                     <p class="af-error" id="errFirst" hidden></p></div>
                   <div class="af-field"><label class="af-label" for="ckLast">Last Name</label>
-                    <input class="af-input" id="ckLast" type="text" placeholder="Last name" autocomplete="family-name"></div>
+                    <input class="af-input" id="ckLast" name="last" type="text" placeholder="Last name" autocomplete="family-name" maxlength="100"></div>
                 </div>
                 <div class="af-row af-row-2">
                   <div class="af-field"><label class="af-label" for="ckPhone">Phone number *</label>
-                    <div class="ck-phone-wrap"><span class="ck-phone-prefix">+971</span><input class="af-input" id="ckPhone" type="tel" placeholder="Phone number" autocomplete="tel"></div>
+                    <div class="ck-phone-wrap"><span class="ck-phone-prefix">+971</span><input class="af-input" id="ckPhone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="errPhone" required></div>
                     <p class="af-error" id="errPhone" hidden></p></div>
                   <div class="af-field"><label class="af-label" for="ckCity">City / Emirate *</label>
-                    <select class="af-input" id="ckCity"><option value="">Select city / emirate</option></select>
+                    <select class="af-input" id="ckCity" name="city" aria-describedby="errCity" required><option value="">Select city / emirate</option></select>
                     <p class="af-error" id="errCity" hidden></p></div>
                 </div>
                 <div class="af-row">
                   <div class="af-field"><label class="af-label" for="ckArea">Area *</label>
-                    <select class="af-input" id="ckArea" disabled><option value="">Select city first</option></select>
+                    <select class="af-input" id="ckArea" name="area" aria-describedby="errArea" disabled required><option value="">Select city first</option></select>
                     <p class="af-error" id="errArea" hidden></p></div>
                 </div>
                 <div class="af-field"><label class="af-label" for="ckAddress1">Address Line 1 *</label>
-                  <input class="af-input" id="ckAddress1" type="text" placeholder="Street, Building, Flat" autocomplete="address-line1">
+                  <input class="af-input" id="ckAddress1" name="address1" type="text" placeholder="Street, Building, Flat" autocomplete="address-line1" maxlength="200" aria-describedby="errAddress1" required>
                   <p class="af-error" id="errAddress1" hidden></p></div>
                 <div class="af-field"><label class="af-label" for="ckAddress2">Address Line 2</label>
-                  <input class="af-input" id="ckAddress2" type="text" placeholder="Landmark, etc." autocomplete="address-line2"></div>
+                  <input class="af-input" id="ckAddress2" name="address2" type="text" placeholder="Landmark, etc." autocomplete="address-line2" maxlength="200"></div>
               </div>
               <div class="af-card">
                 <h2 class="af-h2">Choose a Payment Gateway</h2>
@@ -1758,21 +1986,21 @@ def build_utility(path, label, text, products=None, categories=None):
                   <label class="pay-row" id="ckAppleRow" hidden><input type="radio" name="pay" value="applepay"><span class="pay-dot" aria-hidden="true"></span><span class="pay-mid"><span class="pay-title"><b>Apple Pay</b></span><span class="pay-sub">Fast, secure payment</span></span><span class="pay-right"><img src="{prefix}assets/img/pay/apple_pay.svg" alt="Apple Pay" width="60" height="20" loading="lazy"></span></label>
                 </div>
                 <div class="af-divider"></div>
-                <label class="af-check"><input type="checkbox" id="ckAgree"><span>I agree to the <a class="af-link" href="{prefix}terms-and-conditions/">Terms &amp; Conditions</a> and <a class="af-link" href="{prefix}privacy-policy/">Privacy Policy</a>.</span></label>
+                <label class="af-check"><input type="checkbox" id="ckAgree" name="agree" aria-describedby="errAgree" required><span>I agree to the <a class="af-link" href="{prefix}terms-and-conditions/">Terms &amp; Conditions</a> and <a class="af-link" href="{prefix}privacy-policy/">Privacy Policy</a>.</span></label>
                 <p class="af-error" id="errAgree" hidden></p>
-                <div class="af-action-row"><button type="button" class="af-btn af-btn-primary ck-place-btn" id="ckPlaceOrder">Place Order</button></div>
-                <p class="af-help af-error" id="ckPayErr" hidden></p>
+                <div class="af-action-row"><button type="submit" class="af-btn af-btn-primary ck-place-btn" id="ckPlaceOrder">Place Order</button></div>
+                <p class="af-help af-error" id="ckPayErr" role="status" aria-live="polite" hidden></p>
                 <div id="ckCcavWrap" hidden>
                   <h2 class="af-h2" style="font-size:18px;margin:24px 0 8px">Secure card payment</h2>
                   <p class="af-help" style="margin-bottom:12px">Please enter your card details below to complete your payment via CCAvenue.</p>
-                  <iframe id="ckCcavFrame" name="ccavenue_iframe" title="CCAvenue Payment" style="width:100%;min-height:600px;border:1px solid #e5e7eb;border-radius:12px;background:#fff"></iframe>
+                  <iframe id="ckCcavFrame" name="ccavenue_iframe" title="CCAvenue Payment" referrerpolicy="no-referrer" style="width:100%;min-height:600px;border:1px solid #e5e7eb;border-radius:12px;background:#fff"></iframe>
                 </div>
                 <div class="ck-wa-fallback" id="ckWaFallback" hidden>
                   <p class="af-help">Could not contact server. Please try again — or send your order on WhatsApp and our team will confirm it.</p>
-                  <a class="btn btn-whatsapp" id="ckWaSend" href="https://wa.me/971800274427" target="_blank" rel="noopener">Send order on WhatsApp</a>
+                  <a class="btn btn-whatsapp" id="ckWaSend" href="https://wa.me/971800274427" target="_blank" rel="noopener noreferrer">Send order on WhatsApp</a>
                 </div>
               </div>
-            </div>
+            </form>
             <div class="af-card" id="ckSuccess" hidden>
               <h2 class="af-h2">Order created.</h2>
               <p class="af-help">Thank you — we have received your order. Our team will contact you shortly to confirm the details.</p>
@@ -1790,7 +2018,7 @@ def build_utility(path, label, text, products=None, categories=None):
             </div>
           </div></aside>
         </div>
-        <script>window.AF_CHECKOUT_AREAS = {_areas_json};</script>"""
+        <script type="application/json" id="afCheckoutAreas">{_areas_json}</script>"""
         main = f"""    <section class="section checkout-page"><div class="container">
       {breadcrumb_html([("Checkout", None)], prefix)}
       <h1 class="checkout-title">Checkout</h1>
@@ -1834,6 +2062,10 @@ Disallow: /login$
 Disallow: /login/
 Disallow: /order-tracking$
 Disallow: /order-tracking/
+Disallow: /search$
+Disallow: /search/
+Disallow: /customization/thank-you/
+Disallow: /b2b_test_enquiry/
 
 # Sitemap location
 Sitemap: https://www.asgharfurniture.ae/sitemap.xml
@@ -1841,6 +2073,10 @@ Sitemap: https://www.asgharfurniture.ae/sitemap.xml
 
 def write_page(path, content):
     dest = os.path.join(ROOT, path, "index.html")
+    if os.path.isfile(dest):
+        with open(dest, encoding="utf-8") as fh:
+            if fh.read() == content:
+                return
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as fh:
         fh.write(content)
@@ -1852,7 +2088,36 @@ def main():
     prod_by_path = {p["path"]: p for p in products}
     cat_by_path = {c["path"]: c for c in categories}
     page_paths = set(cat_by_path) | {p["path"] for p in pages} | {b["path"] for b in blog["posts"]} | {"blog"}
-    page_paths |= {u[0] for u in UTILITY_PAGES}
+    page_paths |= {u[0] for u in UTILITY_PAGES} | {"furniture-packages/majlis"} | {"furniture-packages/room/" + room for room in PACKAGE_ROOMS}
+
+    public_dir = os.path.join(ROOT, "assets", "data")
+    os.makedirs(public_dir, exist_ok=True)
+    public_index = json.dumps(search_index(products), ensure_ascii=False, separators=(",", ":")) + "\n"
+    index_path = os.path.join(public_dir, "search-index.json")
+    if not os.path.isfile(index_path) or open(index_path, encoding="utf-8").read() != public_index:
+        with open(index_path, "w", encoding="utf-8") as fh:
+            fh.write(public_index)
+
+    if "--products-only" in sys.argv:
+        for p in products:
+            write_page(p["path"], build_product(p, prod_by_path, cat_by_path, page_paths, products))
+        print(f"checked {len(products)} product pages")
+        return
+
+    if "--categories-only" in sys.argv:
+        changed = False
+        for cat in categories:
+            image = category_hero(cat["path"], cat.get("banner"), cat.get("members"), prod_by_path)
+            if cat.get("banner") != image:
+                cat["banner"] = image
+                changed = True
+        if changed:
+            with open(os.path.join(DATA_DIR, "categories.json"), "w", encoding="utf-8") as fh:
+                json.dump(categories, fh, ensure_ascii=False, indent=1)
+        for cat in categories:
+            write_page(cat["path"], build_category(cat, prod_by_path, cat_by_path, page_paths))
+        print(f"built {len(categories)} category pages")
+        return
 
     count = 0
     for cat in categories:
@@ -1862,6 +2127,9 @@ def main():
     enquiry_form_spec = next((p.get("form") for p in pages if p["path"] == "contact"), None)
     for pg in pages:
         write_page(pg["path"], build_static(pg, enquiry_form_spec)); count += 1
+    for room in PACKAGE_ROOMS:
+        write_page("furniture-packages/room/" + room, build_package_room(room, pages)); count += 1
+    write_page("furniture-packages/majlis", build_majlis_packages(pages, categories, products)); count += 1
     for post in blog["posts"]:
         write_page(post["path"], build_blog_post(post, blog["posts"])); count += 1
     write_page("blog", build_blog_index(blog)); count += 1
@@ -1869,7 +2137,8 @@ def main():
         write_page(path, build_utility(path, label, text, products, categories)); count += 1
 
     # sitemap.xml (copied locations on the canonical domain)
-    all_paths = [""] + sorted(page_paths) + sorted(prod_by_path)
+    excluded = {u[0] for u in UTILITY_PAGES}
+    all_paths = [""] + sorted(page_paths - excluded) + sorted(prod_by_path)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in all_paths:
