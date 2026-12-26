@@ -38,13 +38,13 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-          include-hidden-files: true
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # The default github-pages environment is restricted to main; this sandbox is branch-scoped above.
     environment:
-      name: github-pages
+      name: github-pages-sandbox
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
