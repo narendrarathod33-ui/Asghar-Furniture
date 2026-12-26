@@ -4283,14 +4283,14 @@
  },
  {
   "path": "shipping",
-  "name": "shipping",
+  "name": "Shipping",
   "title": "Furniture Free Home Delivery UAE | Online Furniture Shopping Dubai",
   "meta_description": "Asghar Furniture Home Delivery Service is Absolutely Free in Dubai and All Emirates. Find our best coffee table, leather sofa, recliner sofa.",
   "hero": {
-   "local": "assets/img/pages2/shipping-shipping.webp",
-   "alt": "Shipping banner",
-   "w": 2200,
-   "h": 571
+   "local": "assets/img/pages/asgharfurniture-delivery-vehicle.webp",
+   "alt": "Asghar Furniture delivery truck in Dubai",
+   "w": 700,
+   "h": 413
   },
   "sections": [
    {
@@ -5719,10 +5719,10 @@
   "title": "Awards and Certifications - Asghar Furniture",
   "meta_description": "View the recognitions and certifications that highlight Asghar Furniture’s trusted reputation for delivering high-quality furniture in the UAE.",
   "hero": {
-   "local": "assets/img/pages2/awards-awards-banner-d.webp",
-   "alt": "Awards & Certifications banner",
-   "w": 1200,
-   "h": 311
+   "local": "assets/img/pages2/about-awards3.webp",
+   "alt": "Asghar Furniture award trophy",
+   "w": 800,
+   "h": 600
   },
   "sections": [
    {
@@ -6839,10 +6839,10 @@
   "title": "New Arrivals Furniture Collection | Asghar Furniture",
   "meta_description": "Explore the latest furniture arrivals at Asghar Furniture. Discover new designs in living, bedroom, dining, and majlis collections.",
   "hero": {
-   "local": "assets/img/pages2/newarrivals-new-arrivals-banner-n.webp",
-   "alt": "The Latest Collections",
-   "w": 2200,
-   "h": 571
+   "local": "assets/img/banners/new-arrivals-hero.webp",
+   "alt": "A selection of new sofas and accent chairs",
+   "w": 595,
+   "h": 311
   },
   "sections": [
    {
@@ -6850,7 +6850,7 @@
     "blocks": [
      {
       "t": "rail",
-      "title": "New Arrivals",
+      "title": "Just Added",
       "href": "/shop-catalog/",
       "items": [
        {

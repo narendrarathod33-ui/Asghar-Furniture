@@ -100,12 +100,18 @@ NAME_OVERRIDES = {
 }
 
 DEFAULT_CATEGORY_HERO = "assets/img/banners/category-default.webp"
+NEW_ARRIVALS_HERO = "assets/img/banners/new-arrivals-hero.webp"
+NEW_ARRIVALS_COPY = "Be the first to explore our latest pieces, freshly added to the collection."
+NEW_ARRIVALS_ALT = "A selection of new sofas and accent chairs"
+SHIPPING_HERO = "assets/img/pages/asgharfurniture-delivery-vehicle.webp"
+SHIPPING_COPY = "Free shipping across the UAE."
+SHIPPING_ALT = "Asghar Furniture delivery truck in Dubai"
 CATEGORY_HERO_IMAGES = {
     "bed-room": "assets/img/banners/bedroom.webp",
     "living-room": "assets/img/banners/living-room.webp",
     "arabic-majlis-collection": "assets/img/categories/majlis-collection.webp",
     "kids-furniture": "assets/img/categories/kids-furniture.webp",
-    "new-arrivals": "assets/img/banners/new-arrivals.webp",
+    "new-arrivals": NEW_ARRIVALS_HERO,
     "tv-cabinets": "assets/img/banners/tv-cabinet.webp",
     "accent-arm-chairs": "assets/img/products/swiveldrum-accent-chair.webp",
     "bar-chairs": "assets/img/products/silex-bar-stool.webp",
@@ -260,6 +266,8 @@ def subcategory_for(p_path, page_path):
 
 def category_hero(path, banner="", members=(), prod_by_path=None):
     """Use a collection's own image, then a representative product from it."""
+    if path in ("new-arrival", "new-arrivals"):
+        return NEW_ARRIVALS_HERO
     if banner and banner != DEFAULT_CATEGORY_HERO:
         return banner
     slug = path.rsplit("/", 1)[-1]
@@ -275,7 +283,7 @@ def category_hero(path, banner="", members=(), prod_by_path=None):
 
 
 def category_hero_fit(image):
-    if image == DEFAULT_CATEGORY_HERO or image.startswith(("assets/img/pages/", "assets/img/pages2/")):
+    if image.startswith(("assets/img/banners/", "assets/img/categories/", "assets/img/pages/", "assets/img/pages2/")):
         return "cover"
     return "contain"
 
@@ -711,14 +719,31 @@ def page_shell(title, meta_desc, path, prefix, main_html, ld=None, og_image=""):
 def breadcrumb_html(trail, prefix):
     parts = [f'<a href="{prefix}">Home</a>']
     for label, p in trail:
-        parts.append('<span class="sep">›</span>')
+        parts.append('<span class="sep" aria-hidden="true">›</span>')
         if p is None:
             parts.append(f'<span aria-current="page">{esc(label)}</span>')
         else:
             parts.append(f'<a href="{prefix}{p}/">{esc(label)}</a>')
-    return ('<nav class="breadcrumb" aria-label="Breadcrumb">'
-            '<button type="button" class="back-btn" data-back data-fallback="' + esc(prefix) + '" aria-label="Go back to previous page">\u2190 Back</button>'
-            + "".join(parts) + "</nav>")
+    return '<nav class="breadcrumb" aria-label="Breadcrumb">' + "".join(parts) + "</nav>"
+
+
+def hero_breadcrumb_html(trail, prefix):
+    return f'<div class="hero-breadcrumb"><div class="container">{breadcrumb_html(trail, prefix)}</div></div>'
+
+
+def hero_html(trail, prefix, title, image, alt="", description="", fit="cover", tone="", width=1600, height=600):
+    tone_attr = f' data-hero-tone="{esc(tone)}"' if tone else ""
+    description_html = f'          <p>{esc(description)}</p>\n' if description else ""
+    return f"""    {hero_breadcrumb_html(trail, prefix)}
+    <section class="cat-hero" data-hero-fit="{fit}"{tone_attr} style="--cat-hero-image: url('{esc(prefix + image)}')">
+      <div class="cat-hero-inner">
+        <div class="cat-hero-text">
+          <h1>{esc(title)}</h1>
+{description_html}        </div>
+        <div class="cat-hero-media"><img src="{esc(prefix + image)}" alt="{esc(alt or title)}" width="{width}" height="{height}" fetchpriority="high"></div>
+      </div>
+    </section>"""
+
 
 def blocks_html(blocks, prefix, skip_first_h1=True, skip_first_img=False):
     out, li_buf = [], []
@@ -1077,7 +1102,9 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
     cards = "\n".join(card_html(p, prefix, subpath=sub_for(p)) for p in members)
     hero_image = category_hero(path, cat.get("banner"), members, prod_by_path)
     hero_fit = category_hero_fit(hero_image)
-    banner = prefix + hero_image
+    hero_alt = NEW_ARRIVALS_ALT if path == "new-arrivals" else cat["name"]
+    hero_copy = NEW_ARRIVALS_COPY if path == "new-arrivals" else cat.get("meta_description", "")
+    hero_width, hero_height = (595, 311) if path == "new-arrivals" else (1600, 600)
     og = f"{BASE}/{hero_image}"
     blocks_section = ""
     if path in PROMO_RENDER_BLOCKS and len(cat.get("blocks", [])) > 2:
@@ -1107,17 +1134,9 @@ def build_category(cat, prod_by_path, cat_by_path, page_paths):
         </label>
       </div>
       """
-    grid_id = ' id="productGrid"' 
-    main = f"""    <section class="cat-hero" data-hero-fit="{hero_fit}" style="--cat-hero-image: url('{esc(banner)}')">
-      <img src="{esc(banner)}" alt="{esc(cat['name'])}" width="1600" height="600" fetchpriority="high">
-      <div class="cat-hero-text">
-        <div class="container" style="padding:0">
-          {breadcrumb_html(trail, prefix)}
-          <h1>{esc(cat['name'])}</h1>
-          {f'<p>{esc(cat["meta_description"])}</p>' if cat.get("meta_description") else ""}
-        </div>
-      </div>
-    </section>
+    grid_id = ' id="productGrid"'
+    main = f"""{hero_html(trail, prefix, cat['name'], hero_image, hero_alt, hero_copy, hero_fit,
+                          width=hero_width, height=hero_height)}
     <section class="section" style="padding-top:44px">
       <div class="container">
         {tools}
@@ -1830,18 +1849,21 @@ def build_static(page, enquiry_form_spec=None):
     path, prefix = page["path"], prefix_for(page["path"])
     form_spec = page.get("form") or enquiry_form_spec
     form_id = "contact-form" if path in ("contact", "shipping") else "enquiry-form"
-    hero = page.get("hero") or {}
+    hero = dict(page.get("hero") or {})
+    trail = [(page["name"], None)]
+    if path == "new-arrival":
+        hero = {"local": NEW_ARRIVALS_HERO, "alt": NEW_ARRIVALS_ALT, "w": 595, "h": 311}
+    elif path == "shipping":
+        hero = {"local": SHIPPING_HERO, "alt": SHIPPING_ALT, "w": 700, "h": 413}
     if hero.get("local"):
-        head = f"""    <section class="cat-hero">
-      <img src="{prefix}{esc(hero["local"])}" alt="{esc(hero.get("alt", ""))}" width="1600" height="600" fetchpriority="high">
-      <div class="cat-hero-text"><div class="container" style="padding:0">
-          {breadcrumb_html([(page["name"], None)], prefix)}
-          <h1>{esc(page["name"])}</h1>
-      </div></div>
-    </section>"""
+        fit = "contain" if path in ("contact", "awards") else "cover"
+        tone = {"contact": "navy", "awards": "dark"}.get(path, "")
+        copy = {"new-arrival": NEW_ARRIVALS_COPY, "shipping": SHIPPING_COPY}.get(path, "")
+        head = hero_html(trail, prefix, page["name"], hero["local"], hero.get("alt", ""),
+                         copy, fit, tone, hero.get("w") or 1600, hero.get("h") or 600)
     else:
-        head = f"""    <section class="page-head"><div class="container">
-        {breadcrumb_html([(page["name"], None)], prefix)}
+        head = f"""    {hero_breadcrumb_html(trail, prefix)}
+    <section class="page-head page-head-simple"><div class="container">
         <h1>{esc(page["name"])}</h1>
         {f'<p class="lede">{esc(page["meta_description"])}</p>' if page.get("meta_description") else ""}
       </div></section>"""
