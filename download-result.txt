@@ -377,28 +377,28 @@ INVIDIOUS https://yt.chocolatemoo53.com
  API https://yt.chocolatemoo53.com/api/v1/videos/qD3periYNzc?local=true
   title='Discover the Delsea Modular Sofa - modern design, ultimate comfort, & flexible style for your home!' keys=['type', 'title', 'videoId', 'videoThumbnails', 'storyboards', 'description', 'descriptionHtml', 'published', 'publishedText', 'keywords', 'viewCount', 'likeCount', 'dislikeCount', 'paid', 'premium', 'isFamilyFriendly', 'allowedRegions', 'genre', 'genreUrl', 'author']
   formatStreams=0 adaptiveFormats=16
-   fmt itag= 139 type= audio/mp4; codecs="mp4a.40.5" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 140 type= audio/mp4; codecs="mp4a.40.2" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 251 type= audio/webm; codecs="opus" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 160 type= video/mp4; codecs="avc1.4D400C" q= 128p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 278 type= video/webm; codecs="vp9" q= 128p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 133 type= video/mp4; codecs="avc1.4D400D" q= 182p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 242 type= video/webm; codecs="vp9" q= 182p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 134 type= video/mp4; codecs="avc1.4D401E" q= 274p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 243 type= video/webm; codecs="vp9" q= 274p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 135 type= video/mp4; codecs="avc1.4D401E" q= 366p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 244 type= video/webm; codecs="vp9" q= 366p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 298 type= video/mp4; codecs="avc1.640020" q= 548p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 302 type= video/webm; codecs="vp9" q= 548p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 299 type= video/mp4; codecs="avc1.64002A" q= 822p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 303 type= video/webm; codecs="vp9" q= 822p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-   fmt itag= 308 type= video/webm; codecs="vp9" q= 1098p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
-  adaptive pick video itag 135 366p audio itag 140
-  sizes 1331248 535958
+   fmt itag= 139 type= audio/mp4; codecs="mp4a.40.5" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 140 type= audio/mp4; codecs="mp4a.40.2" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 251 type= audio/webm; codecs="opus" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 160 type= video/mp4; codecs="avc1.4D400C" q= 128p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 278 type= video/webm; codecs="vp9" q= 128p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 133 type= video/mp4; codecs="avc1.4D400D" q= 182p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 242 type= video/webm; codecs="vp9" q= 182p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 134 type= video/mp4; codecs="avc1.4D401E" q= 274p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 243 type= video/webm; codecs="vp9" q= 274p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 135 type= video/mp4; codecs="avc1.4D401E" q= 366p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 244 type= video/webm; codecs="vp9" q= 366p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 298 type= video/mp4; codecs="avc1.640020" q= 548p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 302 type= video/webm; codecs="vp9" q= 548p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 299 type= video/mp4; codecs="avc1.64002A" q= 822p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 303 type= video/webm; codecs="vp9" q= 822p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+   fmt itag= 308 type= video/webm; codecs="vp9" q= 1098p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843989&ei=9dk3a7iwG_TYir4Ps4bCkAo&ip=89.187.164.115&id=o-AI-CFaUUUkumZFBBDjh-wm3e473DWPvcCHX9dUWXD19K&ita
+  adaptive pick video itag 299 822p60 audio itag 140
+  sizes 9658035 535958
  merge rc 0 
  ffprobe: 33.065215 
-SUCCESS assets/img/slider/delsea-modular-sofa.mp4 1878809
+SUCCESS assets/img/slider/delsea-modular-sofa.mp4 10206560
 script exit=0
--rw-r--r-- 1 runner runner 1.8M Jan  1 16:52 assets/img/slider/delsea-modular-sofa.mp4
+-rw-r--r-- 1 runner runner 9.8M Jan  1 16:53 assets/img/slider/delsea-modular-sofa.mp4
 duration=33.065215
-size=1878809
+size=10206560
