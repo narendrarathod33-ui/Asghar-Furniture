@@ -372,122 +372,33 @@ No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
-===== cobalt =====
-COBALT https://cobalt-omega.canine.tools
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://nuko-c.meowing.de
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://yuuri-c.meowing.de
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://cobalt-api.wbreiler.com
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://capi.3kh0.net
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://cobalt-alpha.canine.tools
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://api.cobalt.rpkiinval.id
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://download.cloudwaddie.com
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://cobalt-api.lamps-dev.dev
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://eulogy-c.meowing.de
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://melon.clxxped.lol
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://grapefruit.clxxped.lol
-  ERR <HTTPError 400: 'Bad Request'>
-COBALT https://api.cobalt.tools
-  ERR <HTTPError 400: 'Bad Request'>
-===== piped =====
-PIPED https://pipedapi.kavin.rocks
-  ERR <HTTPError 403: 'Forbidden'>
-PIPED https://pipedapi-libre.kavin.rocks
-  ERR URLError(OSError(101, 'Network is unreachable'))
-PIPED https://pipedapi.leptons.xyz
-  ERR <HTTPError 502: 'Bad Gateway'>
-PIPED https://pipedapi.nosebs.ru
-  ERR URLError(gaierror(-2, 'Name or service not known'))
-PIPED https://piped-api.privacy.com.de
-  ERR URLError(gaierror(-2, 'Name or service not known'))
-PIPED https://api.piped.yt
-  ERR URLError(gaierror(-2, 'Name or service not known'))
-PIPED https://pipedapi.drgns.space
-  ERR URLError(gaierror(-2, 'Name or service not known'))
-PIPED https://pipedapi.owo.si
-  ERR URLError(gaierror(-5, 'No address associated with hostname'))
-PIPED https://pipedapi.ducks.party
-  ERR <HTTPError 500: 'Internal Server Error'>
-PIPED https://piped-api.codespace.cz
-  ERR URLError(gaierror(-2, 'Name or service not known'))
-PIPED https://pipedapi.reallyaweso.me
-  ERR JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-PIPED https://api.piped.private.coffee
-  ERR <HTTPError 500: 'Internal Server Error'>
-PIPED https://pipedapi.darkness.services
-  ERR URLError(gaierror(-5, 'No address associated with hostname'))
-PIPED https://pipedapi.orangenet.cc
-  ERR URLError(SSLError(1, '[SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)'))
-PIPED https://pipedapi.tokhmi.xyz
-  ERR JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-PIPED https://pipedapi.moomoo.me
-  ERR <HTTPError 502: 'Bad Gateway'>
-PIPED https://pipedapi.syncpundit.io
-  ERR URLError(gaierror(-5, 'No address associated with hostname'))
-PIPED https://api-piped.mha.fi
-  ERR TimeoutError('The read operation timed out')
-PIPED https://piped-api.garudalinux.org
-  ERR URLError(gaierror(-5, 'No address associated with hostname'))
-PIPED https://pipedapi.rivo.lol
-  ERR URLError(TimeoutError('timed out'))
-PIPED https://piped-api.lunar.icu
-  ERR URLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1081)'))
-PIPED https://ytapi.dc09.ru
-  ERR <HTTPError 404: 'Not Found'>
-PIPED https://pipedapi.colinslegacy.com
-  ERR URLError(gaierror(-2, 'Name or service not known'))
-PIPED https://yapi.vyper.me
-  ERR JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-PIPED https://api.looleh.xyz
-  ERR URLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1081)'))
-PIPED https://piped-api.cfe.re
-  ERR URLError(gaierror(-2, 'Name or service not known'))
-PIPED https://pipedapi.r4fo.com
-  ERR URLError(gaierror(-5, 'No address associated with hostname'))
-PIPED https://pa.mint.lgbt
-  ERR URLError(gaierror(-2, 'Name or service not known'))
-PIPED https://pa.il.ax
-  ERR URLError(TimeoutError('timed out'))
-PIPED https://watchapi.whatever.social
-  ERR URLError(gaierror(-5, 'No address associated with hostname'))
-PIPED https://api.piped.privacydev.net
-  ERR URLError(gaierror(-2, 'Name or service not known'))
 ===== invidious =====
 INVIDIOUS https://yt.chocolatemoo53.com
-  latest_version itag 22
-   ERR <HTTPError 400: 'Bad Request'>
-  latest_version itag 18
-   ERR <HTTPError 400: 'Bad Request'>
-  api title='Discover the Delsea Modular Sofa - modern design, ultimate comfort, & flexible style for your home!' formatStreams=0
-INVIDIOUS https://invidious.tiekoetter.com
-  latest_version itag 22
-   ERR <HTTPError 403: 'Forbidden'>
-  latest_version itag 18
-   ERR <HTTPError 403: 'Forbidden'>
-  api ERR <HTTPError 403: 'Forbidden'>
-INVIDIOUS https://inv.nadeko.net
-  latest_version itag 22
-   ERR <HTTPError 500: 'Internal Server Error'>
-  latest_version itag 18
-   ERR <HTTPError 500: 'Internal Server Error'>
-  api ERR <HTTPError 403: 'Forbidden'>
-INVIDIOUS https://invidious.nerdvpn.de
-  latest_version itag 22
-   ERR RemoteDisconnected('Remote end closed connection without response')
-  latest_version itag 18
-   ERR RemoteDisconnected('Remote end closed connection without response')
-  api ERR <HTTPError 403: 'Forbidden'>
-ALL METHODS FAILED
-script exit=1
-ls: cannot access 'assets/img/slider/delsea-modular-sofa.mp4': No such file or directory
-assets/img/slider/delsea-modular-sofa.mp4: No such file or directory
+ API https://yt.chocolatemoo53.com/api/v1/videos/qD3periYNzc?local=true
+  title='Discover the Delsea Modular Sofa - modern design, ultimate comfort, & flexible style for your home!' keys=['type', 'title', 'videoId', 'videoThumbnails', 'storyboards', 'description', 'descriptionHtml', 'published', 'publishedText', 'keywords', 'viewCount', 'likeCount', 'dislikeCount', 'paid', 'premium', 'isFamilyFriendly', 'allowedRegions', 'genre', 'genreUrl', 'author']
+  formatStreams=0 adaptiveFormats=16
+   fmt itag= 139 type= audio/mp4; codecs="mp4a.40.5" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 140 type= audio/mp4; codecs="mp4a.40.2" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 251 type= audio/webm; codecs="opus" q= None url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 160 type= video/mp4; codecs="avc1.4D400C" q= 128p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 278 type= video/webm; codecs="vp9" q= 128p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 133 type= video/mp4; codecs="avc1.4D400D" q= 182p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 242 type= video/webm; codecs="vp9" q= 182p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 134 type= video/mp4; codecs="avc1.4D401E" q= 274p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 243 type= video/webm; codecs="vp9" q= 274p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 135 type= video/mp4; codecs="avc1.4D401E" q= 366p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 244 type= video/webm; codecs="vp9" q= 366p url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 298 type= video/mp4; codecs="avc1.640020" q= 548p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 302 type= video/webm; codecs="vp9" q= 548p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 299 type= video/mp4; codecs="avc1.64002A" q= 822p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 303 type= video/webm; codecs="vp9" q= 822p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+   fmt itag= 308 type= video/webm; codecs="vp9" q= 1098p60 url= https://yt.chocolatemoo53.com/videoplayback?expire=1798843842&ei=Ytk3a_G4LYu9kucPgYOFgQY&ip=194.36.111.51&id=o-AKpvBKTaS51y4s1TPSMReBuvgp3h5SH9a6SPIeogPWZg&itag
+  adaptive pick video itag 135 366p audio itag 140
+  sizes 1331248 535958
+ merge rc 0 
+ ffprobe: 33.065215 
+SUCCESS assets/img/slider/delsea-modular-sofa.mp4 1878809
+script exit=0
+-rw-r--r-- 1 runner runner 1.8M Jan  1 16:52 assets/img/slider/delsea-modular-sofa.mp4
+duration=33.065215
+size=1878809
