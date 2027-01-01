@@ -150,10 +150,9 @@ INVIDIOUS = [
  "https://inv.nadeko.net","https://invidious.nerdvpn.de",
 ]
 def _height(fmt):
-    try:
-        return int(''.join(c for c in str(fmt.get("qualityLabel") or "") if c.isdigit()) or 0)
-    except Exception:
-        return 0
+    import re
+    m = re.match(r"(\d+)p", str(fmt.get("qualityLabel") or ""))
+    return int(m.group(1)) if m else 0
 
 def try_invidious():
     for inst in INVIDIOUS:
