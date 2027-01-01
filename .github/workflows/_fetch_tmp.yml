@@ -1,0 +1,11 @@
+name: _fetch_tmp
+on: workflow_dispatch
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check site
+        run: |
+          curl -sSL --max-time 30 https://www.asgharfurniture.ae/ -o /tmp/home.html
+          wc -c /tmp/home.html
+          grep -oiE '[^"<> ]*\.mp4[^"<> ]*' /tmp/home.html | head -30
