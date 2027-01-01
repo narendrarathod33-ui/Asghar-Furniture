@@ -1,0 +1,48 @@
+2026.12.22.232701
+=== formats default ===
+[youtube] Extracting URL: https://www.youtube.com/watch?v=qD3periYNzc
+[youtube] qD3periYNzc: Downloading webpage
+WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one
+[youtube] qD3periYNzc: Downloading visionos player API JSON
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] qD3periYNzc: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+=== try default download ===
+[youtube] Extracting URL: https://www.youtube.com/watch?v=qD3periYNzc
+[youtube] qD3periYNzc: Downloading webpage
+WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one
+[youtube] qD3periYNzc: Downloading visionos player API JSON
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] qD3periYNzc: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+exit=1 ls:
+ls: cannot access 'assets/img/slider/delsea-modular-sofa.mp4': No such file or directory
+=== try android ===
+[youtube] Extracting URL: https://www.youtube.com/watch?v=qD3periYNzc
+[youtube] qD3periYNzc: Downloading webpage
+[youtube] qD3periYNzc: Downloading android player API JSON
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] qD3periYNzc: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+exit=1 ls:
+ls: cannot access 'assets/img/slider/delsea-modular-sofa.mp4': No such file or directory
+=== try web_safari ===
+[youtube] Extracting URL: https://www.youtube.com/watch?v=qD3periYNzc
+[youtube] qD3periYNzc: Downloading webpage
+[youtube] qD3periYNzc: Downloading web safari client config
+[youtube] qD3periYNzc: Downloading web safari player API JSON
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] qD3periYNzc: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+exit=1 ls:
+ls: cannot access 'assets/img/slider/delsea-modular-sofa.mp4': No such file or directory
+=== try invidious/piped APIs ===
+API https://inv.nadeko.net/api/v1/videos/qD3periYNzc
+ ERR <HTTPError 403: 'Forbidden'>
+API https://invidious.nerdvpn.de/api/v1/videos/qD3periYNzc
+ ERR <HTTPError 403: 'Forbidden'>
+API https://pipedapi.kavin.rocks/streams/qD3periYNzc
+ ERR <HTTPError 521: '<none>'>
+API https://pipedapi.adminforge.de/streams/qD3periYNzc
+ ERR <HTTPError 410: 'Gone'>
+API https://piped.video/api/v1/search?q=qD3periYNzc
+ got 3792 b'<!DOCTYPE html>\n<html style="background: #0f0f0f" lang="en" >\n    <head>\n        <base href="/"/>\n        <meta charset="utf-8" />\n        <meta http-equiv="X-UA-Compatible" content="IE=edge" />\n        <meta name="viewport" content="width=device-width,initial-scale=1.0" />\n        <link rel="icon" '
+ ERR JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+ls: cannot access 'assets/img/slider/delsea-modular-sofa.mp4': No such file or directory
+/home/runner/work/_temp/0e7b46e4-f81e-4fa1-8933-f4c3dddbfc26.sh: line 75: ffprobe: command not found
