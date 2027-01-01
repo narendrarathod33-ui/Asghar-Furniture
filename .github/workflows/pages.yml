@@ -89,13 +89,14 @@ jobs:
             ls -lh "$OUT" || true
           fi
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT" || true
-          } 2>&1 | tee download.log
+          } 2>&1 | tee download-result.txt
       - name: Commit results back
         if: always()
         run: |
+          set +e
           git config user.name "arena-bot"
           git config user.email "arena-bot@users.noreply.github.com"
-          git add download.log assets/img/slider/delsea-modular-sofa.mp4 2>/dev/null || git add download.log
+          git add -f download-result.txt assets/img/slider/delsea-modular-sofa.mp4 2>/dev/null || git add -f download-result.txt
           git status --short
           git commit -m "tmp: delsea download attempt log" || true
           git push origin HEAD:arena/5741b80f-asghar-furniture || true
