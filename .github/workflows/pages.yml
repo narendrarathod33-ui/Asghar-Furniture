@@ -15,33 +15,87 @@ jobs:
       - name: Download Delsea YouTube video
         run: |
           set +e
-          pip install -q --upgrade yt-dlp
+          {
+          pip install -q --pre --upgrade yt-dlp
+          yt-dlp --version
           mkdir -p assets/img/slider
           OUT=assets/img/slider/delsea-modular-sofa.mp4
-          yt-dlp --dump-single-json --skip-download "https://www.youtube.com/watch?v=qD3periYNzc" > delsea-info.json 2> delsea-info.err || true
-          echo "--- info err ---"; cat delsea-info.err || true
-          head -c 2000 delsea-info.json || true; echo
-          for args in "youtube:player_client=default" "youtube:player_client=android,web" "youtube:player_client=ios,web" "youtube:player_client=tv,web"; do
-            echo "=== trying $args ==="
-            yt-dlp --extractor-args "$args" -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/best" --merge-output-format mp4 -o "$OUT" "https://www.youtube.com/watch?v=qD3periYNzc" && [ -s "$OUT" ] && break
-            yt-dlp -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/best" --merge-output-format mp4 -o "$OUT" "https://www.youtube.com/watch?v=qD3periYNzc" && [ -s "$OUT" ] && break
-          done
-          ls -lh assets/img/slider/delsea-modular-sofa.mp4 || true
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 assets/img/slider/delsea-modular-sofa.mp4 || true
-      - uses: actions/upload-artifact@v4
+          echo "=== formats default ==="
+          yt-dlp -F "https://www.youtube.com/watch?v=qD3periYNzc"
+          echo "=== try default download ==="
+          yt-dlp -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/best" --merge-output-format mp4 -o "$OUT" "https://www.youtube.com/watch?v=qD3periYNzc"
+          echo "exit=$? ls:"; ls -lh "$OUT" || true
+          if [ ! -s "$OUT" ]; then
+            echo "=== try android ==="
+            yt-dlp --extractor-args "youtube:player_client=android" -f "best[ext=mp4]/best" --merge-output-format mp4 -o "$OUT" "https://www.youtube.com/watch?v=qD3periYNzc"
+            echo "exit=$? ls:"; ls -lh "$OUT" || true
+          fi
+          if [ ! -s "$OUT" ]; then
+            echo "=== try web_safari ==="
+            yt-dlp --extractor-args "youtube:player_client=web_safari" -f "bv*[ext=mp4]+ba[ext=m4a]/best" --merge-output-format mp4 -o "$OUT" "https://www.youtube.com/watch?v=qD3periYNzc"
+            echo "exit=$? ls:"; ls -lh "$OUT" || true
+          fi
+          if [ ! -s "$OUT" ]; then
+            echo "=== try invidious/piped APIs ==="
+            python3 - <<'PY'
+          import json, urllib.request, subprocess, os
+          vid="qD3periYNzc"
+          out="assets/img/slider/delsea-modular-sofa.mp4"
+          urls=[
+           f"https://inv.nadeko.net/api/v1/videos/{vid}",
+           f"https://invidious.nerdvpn.de/api/v1/videos/{vid}",
+           f"https://pipedapi.kavin.rocks/streams/{vid}",
+           f"https://pipedapi.adminforge.de/streams/{vid}",
+           f"https://piped.video/api/v1/search?q={vid}",
+          ]
+          for u in urls:
+              print("API", u, flush=True)
+              try:
+                  req=urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      data=r.read()
+                  print(" got", len(data), data[:300])
+                  j=json.loads(data)
+                  fmts=[]
+                  for k in ("formatStreams","formats","audioStreams","videoStreams"):
+                      v=j.get(k)
+                      if isinstance(v,list): fmts+=v
+                  # pick best mp4 with both? invidious formatStreams are muxed
+                  cands=[]
+                  for f in fmts:
+                      url=f.get("url") or f.get("urlHls") or ""
+                      if url and ("googlevideo" in url or "videoplayback" in url):
+                          cands.append(f)
+                  print(" candidates", len(cands))
+                  for f in cands[:5]: print(" ", f.get("qualityLabel") or f.get("quality") or f.get("format"), f.get("type") or f.get("mimeType"), str(f.get("url"))[:120])
+                  # prefer formatStreams first entries (muxed, highest last usually)
+                  pick=None
+                  for f in reversed(cands):
+                      if f.get("format")==18 or "18" in str(f.get("itag")): pick=f; break
+                  if not pick and cands: pick=cands[-1]
+                  if pick:
+                      print(" downloading", pick.get("url")[:160])
+                      req=urllib.request.Request(pick["url"], headers={"User-Agent":"Mozilla/5.0"})
+                      with urllib.request.urlopen(req, timeout=60) as r, open(out,"wb") as o:
+                          while True:
+                              chunk=r.read(1<<20)
+                              if not chunk: break
+                              o.write(chunk)
+                      print(" saved", os.path.getsize(out))
+                      if os.path.getsize(out)>100000: break
+              except Exception as e:
+                  print(" ERR", repr(e), flush=True)
+          PY
+            ls -lh "$OUT" || true
+          fi
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT" || true
+          } 2>&1 | tee download.log
+      - name: Commit results back
         if: always()
-        with:
-          name: delsea-video
-          path: |
-            assets/img/slider/delsea-modular-sofa.mp4
-            delsea-info.json
-            delsea-info.err
-          retention-days: 7
-      - name: Commit video back
-        if: hashFiles('assets/img/slider/delsea-modular-sofa.mp4') != ''
         run: |
           git config user.name "arena-bot"
           git config user.email "arena-bot@users.noreply.github.com"
-          git add assets/img/slider/delsea-modular-sofa.mp4
-          git commit -m "tmp: delsea video download" || true
+          git add download.log assets/img/slider/delsea-modular-sofa.mp4 2>/dev/null || git add download.log
+          git status --short
+          git commit -m "tmp: delsea download attempt log" || true
           git push origin HEAD:arena/5741b80f-asghar-furniture || true
