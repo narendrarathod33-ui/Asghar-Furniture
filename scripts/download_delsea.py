@@ -85,6 +85,12 @@ def try_cobalt():
                     return True
             elif j.get("status") == "local-processing":
                 log("  local-processing not handled, skipping")
+        except urllib.error.HTTPError as e:
+            try:
+                body = e.read()[:400]
+            except Exception:
+                body = b""
+            log("  HTTP", e.code, body)
         except Exception as e:
             log("  ERR", repr(e)[:300])
     return False
@@ -143,44 +149,81 @@ INVIDIOUS = [
  "https://yt.chocolatemoo53.com","https://invidious.tiekoetter.com",
  "https://inv.nadeko.net","https://invidious.nerdvpn.de",
 ]
+def _height(fmt):
+    try:
+        return int(''.join(c for c in str(fmt.get("qualityLabel") or "") if c.isdigit()) or 0)
+    except Exception:
+        return 0
+
 def try_invidious():
     for inst in INVIDIOUS:
         log("INVIDIOUS", inst)
-        # latest_version proxy (muxed itags 22=720p, 18=360p)
-        for itag in (22, 18):
+        for suffix in ("?local=true", ""):
+            apiurl = f"{inst}/api/v1/videos/{VID}{suffix}"
+            log(" API", apiurl)
             try:
-                url = f"{inst}/latest_version?id={VID}&itag={itag}&source=youtube"
-                log("  latest_version itag", itag)
-                tmp = "invidious.tmp.mp4"
-                n = download(url, tmp, timeout=120)
-                log("   got", n)
-                if finish(tmp):
-                    return True
+                j = json.loads(fetch(apiurl, timeout=30))
+            except urllib.error.HTTPError as e:
+                try: body = e.read()[:300]
+                except Exception: body = b""
+                log("  HTTP", e.code, body); continue
             except Exception as e:
-                log("   ERR", repr(e)[:250])
-        # API formatStreams
-        try:
-            j = json.loads(fetch(f"{inst}/api/v1/videos/{VID}", timeout=20))
+                log("  ERR", repr(e)[:250]); continue
+            log(f"  title={j.get('title')!r} keys={list(j.keys())[:20]}")
             fmts = j.get("formatStreams") or []
-            log(f"  api title={j.get('title')!r} formatStreams={len(fmts)}")
-            for f in reversed(fmts):
-                u = f.get("url") or ""
-                if u:
-                    log("  fmt", f.get("qualityLabel") or f.get("quality"), f.get("itag"), u[:120])
-                    tmp = "invidious-api.tmp.mp4"
+            adap = j.get("adaptiveFormats") or []
+            log(f"  formatStreams={len(fmts)} adaptiveFormats={len(adap)}")
+            for f in list(fmts)+list(adap):
+                log("   fmt itag=", f.get("itag"), "type=", f.get("type"), "q=", f.get("qualityLabel") or f.get("quality"), "url=", str(f.get("url"))[:160])
+            # muxed formats -> direct download
+            done=False
+            for f in sorted(fmts, key=_height, reverse=True):
+                u=f.get("url")
+                if not u: continue
+                log("  downloading muxed", f.get("qualityLabel"), u[:140])
+                try:
+                    download(u, "invidious.tmp.mp4", timeout=180)
+                except Exception as e:
+                    log("   dl ERR", repr(e)[:250]); continue
+                if finish("invidious.tmp.mp4"):
+                    return True
+                done=True; break
+            if done:
+                continue
+            vids=[f for f in adap if str(f.get("type","")).startswith("video/mp4") and f.get("url")]
+            auds=[f for f in adap if str(f.get("type","")).startswith("audio/mp4") and f.get("url")]
+            vids=[v for v in vids if _height(v)<=1080] or vids
+            vids.sort(key=lambda f:(_height(f), int(f.get("bitrate") or 0)))
+            auds.sort(key=lambda f: int(f.get("bitrate") or 0))
+            if not (vids and auds):
+                log("  no adaptive mp4 pair"); continue
+            vpick, apick = vids[-1], auds[-1]
+            log("  adaptive pick video itag", vpick.get("itag"), vpick.get("qualityLabel"), "audio itag", apick.get("itag"))
+            # A) direct/api urls
+            got=False
+            try:
+                download(vpick["url"], "inv-v.mp4", timeout=180)
+                download(apick["url"], "inv-a.m4a", timeout=180)
+                got=True
+                log("  sizes", os.path.getsize("inv-v.mp4"), os.path.getsize("inv-a.m4a"))
+            except Exception as e:
+                log("   adaptive dl ERR", repr(e)[:250])
+            # B) latest_version proxy per-stream if direct failed/small
+            if not got or os.path.getsize("inv-v.mp4")<50000 or os.path.getsize("inv-a.m4a")<10000:
+                for label, fmt, dest in (("video", vpick, "inv-v.mp4"), ("audio", apick, "inv-a.m4a")):
                     try:
-                        download(u, tmp, timeout=120)
+                        u=f"{inst}/latest_version?id={VID}&itag={fmt.get('itag')}&source=youtube&local=true"
+                        log(f"  latest_version {label} itag={fmt.get('itag')}")
+                        download(u, dest, timeout=180)
+                        log("   size", os.path.getsize(dest))
                     except Exception as e:
-                        log("   dl ERR", repr(e)[:200]); continue
-                    if finish(tmp):
-                        return True
-                    break
-        except Exception as e:
-            log("  api ERR", repr(e)[:250])
+                        log("   lv ERR", repr(e)[:250])
+            if merge("inv-v.mp4", "inv-a.m4a", "inv-merged.mp4") and finish("inv-merged.mp4"):
+                return True
     return False
 
 if __name__ == "__main__":
-    for name, fn in [("cobalt", try_cobalt), ("piped", try_piped), ("invidious", try_invidious)]:
+    for name, fn in [("invidious", try_invidious), ("cobalt", try_cobalt), ("piped", try_piped)]:
         log("=====", name, "=====")
         try:
             if fn():
